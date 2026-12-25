@@ -217,7 +217,7 @@ zen-sidebar-notification-restart-safe-mode-label = Bhris rud éigin?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Atosaigh i Mód Sábháilte
 zen-window-sync-migration-dialog-title = Coinnigh Do Windows Sioncrónaithe
-zen-window-sync-migration-dialog-message = Déanann Zen sioncrónú ar fhuinneoga ar an ngléas céanna anois, mar sin léirítear athruithe i bhfuinneog amháin sna fuinneoga eile láithreach.
+zen-window-sync-migration-dialog-message = Déanann Rei sioncrónú ar fhuinneoga ar an ngléas céanna anois, mar sin léirítear athruithe i bhfuinneog amháin sna fuinneoga eile láithreach.
 zen-window-sync-migration-dialog-learn-more = Foghlaim Tuilleadh
 zen-window-sync-migration-dialog-accept = Tuigim é
 zen-appmenu-new-blank-window = 
@@ -228,8 +228,8 @@ zen-little-window-open-in-space = Oscail i <b data-l10n-name="space">{ $space }<
 zen-little-window-open-in-new-window = Oscail i { -brand-short-name }
 zen-little-window-choose-space = 
     .tooltiptext = Roghnaigh Spás
-zen-little-window-title = Zen Beag
-zen-little-window-intro-title = Oscailte i <i data-l10n-name="name">Zen Beag</i>
+zen-little-window-title = Rei Beag
+zen-little-window-intro-title = Oscailte i <i data-l10n-name="name">Rei Beag</i>
 zen-little-window-intro-description = Cliceáil “Oscail i” chun an leathanach seo a bhogadh go fuinneog iomlán, nó { $shortcut } chun é a dhúnadh
 zen-little-window-shortcut-notice-title = 
     .value = Osclaíonn an aicearra seo Beag { -brand-short-name } ó aon aip.
