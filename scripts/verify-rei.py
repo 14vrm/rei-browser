@@ -13,6 +13,8 @@ with ZipFile(sys.argv[1]) as package:
         return package.read(name)
 
     assert "rei/rei.exe" in package.namelist()
+    assert not any(n.lower().endswith(("/maintenanceservice.exe", "/maintenanceservice_installer.exe"))
+                   for n in package.namelist()), "Unexpected elevated updater"
     assert not any(n.lower().endswith("/zen.exe") for n in package.namelist())
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
         base = "chrome/browser/content/browser/rei/"

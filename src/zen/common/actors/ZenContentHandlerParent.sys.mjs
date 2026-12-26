@@ -16,23 +16,25 @@ export class ZenContentHandlerParent extends JSWindowActorParent {
       return;
     }
     switch (message.name) {
-      case "ZenContentHandler:OpenGlance": {
-        window.gZenGlanceManager.openGlance(message.data);
-        break;
-      }
-      case "ZenContentHandler:OpenSplit": {
-        window.gZenViewSplitter.splitLink({
-          ...this.#linkData(message.data),
-          tab: this.#tab(window),
-        });
-        break;
-      }
+      case "ZenContentHandler:OpenGlance":
+      case "ZenContentHandler:OpenSplit":
       case "ZenContentHandler:OpenLittleWindow": {
-        lazy.ZenLittleWindow.open({
-          ...this.#linkData(message.data),
-          openerWindow: window,
-          userContextId: this.#tab(window)?.userContextId,
-        });
+        const link = this.#linkData(message.data);
+        const tab = this.#tab(window);
+        if (!link || !tab || tab.closing) {
+          return;
+        }
+        if (message.name === "ZenContentHandler:OpenGlance") {
+          window.gZenGlanceManager.openGlance(link);
+        } else if (message.name === "ZenContentHandler:OpenSplit") {
+          window.gZenViewSplitter.splitLink({ ...link, tab });
+        } else {
+          lazy.ZenLittleWindow.open({
+            ...link,
+            openerWindow: window,
+            userContextId: tab.userContextId,
+          });
+        }
         break;
       }
       case "ZenContentHandler:CloseGlance": {
@@ -56,8 +58,30 @@ export class ZenContentHandlerParent extends JSWindowActorParent {
     }
   }
 
-  #linkData({ url, triggeringPrincipal }) {
-    return { url, triggeringPrincipal };
+  #linkData(data) {
+    // Only the parent can establish the sender's identity. Messages can
+    // arrive after navigation, when a different document owns the frame.
+    const sender = this.manager;
+    if (!sender || sender !== this.browsingContext.currentWindowGlobal ||
+        typeof data?.url !== "string" || !data.url) {
+      return null;
+    }
+    const principal = sender.documentPrincipal;
+    if (!principal?.isContentPrincipal) {
+      return null;
+    }
+    try {
+      const uri = Services.io.newURI(data.url);
+      if (!uri.schemeIs("https") && !uri.schemeIs("http")) {
+        return null;
+      }
+      Services.scriptSecurityManager.checkLoadURIWithPrincipal(
+        principal, uri, Ci.nsIScriptSecurityManager.DISALLOW_INHERIT_PRINCIPAL
+      );
+      return { url: uri.spec, triggeringPrincipal: principal };
+    } catch {
+      return null;
+    }
   }
 
   #tab(window) {

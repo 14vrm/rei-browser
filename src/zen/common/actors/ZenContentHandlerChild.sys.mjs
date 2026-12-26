@@ -11,13 +11,6 @@ ChromeUtils.defineESModuleGetters(lazy, {
   BrowserUtils: "resource://gre/modules/BrowserUtils.sys.mjs",
 });
 
-XPCOMUtils.defineLazyPreferenceGetter(
-  lazy,
-  "blockJavascript",
-  "browser.link.alternative_click.block_javascript",
-  true
-);
-
 const LINK_ACTIONS = [
   {
     message: "ZenContentHandler:OpenGlance",
@@ -159,15 +152,11 @@ export class ZenContentHandlerChild extends JSWindowActorChild {
   }
 
   #checkSecurity(href, principal) {
-    if (
-      lazy.blockJavascript &&
-      Services.io.extractScheme(href) == "javascript"
-    ) {
-      // We don't want to open new tabs or windows for javascript: links.
-      return true;
-    }
-
+    // Leave non-web links to the normal browser handler.
     try {
+      if (!["http", "https"].includes(Services.io.extractScheme(href).toLowerCase())) {
+        return true;
+      }
       Services.scriptSecurityManager.checkLoadURIStrWithPrincipal(
         principal,
         href
@@ -221,7 +210,6 @@ export class ZenContentHandlerChild extends JSWindowActorChild {
     event.stopPropagation();
     this.sendAsyncMessage(action.message, {
       url: href,
-      triggeringPrincipal: principal,
     });
   }
 

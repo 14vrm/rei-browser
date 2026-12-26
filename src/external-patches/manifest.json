@@ -25,10 +25,6 @@
     "path": "firefox/issue_14990.patch"
   },
   {
-    "type": "local",
-    "path": "firefox/override_cert_checks_temp.patch"
-  },
-  {
     // D347127, rebased onto Firefox 162 next to the new SetPreventAppSwitching
     // hooks. Re-pull it from Phabricator by hand when the revision changes.
     "type": "local",

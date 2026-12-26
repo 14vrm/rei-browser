@@ -2,6 +2,10 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+# Rei distributes verified standalone installers. Do not install an elevated
+# update service without a Rei publisher certificate and service update path.
+ac_add_options --disable-maintenance-service
+
 if test "$ZEN_CROSS_COMPILING"; then
 
   export WINSYSROOT="$(echo ~)/win-cross/vs2026"
