@@ -1,0 +1,19 @@
+diff --git a/toolkit/components/antitracking/URLQueryStrippingListService.sys.mjs b/toolkit/components/antitracking/URLQueryStrippingListService.sys.mjs
+--- a/toolkit/components/antitracking/URLQueryStrippingListService.sys.mjs
++++ b/toolkit/components/antitracking/URLQueryStrippingListService.sys.mjs
+@@ -397,6 +397,15 @@
+     // arriving while init is pending removes it and shuts the service down.
+     // The observer also gets the partial list updates made during init.
+     this.observers.add(observer);
++    // Supply local defaults and exceptions synchronously for navigations
++    // that start while Remote Settings is loading its cached lists.
++    if (!this.#isInitialized || this.#pendingInit) {
++      const strip = Services.prefs.getStringPref(PREF_STRIP_LIST_NAME, "");
++      const allow = Services.prefs.getStringPref(PREF_ALLOW_LIST_NAME, "");
++      this.prefStripList = new Set(strip ? strip.split(" ") : []);
++      this.prefAllowList = new Set(allow ? allow.split(",") : []);
++      this._notifyObservers(observer);
++    }
+     await this.#init();
+     if (this.observers.has(observer)) {
+       this._notifyObservers(observer);
