@@ -271,7 +271,7 @@ zen-window-sync-migration-dialog-learn-more = Learn More
 zen-window-sync-migration-dialog-accept = Got It
 
 rei-appmenu-tor-disabled =
-    .label = Private Window with Tor (Unavailable)
+    .label = New Private Window with Tor
     .tooltiptext = Experimental. Disabled until network and profile isolation tests pass.
 
 zen-appmenu-new-blank-window =

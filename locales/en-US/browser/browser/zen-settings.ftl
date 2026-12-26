@@ -289,3 +289,7 @@ rei-privacy-expire = Expire new saved camera, microphone and location permission
 rei-privacy-rfp = Resist fingerprinting (may affect site layout, time zones and media)
 rei-privacy-etp = Tracking protection and cookies
 rei-privacy-doh = DNS over HTTPS
+
+rei-privacy-pixels = Block third-party remarketing pixels with tracking protection
+rei-privacy-referrer = Hide the referring site across sites (may affect some payment and video services)
+rei-privacy-memory-cache = Keep the web cache in memory only (takes effect after restart)

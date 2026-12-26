@@ -167,3 +167,49 @@
 
 - name: network.prefetch-next
   value: false
+
+# Avoid contacting speculative destinations before navigation.
+- name: browser.urlbar.speculativeConnect.enabled
+  value: false
+
+- name: browser.places.speculativeConnect.enabled
+  value: false
+
+- name: network.http.speculative-parallel-limit
+  value: 0
+
+- name: network.dns.disablePrefetchFromHTTPS
+  value: true
+
+# Retry recoverable encrypted DNS errors before native fallback. Leave
+# resolver selection, enterprise policy and captive portal checks intact.
+- name: network.trr.retry_on_recoverable_errors
+  value: true
+
+- name: privacy.partition.network_state.connection_with_proxy
+  value: true
+
+# Keep site data and offline storage. Ordinary HTTP cache entries can
+# still be reused in memory during the current session.
+- name: browser.cache.disk.enable
+  value: false
+
+- name: rei.privacy.blockAdPixels
+  value: true
+
+# Limit cross-site disclosure even when a page asks for the complete URL.
+- name: network.http.referer.XOriginTrimmingPolicy
+  value: 2
+
+- name: network.http.referer.disallowCrossSiteRelaxingDefault.top_navigation
+  value: true
+
+- name: network.http.referer.defaultPolicy.trackers
+  value: 1
+
+- name: network.http.referer.defaultPolicy.trackers.pbmode
+  value: 1
+
+# Reduce entropy in quota estimates without changing the underlying storage.
+- name: privacy.fingerprintingProtection.overrides
+  value: "+DiskStorageLimit"

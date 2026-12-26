@@ -31,6 +31,18 @@
                 <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-rfp"/>
                 <html:moz-toggle class="zen-settings-toggle" data-pref="privacy.resistFingerprinting"/>
               </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-pixels"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.privacy.blockAdPixels"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-referrer"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="network.http.referer.XOriginPolicy" data-pref-on="1" data-pref-off="0"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-memory-cache"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="browser.cache.disk.enable" data-pref-on="false" data-pref-off="true"/>
+              </html:div>
               <html:div class="zen-settings-row">
                 <html:button class="zen-settings-button" data-action="open-etp" data-l10n-id="rei-privacy-etp"/>
                 <html:button class="zen-settings-button" data-action="open-doh" data-l10n-id="rei-privacy-doh"/>

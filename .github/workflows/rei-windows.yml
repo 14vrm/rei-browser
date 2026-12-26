@@ -23,8 +23,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Test release verification and Tor isolation controls
-        run: node --test scripts/test-rei-releases.mjs scripts/test-rei-tor.mjs
+      - name: Test release verification, privacy and security controls
+        run: node --test scripts/test-rei-*.mjs
       - name: Setup Git
         run: |
           git config --global user.name "github-actions[bot]"

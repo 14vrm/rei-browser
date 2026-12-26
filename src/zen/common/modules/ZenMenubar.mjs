@@ -132,7 +132,7 @@ export class nsZenMenuBar {
     this.#initLittleWindowMenus(openUnsyncedWindowItem);
     const tor = document.createXULElement("toolbarbutton");
     tor.id = "rei-tor-window";
-    tor.className = "subviewbutton";
+    tor.className = "subviewbutton subviewbutton-iconic";
     tor.setAttribute("data-l10n-id", "rei-appmenu-tor-disabled");
     tor.disabled = !TOR_WINDOW_AVAILABLE;
     if (TOR_WINDOW_AVAILABLE) {

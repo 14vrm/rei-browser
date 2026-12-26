@@ -263,6 +263,7 @@
   list-style-image: url("forget.svg") !important;
 }
 
+#rei-tor-window,
 #appMenu-new-private-window-button2,
 #PanelUI-zen-profiles-privateWin {
   list-style-image: url("private-window.svg") !important;
