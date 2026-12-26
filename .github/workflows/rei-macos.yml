@@ -1,0 +1,64 @@
+name: Rei Browser macOS ARM64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      SURFER_COMPAT: aarch64
+      SURFER_PLATFORM: darwin
+      CARGO_INCREMENTAL: "0"
+      ZEN_DISABLE_LTO: "1"
+      ZEN_GA_DISABLE_PGO: "1"
+      ZEN_RELEASE_BRANCH: release
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Test release verification and Tor isolation controls
+        run: node --test scripts/test-rei-releases.mjs scripts/test-rei-tor.mjs
+      - name: Setup Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: macOS dependencies
+        run: |
+          brew install gnu-sed nasm yasm autoconf@2.13 dos2unix
+          echo "$(brew --prefix gnu-sed)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix autoconf@2.13)/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - name: Load Surfer CI setup
+        run: npm run surfer -- ci --brand release --display-version b3
+
+      - name: Download Firefox and dependencies
+        run: npm run download
+
+      - name: Prepare toolchain and import Rei
+        run: |
+          rustup toolchain install $(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml) --profile minimal
+          sh scripts/fetch-site-search-dump.sh
+          npm run import -- --verbose
+          npm run bootstrap
+          bash scripts/download-language-packs.sh
+      - name: Compile and package Rei b3
+        env:
+          ZEN_RELEASE: "1"
+        run: |
+          df -h .
+          npm run build
+          npm run package
+          mv dist/*.dmg rei-b3-macos-arm64.dmg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rei-b3-macos-arm64
+          path: rei-b3-macos-arm64.dmg
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
