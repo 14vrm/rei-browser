@@ -37,7 +37,7 @@ async function test_dont_save_passwords(aURL) {
   await promiseBrowserLoaded(browser);
 
   // Fill in some values.
-  let usernameValue = "User " + Math.random();
+  let usernameValue = "User " + crypto.randomUUID();
   await setPropertyOfFormField(browser, "#username", "value", usernameValue);
   await setPropertyOfFormField(browser, "#passwd", "value", PASS);
 

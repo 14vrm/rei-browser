@@ -42,7 +42,7 @@ add_task(async function test_single_toolbar_reverts_typed_value_on_blur() {
     );
 
     Assert.ok(
-      gURLBar.value.includes("example.com"),
+      gURLBar.value === gURLBar._trimValue(PAGE_URL) || gURLBar.value === PAGE_URL,
       `Reverted to the page URL (got "${gURLBar.value}")`
     );
     Assert.notEqual(

@@ -88,7 +88,7 @@ add_task(async function session_storage() {
   // See bug 2001322, need to wait for iframe of tab2 to finish loading
   const subframeLoaded = BrowserTestUtils.browserLoaded(tab2.linkedBrowser, {
     includeSubFrames: true,
-    wantLoad: url => url.startsWith("http://example.com"),
+    wantLoad: url => new URL(url).origin === "http://example.com",
   });
   await Promise.all([promiseTabRestored(tab2), subframeLoaded]);
 
@@ -256,7 +256,7 @@ add_task(async function respect_privacy_level() {
   // See bug 2001322, need to wait for iframe of tab2 to finish loading
   const subframeLoaded = BrowserTestUtils.browserLoaded(tab2.linkedBrowser, {
     includeSubFrames: true,
-    wantLoad: url => url.startsWith("https://example.com"),
+    wantLoad: url => new URL(url).origin === "https://example.com",
   });
   await Promise.all([promiseTabRestored(tab2), subframeLoaded]);
   await promiseRemoveTabAndSessionState(tab);

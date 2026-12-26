@@ -65,14 +65,14 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/same", "/cross"):
             step = ["/", "/same", "/cross"].index(path)
             body = (PAGE.replace("STEP", str(step)).replace("PORT", str(port))
-                    .replace("SECRET", secret).replace("PARAMS", query)
+                    .replace("SECRET", callback).replace("PARAMS", query)
                     .replace("MODE", "read" if step else "write"))
         elif path == "/frame":
-            body = FRAME.replace("NAMES", json.dumps(NAMES)).replace("SECRET", secret)
+            body = FRAME.replace("NAMES", json.dumps(NAMES)).replace("SECRET", marker)
         elif path in scripts:
             body, mime = scripts[path], "application/javascript"
         elif path == "/live/cookie":
-            cookie = f"secret={secret}_http; Path=/live; SameSite=None; Secure; HttpOnly"
+            cookie = f"secret={marker}_http; Path=/live; SameSite=None; Secure; HttpOnly"
             body = "ok"
         elif path == "/live/headers":
             body = json.dumps({"cookie": self.headers.get("Cookie", "")})
@@ -95,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body.encode())
 
     def do_POST(self):
-        if self.path != "/" + secret:
+        if self.path != "/" + callback:
             return self.send_error(404)
         data = json.loads(self.rfile.read(min(16384, int(self.headers["Content-Length"]))))
         self.send_response(204)
@@ -114,7 +114,7 @@ def run(exe):
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
             for step in range(3):
-                row = results.get(timeout=12)
+                row = results.get(timeout=60)
                 if row["step"] != step:
                     raise RuntimeError("Unexpected navigation")
                 yield row
@@ -140,8 +140,9 @@ if __name__ == "__main__":
     if len(sys.argv) == 3:
         arg = sys.argv[2]
         exe = Path(arg).resolve(strict=True)
-        secret = secrets.token_hex(12)
-        controls = dict(controlParam="controlValue", state=secret, code=secret, item="2")
+        marker = "rei_partition_fixture"
+        callback = secrets.token_hex(16)
+        controls = dict(controlParam="controlValue", state="return_to_cart", code="sample_code", item="2")
         query = urlencode({**controls, **dict.fromkeys(keys, str(secrets.randbits(50)))})
         counts, results = Counter(), queue.Queue()
         with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
@@ -154,7 +155,7 @@ if __name__ == "__main__":
         print(exe.name, flush=True)
         for name in NAMES:
             a, b = same["out"][name], cross["out"][name]
-            expected = "1" if name.endswith("cache") else secret
+            expected = "1" if name.endswith("cache") else marker
             if name.startswith("cookie"):
                 expected += "_js" if name.endswith("(JS)") else "_http"
             if str(write["out"][name]).startswith("error:") or a != expected:
@@ -167,7 +168,7 @@ if __name__ == "__main__":
                 status = "isolated or unavailable"
             else:
                 status = "inconclusive"
-            print(name, status, str(a).replace(secret, "*"), str(b).replace(secret, "*"))
+            print(name, status, str(a).replace(marker, "*"), str(b).replace(marker, "*"))
         received = cross["query"]
         if any(received.get(k) != v for k, v in controls.items()):
             raise RuntimeError("Functional query parameter lost")

@@ -70,7 +70,7 @@ add_task(async function test_SplitLinkNeverLoadsADangerousScheme() {
     gBrowser.selectedTab = shareTab;
 
     await TestUtils.waitForCondition(
-      () => loaded.includes("https://example.com/ok"),
+      () => loaded.some(value => value === "https://example.com/ok"),
       `the import ran for ${url}`
     );
 

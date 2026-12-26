@@ -42,7 +42,7 @@ test("verify signatures with an ephemeral key and reject tampering", async t => 
   await assert.rejects(verifyManifest(envelope,"b4",subtle));
   await assert.rejects(api.verifyManifest({...envelope,payload:payload+" "},"b4",subtle));
   await assert.rejects(api.verifyManifest(envelope,"b5",subtle));
-  const info = await api.checkRelease("b3",async url => Response.json(url.includes("api.github.com") ?
+  const info = await api.checkRelease("b3",async url => Response.json(new URL(url).origin === "https://api.github.com" ?
     [{tag_name:"b4",prerelease:true},{tag_name:"b2"}] : envelope),subtle);
   assert.equal(info.url,"https://github.com/14vrm/rei-browser/releases/download/b4/rei-b4-setup.exe");
   assertInstaller(info,1234,"a".repeat(64));
