@@ -101,16 +101,17 @@ add_task(async function test_images_cannot_be_dragged() {
   await BrowserTestUtils.closeWindow(win);
 });
 
-add_task(async function test_firefox_settings_links_close_the_window() {
-  for (const action of ["open-more-settings", "open-mods"]) {
-    const win = await openSettingsWindow();
-    const closed = BrowserTestUtils.domWindowClosed(win);
-    await expectFirefoxSettingsTab(() =>
-      win.document
-        .querySelector(`#zen-settings-links [data-action="${action}"]`)
-        .click()
-    );
-    await closed;
-    is(countSettingsWindows(), 0, `${action} closes the settings window`);
-  }
+add_task(async function test_full_settings_in_window() {
+  const win = await openSettingsWindow();
+  const doc = win.document;
+  const browser = doc.getElementById("rei-preferences");
+  const ready = BrowserTestUtils.waitForEvent(browser, "Initialized", true);
+  doc.querySelector('button[data-pane="all"]').click();
+  await ready;
+  is(browser.currentURI.specIgnoringRef, "about:preferences", "Native settings loaded");
+  ok(browser.contentDocument.getElementById("categories"), "All categories available");
+  doc.querySelector('[data-action="open-privacy-settings"]').click();
+  await TestUtils.waitForCondition(() => browser.currentURI.ref == "privacy");
+  is(countSettingsWindows(), 1, "Privacy stays in the dedicated window");
+  await BrowserTestUtils.closeWindow(win);
 });

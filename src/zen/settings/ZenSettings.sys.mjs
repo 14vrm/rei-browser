@@ -10,7 +10,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 
 const SETTINGS_WINDOW_URL =
   "chrome://browser/content/zen-components/windows/zen-settings-window.xhtml";
-const SETTINGS_WINDOW_TYPE = "Zen:Settings";
+const SETTINGS_WINDOW_TYPE = "Rei:Settings";
 
 class nsZenSettings {
   get windowURL() {
@@ -62,7 +62,7 @@ class nsZenSettings {
       return existing;
     }
 
-    const features = "chrome,centerscreen,dialog,resizable=no";
+    const features = "chrome,centerscreen,dialog,resizable=yes";
     const args = Cc["@mozilla.org/array;1"].createInstance(Ci.nsIMutableArray);
     if (pane) {
       const paneArg = Cc["@mozilla.org/supports-string;1"].createInstance(
@@ -78,37 +78,6 @@ class nsZenSettings {
       features,
       args
     );
-  }
-
-  /**
-   * Opens the Firefox settings page with a search already running in it.
-   *
-   * @param {string} query What to search for.
-   */
-  async searchFirefoxSettings(query) {
-    const win = lazy.BrowserWindowTracker.getTopWindow();
-    if (!win) {
-      return;
-    }
-    await win.openPreferences("paneGeneral");
-    win.focus();
-    const browser = win.gBrowser.selectedBrowser;
-    if (
-      browser.contentDocument?.readyState != "complete" ||
-      !browser.contentWindow.gSearchResultsPane?.inited
-    ) {
-      await new Promise(resolve => {
-        browser.addEventListener("Initialized", resolve, {
-          capture: true,
-          once: true,
-        });
-      });
-    }
-    const { gSearchResultsPane } = browser.contentWindow;
-    gSearchResultsPane.searchInput.value = query;
-    await gSearchResultsPane.searchFunction({
-      target: gSearchResultsPane.searchInput,
-    });
   }
 }
 

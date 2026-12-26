@@ -15,6 +15,7 @@ import { ZenSettingsShortcuts } from "./sections/ZenSettingsShortcuts.mjs";
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
+  BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   AppConstants: "resource://gre/modules/AppConstants.sys.mjs",
   SubDialogManager: "resource://gre/modules/SubDialog.sys.mjs",
 });
@@ -242,7 +243,7 @@ class nsZenSettingsWindow {
    * @param {string} [pane] The pane to show, e.g. "links". Without one, or
    *   with an unknown or hidden one, the first pane is shown.
    */
-  showPane(pane) {
+  showPane(pane, destination = "paneHome", query = "") {
     this.filter?.clear();
     let selected = null;
     for (const category of this.#categories) {
@@ -266,6 +267,9 @@ class nsZenSettingsWindow {
     );
     document.documentElement.setAttribute("data-pane", pane);
     document.getElementById("zen-settings-panes").scrollTop = 0;
+    if (pane == "all") {
+      this.#showPreferences(destination, query);
+    }
     for (const section of Object.values(this.sections)) {
       section.onPaneShown?.(pane);
     }
@@ -398,10 +402,71 @@ class nsZenSettingsWindow {
 
   /* Actions */
 
+  // Use Firefox's actual settings implementation, including enterprise
+  // restrictions, platform-specific controls, subdialogs and search.
+  #pendingPreferences = null;
+
+  #showPreferences(destination, query) {
+    const browser = document.getElementById("rei-preferences");
+    // Firefox preference controls obtain these services from their hosting
+    // chrome window. Resolve on demand so closing the opener is harmless.
+    for (const key of [
+      "BrowserAddonUI", "ZoomManager", "ZoomUI", "FullZoom", "gUIDensity",
+      "gSync", "gBrowser",
+    ]) {
+      if (!(key in window)) {
+        Object.defineProperty(window, key, {
+          configurable: true,
+          get: () => lazy.BrowserWindowTracker.getTopWindow()?.[key],
+        });
+      }
+    }
+    const select = async () => {
+      const win = browser.contentWindow;
+      if (
+        browser.currentURI.specIgnoringRef != "about:preferences" ||
+        !browser.contentPrincipal.isSystemPrincipal
+      ) {
+        return;
+      }
+      const backLink = browser.contentDocument.getElementById("category-zen-settings");
+      if (backLink) {
+        backLink.hidden = true;
+      }
+      if (!query) {
+        await win.gotoPref(destination);
+        return;
+      }
+      const search = win.gSearchResultsPane;
+      search.searchInput.value = query;
+      await search.searchFunction({ target: search.searchInput });
+    };
+    if (
+      browser.contentPrincipal?.isSystemPrincipal &&
+      browser.contentWindow?.gSearchResultsPane?.inited
+    ) {
+      select().catch(console.error);
+      return;
+    }
+    const loading = !!this.#pendingPreferences;
+    this.#pendingPreferences = select;
+    if (loading) {
+      return;
+    }
+    browser.addEventListener("Initialized", () => {
+      const pending = this.#pendingPreferences;
+      this.#pendingPreferences = null;
+      pending().catch(console.error);
+    }, { capture: true, once: true });
+    browser.loadURI(Services.io.newURI("about:preferences"), {
+      triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+    });
+  }
+
   #initActions() {
     const preferencesPanes = {
       "open-mods": "paneZenMarketplace",
-      "open-more-settings": "paneGeneral",
+      "open-sync-settings": "paneSync",
       "open-privacy-settings": "panePrivacy",
       "open-search-settings": "paneSearch",
       "open-passwords-settings": "panePasswordsAutofill",
@@ -411,18 +476,12 @@ class nsZenSettingsWindow {
     const actions = {
       "open-about": () => this.#openAboutAsChild(),
       "open-donate": () => window.openTrustedLinkIn(kDonateURL, "tab"),
-      "open-sync-settings": () => window.openPreferences("paneSync"),
     };
     for (const [action, pane] of Object.entries(preferencesPanes)) {
       actions[action] = () => {
-        window.openPreferences(pane);
-        window.close();
+        document.getElementById("zen-settings-sync-dialog")?.close();
+        this.showPane("all", pane);
       };
-      for (const button of document.querySelectorAll(
-        `[data-action="${action}"]`
-      )) {
-        button.toggleAttribute("data-opens-preferences", true);
-      }
     }
     for (const section of Object.values(this.sections)) {
       Object.assign(actions, section.actions);

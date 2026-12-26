@@ -12,6 +12,8 @@ with ZipFile(sys.argv[1]) as package:
         name, = [n for n in package.namelist() if n.partition("/")[2] == suffix]
         return package.read(name)
 
+    assert "rei/rei.exe" in package.namelist()
+    assert not any(n.lower().endswith("/zen.exe") for n in package.namelist())
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
         base = "chrome/browser/content/browser/rei/"
         for file in ("index.html", "style.css", "fuji.svg", "rei.svg"):

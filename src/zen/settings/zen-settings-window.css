@@ -1170,3 +1170,19 @@
     }
   }
 }
+
+:root[data-pane="all"]:not([data-filtering]) #zen-settings-panes {
+  display: flex;
+  padding: 0;
+  min-height: 0;
+}
+
+#zen-settings-pane-all:not([hidden]),
+#rei-preferences {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  border: none;
+}

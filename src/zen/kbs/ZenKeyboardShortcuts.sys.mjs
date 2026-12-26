@@ -262,7 +262,7 @@ async function defaultBindingOf(keyEl) {
         }
       }
     } catch (e) {
-      console.error("Zen CKS: Could not resolve default key for", l10nId, e);
+      console.error("Rei shortcuts: Could not resolve default key for", l10nId, e);
     }
   }
   return bindingFromAttributes(keyEl.getAttribute("modifiers"), key, keycode);
@@ -327,7 +327,7 @@ class nsZenKeyboardShortcuts {
         .flatMap(category => category.keys)
         .find(key => key.id == keyEl.id)?.title;
     } catch (e) {
-      console.error("Zen CKS: Could not name the blocked shortcut", e);
+      console.error("Rei shortcuts: Could not name the blocked shortcut", e);
     }
     action ||= await window.document.l10n.formatValue(
       "zen-shortcut-blocked-toast-default-action"
@@ -554,7 +554,7 @@ class nsZenKeyboardShortcuts {
    */
   migrateLegacyShortcuts(window) {
     this.#legacyMigration ??= this.#migrateLegacyShortcuts(window)
-      .catch(e => console.error("Zen CKS: Legacy shortcut migration failed", e))
+      .catch(e => console.error("Rei shortcuts: Legacy shortcut migration failed", e))
       .finally(() => {
         this.#legacyMigration = null;
       });
@@ -570,7 +570,7 @@ class nsZenKeyboardShortcuts {
       if (e.name == "NotFoundError") {
         return;
       }
-      console.error("Zen CKS: Dropping unreadable legacy shortcuts file", e);
+      console.error("Rei shortcuts: Dropping unreadable legacy shortcuts file", e);
       await this.#finishLegacyMigration(path);
       return;
     }

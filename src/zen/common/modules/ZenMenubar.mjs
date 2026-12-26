@@ -2,6 +2,11 @@
 // License, v. 2.0. If a copy of the MPL was not distributed with this
 // file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+import {
+  TOR_WINDOW_AVAILABLE,
+  openTorWindow,
+} from "chrome://browser/content/zen-components/ReiTorWindow.mjs";
+
 const WINDOW_SCHEME_PREF = "zen.view.window.scheme";
 const WINDOW_SCHEME_MAPPING = {
   dark: 0,
@@ -125,6 +130,16 @@ export class nsZenMenuBar {
                 command="cmd_zenNewNavigatorUnsynced"/>`)
     );
     this.#initLittleWindowMenus(openUnsyncedWindowItem);
+    const tor = document.createXULElement("toolbarbutton");
+    tor.id = "rei-tor-window";
+    tor.className = "subviewbutton";
+    tor.setAttribute("data-l10n-id", "rei-appmenu-tor-disabled");
+    tor.disabled = !TOR_WINDOW_AVAILABLE;
+    if (TOR_WINDOW_AVAILABLE) {
+      tor.addEventListener("command", () => openTorWindow().catch(console.error));
+    }
+    PanelMultiView.getViewNode(document, "appMenu-new-private-window-button2")
+      ?.after(tor);
   }
 
   #initLittleWindowMenus(aAppMenuAnchor) {

@@ -107,7 +107,7 @@ export class ZenBoostsChild extends JSWindowActorChild {
       return;
     }
     const sandbox = Cu.Sandbox(win, {
-      sandboxName: "Zen Boost",
+      sandboxName: "Rei Boost",
       sandboxPrototype: win,
       sameZoneAs: win,
       wantXrays: false,
@@ -115,7 +115,7 @@ export class ZenBoostsChild extends JSWindowActorChild {
     try {
       Cu.evalInSandbox(script, sandbox, "latest", "zen-boost.js", 1);
     } catch (error) {
-      win.console.error("[Zen Boost]", error);
+      win.console.error("[Rei Boost]", error);
     }
   }
 

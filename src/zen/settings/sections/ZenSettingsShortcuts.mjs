@@ -9,8 +9,6 @@ ChromeUtils.defineESModuleGetters(lazy, {
   CustomKeys: "moz-src:///browser/components/customkeys/CustomKeys.sys.mjs",
   ZenKeyboardShortcuts:
     "resource:///modules/zen/kbs/ZenKeyboardShortcuts.sys.mjs",
-  gZenSpaceRoutingManager:
-    "resource:///modules/zen/spacerouting/ZenSpaceRoutingManager.sys.mjs",
 });
 
 const kInvalidKeyMs = 900;
@@ -19,8 +17,6 @@ const kOverridePref = "zen.keyboard.shortcuts.override-page-shortcuts";
 const kDeny = Ci.nsIPermissionManager.DENY_ACTION;
 const kLittleWindowKey = "zen-new-little-window";
 const kGlobalShortcutsPref = "zen.keyboard.global-shortcuts.enabled";
-const kLittleWindowRoute = "little-window";
-const kMostRecentSpaceRoute = "most-recent-space";
 const kModifierSymbols = "⌃⌥⇧⌘";
 
 const kFaceReachPx = 5;
@@ -42,18 +38,8 @@ export class ZenSettingsShortcuts {
     const global = document.getElementById(
       "zen-settings-shortcuts-little-global"
     );
-    const links = document.getElementById(
-      "zen-settings-shortcuts-little-links"
-    );
     global?.addEventListener("change", () => {
       Services.prefs.setBoolPref(kGlobalShortcutsPref, global.checked);
-    });
-    links.addEventListener("change", () => {
-      const manager = lazy.gZenSpaceRoutingManager;
-      manager.setDefaultExternalRoute(
-        links.checked ? kLittleWindowRoute : kMostRecentSpaceRoute
-      );
-      manager.saveRoutes();
     });
     this.settings.watchPrefs([kGlobalShortcutsPref], () =>
       this.#updateLittleWindow()
@@ -67,13 +53,6 @@ export class ZenSettingsShortcuts {
     if (box.hidden) {
       return;
     }
-    const links = document.getElementById(
-      "zen-settings-shortcuts-little-links"
-    );
-    links.checked =
-      lazy.gZenSpaceRoutingManager.getDefaultExternalRoute() ==
-      kLittleWindowRoute;
-
     const global = document.getElementById(
       "zen-settings-shortcuts-little-global"
     );

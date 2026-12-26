@@ -88,7 +88,7 @@ index a12d7ac38124cc6f1df06e30434ef9bfe1848e06..8c6a1d0b26be68ca1db9e3662fd5c56c
 +void nsCocoaWindow::SetWindowClass(const nsAString& aXulWinType,
 +                                   const nsAString& aXulWinClass,
 +                                   const nsAString& aXulWinName) {
-+  if (mWindow && aXulWinType.EqualsLiteral("Zen:BoostEditor")) {
++  if (mWindow && aXulWinType.EqualsLiteral("Rei:BoostEditor")) {
 +    [mWindow setZenNeverMain:YES];
 +    mWindow.styleMask |= NSWindowStyleMaskNonactivatingPanel;
 +    return;

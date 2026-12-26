@@ -3,45 +3,27 @@
    - License, v. 2.0. If a copy of the MPL was not distributed with this
    - file, You can obtain one at http://mozilla.org/MPL/2.0/.
    -->
-<!-- TODO: Get a job -->
-<img src="./docs/assets/zen-dark.svg" width="100px" align="left">
 
-### `Zen Browser`
+# Rei Browser
 
-[![Downloads](https://img.shields.io/github/downloads/zen-browser/desktop/total.svg)](https://github.com/zen-browser/desktop/releases)
-[![Crowdin](https://badges.crowdin.net/zen-browser/localized.svg)](https://crowdin.com/project/zen-browser)
-[![Zen Release builds](https://github.com/zen-browser/desktop/actions/workflows/build.yml/badge.svg?branch=stable)](https://github.com/zen-browser/desktop/actions/workflows/build.yml)
+<img src="configs/branding/release/logo128.png" width="80" alt="Rei">
 
-Zen is a firefox-based browser with the aim of pushing your productivity to a new level!
+Rei is a desktop browser with vertical tabs, workspaces and a dedicated
+settings window. The b3 development version targets Windows x64.
 
-<div flex="true">
-  <a href="https://zen-browser.app/download">
-    Download
-  </a>
-  •
-  <a href="https://zen-browser.app">
-    Website
-  </a>
-  •
-  <a href="https://docs.zen-browser.app">
-    Documentation
-  </a>
-  •
-  <a href="https://zen-browser.app/release-notes/latest">
-    Release Notes
-  </a>
-</div>
+## Building and checking a package
 
-### Contributing
+The [Windows workflow](.github/workflows/rei-windows.yml) builds an unsigned
+installer and portable ZIP on manual dispatch. Run the offline session tests
+with `node --test scripts/test-rei-tor.mjs`. Check a packaged ZIP with
+`python scripts/verify-rei.py rei-b3-win64.zip`.
 
-If you'd like to report a bug, please do so on our [GitHub Issues page](https://github.com/zen-browser/desktop/issues/) and for feature requests, you can use [GitHub Discussions](https://github.com/zen-browser/desktop/discussions).
+The Tor window is an unavailable experiment. Ordinary private windows do
+not use Tor. See the [release criteria](docs/tor-window.md).
 
-Zen is an open-source project, and we welcome contributions from the community! Please take a look at the [contribution guidelines](./CONTRIBUTING.md) before getting started!
+## Upstream
 
-#### Partners
-
-Thanks to all the [sponsors](https://zen-browser.app/#sponsors) of Zen for their support and contributions, including:
-
-<a href="https://blacksmith.sh">
-  <img src="./docs/assets/blacksmith-yellow.png" width="350px"/>
-</a>
+Based on [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
+at `05e2b84a651c98e16c7e5d574d32bd69c0efd009` and Firefox 162.0.2.
+See the [original project credits](docs/upstream-README.md) and source license
+notices. Upstream signing credentials and DRM authorization are not included.

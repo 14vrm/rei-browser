@@ -82,13 +82,10 @@ index 17f9d8e8905bc2c71150af26c19da4f118c6d8b5..a0299e823362c553990df2be3577b192
      if (AppConstants.platform == "win") {
        info += "  --preferences      Open Options dialog.\n";
      } else {
-@@ -1329,15 +1388,43 @@ function handURIToExistingBrowser(
+@@ -1329,15 +1388,40 @@ function handURIToExistingBrowser(
    let navWin = lazy.BrowserWindowTracker.getTopWindow({
      private: allowPrivate,
    });
-+  if (!navWin && !forcePrivate && !forceAllowDataURI) {
-+    navWin = lazy.gZenSpaceRoutingManager.getOpenerOnAnotherDesktop(uri);
-+  }
  
    if (navWin) {
 -    openInWindow(navWin);
@@ -127,7 +124,7 @@ index 17f9d8e8905bc2c71150af26c19da4f118c6d8b5..a0299e823362c553990df2be3577b192
    if (pending) {
      // Note that we cannot make this function async as some callers rely on
      // catching exceptions it can throw in some cases and some of those callers
-@@ -1828,6 +1915,7 @@ nsDefaultCommandLineHandler.prototype = {
+@@ -1828,6 +1912,7 @@ nsDefaultCommandLineHandler.prototype = {
            ({ where }) => where == Ci.nsIBrowserDOMWindow.OPEN_DEFAULTWINDOW
          ).length <= 1;
        let windowURLs = [];
@@ -135,7 +132,7 @@ index 17f9d8e8905bc2c71150af26c19da4f118c6d8b5..a0299e823362c553990df2be3577b192
        for (let { uri, principal, where } of urls) {
          if (
            shouldOpenInExistingWindow ||
-@@ -1843,6 +1931,10 @@ nsDefaultCommandLineHandler.prototype = {
+@@ -1843,6 +1928,10 @@ nsDefaultCommandLineHandler.prototype = {
              }
            }
          }
@@ -146,7 +143,7 @@ index 17f9d8e8905bc2c71150af26c19da4f118c6d8b5..a0299e823362c553990df2be3577b192
          windowURLs.push(uri.spec);
        }
  
-@@ -1850,6 +1942,17 @@ nsDefaultCommandLineHandler.prototype = {
+@@ -1850,6 +1939,17 @@ nsDefaultCommandLineHandler.prototype = {
        if (windowURLs.length) {
          openBrowserWindow(cmdLine, lazy.gSystemPrincipal, windowURLs);
        }

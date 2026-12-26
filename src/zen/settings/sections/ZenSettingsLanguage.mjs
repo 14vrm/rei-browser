@@ -37,7 +37,7 @@ export class ZenSettingsLanguage {
     list.addEventListener("command", () => {
       if (list.value == "more") {
         this.#updateLanguage();
-        window.openPreferences("paneGeneral");
+        this.settings.showPane("all", "paneLanguages");
         return;
       }
       const { requestedLocales } = Services.locale;

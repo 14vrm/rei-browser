@@ -258,9 +258,9 @@ zen-sidebar-notification-updated-heading = Update Complete!
 zen-sidebar-notification-updated-label = What's new in { -brand-short-name }
 zen-sidebar-notification-updated-tooltip =
     .title = View Release Notes
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
+zen-sidebar-notification-donate-label = Support upstream contributors
 zen-sidebar-notification-donate-tooltip =
-    .title = Donate to the project
+    .title = Donations go to the upstream Zen project
 zen-sidebar-notification-restart-safe-mode-label = Something broke?
 zen-sidebar-notification-restart-safe-mode-tooltip =
     .title = Restart in Safe Mode
@@ -269,6 +269,10 @@ zen-window-sync-migration-dialog-title = Keep Your Windows in Sync
 zen-window-sync-migration-dialog-message = Rei now syncs windows on the same device, so changes in one window are reflected across the others instantly.
 zen-window-sync-migration-dialog-learn-more = Learn More
 zen-window-sync-migration-dialog-accept = Got It
+
+rei-appmenu-tor-disabled =
+    .label = Private Window with Tor (Unavailable)
+    .tooltiptext = Experimental. Disabled until network and profile isolation tests pass.
 
 zen-appmenu-new-blank-window =
     .label = New Blank Window

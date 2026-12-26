@@ -304,7 +304,7 @@ export class ZenSettingsGeneral {
   #withBrowserSync(callback) {
     const win = lazy.BrowserWindowTracker.getTopWindow();
     if (!win?.gSync) {
-      window.openPreferences("paneSync");
+      this.settings.showPane("all", "paneSync");
       return;
     }
     win.focus();

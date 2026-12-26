@@ -4,29 +4,9 @@
 "use strict";
 
 add_task(async function test_links_pane() {
-  const { gZenSpaceRoutingManager } = ChromeUtils.importESModule(
-    "resource:///modules/zen/spacerouting/ZenSpaceRoutingManager.sys.mjs"
-  );
-  const originalRoute = gZenSpaceRoutingManager.getDefaultExternalRoute();
-  gZenSpaceRoutingManager.setDefaultExternalRoute("most-recent-space");
-
   const win = await openSettingsWindow(() => ZenSettings.open("links"));
   const doc = win.document;
-  const external = doc.getElementById("zen-settings-little-external-links");
-  ok(!external.pressed, "Links from other apps don't go to a little window");
-  await clickToggle(external);
-  is(
-    gZenSpaceRoutingManager.getDefaultExternalRoute(),
-    "little-window",
-    "Turning the toggle on routes links from other apps to a little window"
-  );
-  await clickToggle(external);
-  is(
-    gZenSpaceRoutingManager.getDefaultExternalRoute(),
-    "most-recent-space",
-    "Turning it off routes them to the most recent space"
-  );
-
+  ok(!doc.getElementById("zen-settings-little-external-links"), "No external mini-window toggle");
   const shortcutLabel = doc.getElementById(
     "zen-settings-little-shortcut-label"
   );
@@ -39,7 +19,5 @@ add_task(async function test_links_pane() {
       "The global shortcut row names the shortcut"
     );
   }
-  gZenSpaceRoutingManager.setDefaultExternalRoute(originalRoute);
-  gZenSpaceRoutingManager.saveRoutes();
   await BrowserTestUtils.closeWindow(win);
 });

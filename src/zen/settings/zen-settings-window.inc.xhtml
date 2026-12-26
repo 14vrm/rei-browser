@@ -8,11 +8,11 @@
 <window xmlns:html="http://www.w3.org/1999/xhtml"
         xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
         id="zen-settings-window"
-        windowtype="Zen:Settings"
+        windowtype="Rei:Settings"
         data-l10n-id="zen-settings-window-title"
         customtitlebar="true"
         windowsmica="true"
-        width="760"
+        width="1080"
         height="780"
         persist="screenX screenY">
 #ifdef XP_MACOSX
@@ -55,6 +55,9 @@
 #include panes/shortcuts.inc.xhtml
 #include panes/integrations.inc.xhtml
 #include panes/advanced.inc.xhtml
+        <html:section id="zen-settings-pane-all" class="zen-settings-pane" role="tabpanel" data-pane="all" hidden="hidden">
+          <browser id="rei-preferences" type="content" disablehistory="true" autoscroll="false"/>
+        </html:section>
         <html:p id="zen-settings-filter-empty" class="zen-settings-note" hidden="hidden" data-l10n-id="zen-settings-window-filter-no-results"/>
         <html:button id="zen-settings-filter-more" class="zen-settings-button" hidden="hidden" data-l10n-id="zen-settings-window-filter-more"/>
       </html:div>

@@ -6,10 +6,9 @@ const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
   AppConstants: "resource://gre/modules/AppConstants.sys.mjs",
-  ZenSettings: "resource:///modules/zen/settings/ZenSettings.sys.mjs",
 });
 
-const kUnfilteredPanes = new Set(["shortcuts"]);
+const kUnfilteredPanes = new Set(["shortcuts", "all"]);
 const kMissAttribute = "data-filter-miss";
 
 export class ZenSettingsFilter {
@@ -27,8 +26,7 @@ export class ZenSettingsFilter {
       }
     });
     this.#moreButton.addEventListener("click", () => {
-      lazy.ZenSettings.searchFirefoxSettings(this.#input.value.trim());
-      window.close();
+      this.settings.showPane("all", "paneGeneral", this.#input.value.trim());
     });
     window.addEventListener("keydown", event => {
       const accel =

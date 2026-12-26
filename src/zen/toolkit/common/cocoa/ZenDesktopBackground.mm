@@ -61,7 +61,7 @@ bool ZenCommonUtils::GetDesktopBackgroundPathInternal(nsAString& aPath) {
                                         NSImageCompressionFactor : @0.9
                                       }];
   NSString* path = [NSTemporaryDirectory()
-      stringByAppendingPathComponent:@"zen-desktop-background.jpg"];
+      stringByAppendingPathComponent:@"rei-desktop-background.jpg"];
   if (![data writeToFile:path atomically:YES]) {
     return false;
   }

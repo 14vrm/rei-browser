@@ -23,14 +23,14 @@ zen-settings-window-filter =
     .placeholder = Search
 zen-settings-window-filter-results = Search Results
 zen-settings-window-filter-no-results = No settings match your search.
-zen-settings-window-filter-more = Search in More Settings
+zen-settings-window-filter-more = Search in All Settings
 zen-settings-window-link-privacy = Privacy & Security
 zen-settings-window-link-passwords = Passwords & Autofill
 zen-settings-window-link-permissions = Permissions
 zen-settings-window-link-accessibility = Accessibility
 zen-settings-window-link-mods = Mods
-zen-settings-window-link-more = More Settings
-zen-settings-window-link-donate = Donate
+zen-settings-window-link-more = All Settings
+zen-settings-window-link-donate = Support upstream
 zen-settings-window-link-about = About { -brand-short-name }
 
 ## General
@@ -134,7 +134,7 @@ zen-settings-window-containers-remove-cancel = Cancel
 ## Links
 
 zen-settings-window-little-header = Little { -brand-short-name }
-zen-settings-window-little-description = Little { -brand-short-name } is a smaller, simpler { -brand-short-name } window, perfect for links from other apps or temporary links you don’t want in the main { -brand-short-name } window.
+zen-settings-window-little-description = Little { -brand-short-name } is a smaller, simpler { -brand-short-name } window for temporary links you don’t want in the main { -brand-short-name } window.
 zen-settings-window-little-global-shortcut = Open Little { -brand-short-name } with its shortcut from any app
 # Variables:
 #   $shortcut (String): the keyboard shortcut, e.g. ⌥⌘N
@@ -276,4 +276,4 @@ zen-settings-window-haptic-feedback = Haptic feedback when reordering tabs
 zen-settings-window-drag-from-content = Drag the window from the top of the page
 zen-settings-window-compact-flash-popup = Briefly show the toolbar when switching tabs in compact mode
 zen-settings-window-performance-header = Performance
-zen-settings-window-more-settings = More Settings…
+zen-settings-window-more-settings = All Settings…

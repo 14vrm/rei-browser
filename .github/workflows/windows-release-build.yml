@@ -306,21 +306,21 @@ jobs:
           export ZEN_RELEASE=1
           npm run package
           ls ./dist
-          mv ./dist/zen-$(npm run --silent surfer -- get version | xargs).en-US.win64${{ matrix.arch == 'aarch64' && '-aarch64' || '' }}.zip zen.win64.zip
+          mv ./dist/rei-$(npm run --silent surfer -- get version | xargs).en-US.win64${{ matrix.arch == 'aarch64' && '-aarch64' || '' }}.zip rei.win64.zip
           ls .
 
       - name: Move package for PGO upload
         if: ${{ (inputs.generate-pgo || inputs.cs-pgo == 'generate') && matrix.arch == 'x86_64' }}
         run: |
           set -x
-          mv ./zen.win64.zip ./zen.win64-pgo-stage-1.zip
+          mv ./rei.win64.zip ./rei.win64-pgo-stage-1.zip
 
       - name: Rename artifacts
         if: ${{ !inputs.generate-pgo && inputs.cs-pgo != 'generate' }}
         run: |
-          mv ./zen.win64.zip zen.win-${{ matrix.arch == 'aarch64' && 'arm64' || matrix.arch }}.zip
+          mv ./rei.win64.zip rei.win-${{ matrix.arch == 'aarch64' && 'arm64' || matrix.arch }}.zip
           mv ./dist/output.mar windows${{ matrix.arch == 'aarch64' && '-arm64' || '' }}.mar
-          mv ./dist/zen.installer.exe ./zen.installer${{ matrix.arch == 'aarch64' && '-arm64' || '' }}.exe
+          mv ./dist/rei.installer.exe ./rei.installer${{ matrix.arch == 'aarch64' && '-arm64' || '' }}.exe
 
       - name: Upload artifact (PGO)
         uses: actions/upload-artifact@v4
@@ -328,7 +328,7 @@ jobs:
         with:
           retention-days: 2
           name: ${{ matrix.arch == 'aarch64' && 'arm64' || matrix.arch }}-${{ inputs.profile-data-path-archive }}
-          path: ./zen.win64-pgo-stage-1.zip
+          path: ./rei.win64-pgo-stage-1.zip
 
       - name: Upload the base profile data for the CS profile run
         uses: actions/upload-artifact@v4
@@ -366,8 +366,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           retention-days: 5
-          name: zen.installer${{ matrix.arch == 'aarch64' && '-arm64' ||  '' }}.exe
-          path: ./zen.installer${{ matrix.arch == 'aarch64' && '-arm64' || '' }}.exe
+          name: rei.installer${{ matrix.arch == 'aarch64' && '-arm64' ||  '' }}.exe
+          path: ./rei.installer${{ matrix.arch == 'aarch64' && '-arm64' || '' }}.exe
 
       - name: Upload artifact (if Twilight branch, .mar)
         if: ${{ inputs.release-branch == 'twilight' && !inputs.generate-pgo && inputs.cs-pgo != 'generate' }}

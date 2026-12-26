@@ -245,14 +245,7 @@ add_task(async function test_footer_sets_where_other_apps_land() {
   );
   Assert.ok(space, "the spaces of this window are offered");
   const little = menu.querySelector("[data-value='little-window']");
-  if (little) {
-    Assert.equal(little, menu.firstElementChild, "a little window leads");
-    Assert.equal(
-      little.nextElementSibling.localName,
-      "menuseparator",
-      "and is set apart from the spaces"
-    );
-  }
+  Assert.ok(!little, "External links only target regular spaces");
   const recent = menu.querySelector("[data-value='most-recent-space']");
   Assert.ok(
     !recent.hasAttribute("image"),

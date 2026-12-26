@@ -1,8 +1,8 @@
 {
   "name": "Rei Browser",
   "vendor": "Rei Browser",
-  "appId": "zen",
-  "binaryName": "zen",
+  "appId": "rei",
+  "binaryName": "rei",
   "version": {
     "product": "firefox",
     "version": "162.0.2",
@@ -20,7 +20,7 @@
       "brandShortName": "Rei",
       "brandFullName": "Rei Browser",
       "release": {
-        "displayVersion": "b2",
+        "displayVersion": "b3",
         "github": {
           "repo": "14vrm/rei-browser"
         },

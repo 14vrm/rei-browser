@@ -128,7 +128,7 @@ if ($env:EVS_ACCOUNT_NAME) {
     foreach ($name in @("x86_64", "arm64")) {
         $bin = "windsign-temp\windows-x64-obj-$name\dist\bin"
         InvokeEvs castlabs_evs.vmp sign "$bin\plugin-container.exe"
-        InvokeEvs castlabs_evs.vmp sign --intermediate "$bin\zen.exe"
+        InvokeEvs castlabs_evs.vmp sign --intermediate "$bin\rei.exe"
         InvokeEvs castlabs_evs.vmp sign --intermediate "$bin\xul.dll"
     }
 } else {
@@ -192,7 +192,7 @@ function SignAndPackage($name) {
     # Inside the bundle we need:
     #  - update_manifest/*
     #  - windows.mar
-    #  - zen.installer.exe
+    #  - rei.installer.exe
     echo "Preparing signed bundle for $name"
     rm .\windsign-temp\windows-x64-signed-$name -Recurse -ErrorAction SilentlyContinue
     mkdir windsign-temp\windows-x64-signed-$name
@@ -208,9 +208,9 @@ function SignAndPackage($name) {
     # Move the installer
     echo "Moving installer for $name"
     if ($name -eq "arm64") {
-        mv .\dist\zen.installer.exe windsign-temp\windows-x64-signed-$name\zen.installer-$name.exe
+        mv .\dist\rei.installer.exe windsign-temp\windows-x64-signed-$name\rei.installer-$name.exe
     } else {
-        mv .\dist\zen.installer.exe windsign-temp\windows-x64-signed-$name\zen.installer.exe
+        mv .\dist\rei.installer.exe windsign-temp\windows-x64-signed-$name\rei.installer.exe
     }
 
     # Move the manifest

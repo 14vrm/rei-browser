@@ -9,8 +9,6 @@ const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
   BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
-  ZenLittleWindow:
-    "resource:///modules/zen/littlewindow/ZenLittleWindow.sys.mjs",
 });
 
 const MOST_RECENT_SPACE_ROUTE = "most-recent-space";
@@ -281,73 +279,8 @@ class nsZenSpaceRoutingManager {
   }
 
   /**
-   * @param {nsIURI} uri - A URI another application asked to have opened
-   * @returns {boolean} Whether it belongs in a little window rather than in
-   *   a space. Always false until the routes have been read.
-   */
-  shouldOpenExternalUriInLittleWindow(uri) {
-    return (
-      !!uri &&
-      !!this.#file?.dataReady &&
-      this.routeUri(uri.spec, { fromExternal: true }) === LITTLE_WINDOW_ROUTE
-    );
-  }
-
-  /**
-   * On Windows, the windows of other virtual desktops are not ones a link
-   * from another application gets opened in. A little window only needs one
-   * to open from though, so that no regular window has to be opened here.
-   *
-   * @param {nsIURI} uri - The URI about to be opened
-   * @returns {Window|null} A regular window of another virtual desktop when
-   *   the URI goes to a little window, which opens on the current one.
-   */
-  getOpenerOnAnotherDesktop(uri) {
-    if (!this.shouldOpenExternalUriInLittleWindow(uri)) {
-      return null;
-    }
-    const win = lazy.BrowserWindowTracker.getTopWindow({
-      private: false,
-      allowFromInactiveWorkspace: true,
-    });
-    return win && !lazy.PrivateBrowsingUtils.isWindowPrivate(win) ? win : null;
-  }
-
-  /**
-   * Opens an externally opened URI in a little window, when that is where
-   * links from other applications are set to go.
-   *
-   * @param {nsIURI} uri - The URI about to be opened
-   * @param {Window} defaultWindow - The window Firefox picked
-   * @param {nsIPrincipal} triggeringPrincipal - The principal to load it with
-   * @returns {boolean} Whether a little window took the URI
-   */
-  openExternalUriInLittleWindow(uri, defaultWindow, triggeringPrincipal) {
-    try {
-      if (
-        lazy.PrivateBrowsingUtils.isWindowPrivate(defaultWindow) ||
-        !this.shouldOpenExternalUriInLittleWindow(uri)
-      ) {
-        return false;
-      }
-      return !!lazy.ZenLittleWindow.open({
-        openerWindow: defaultWindow,
-        url: uri.spec,
-        triggeringPrincipal,
-        fromAnotherApplication: true,
-      });
-    } catch (err) {
-      console.error(
-        "[ZenSpaceRouting]: Error opening an external URI in a little window:",
-        err
-      );
-      return false;
-    }
-  }
-
-  /**
    * Takes an externally opened URI off the hands of the window Firefox
-   * picked for it, when it may belong in a little window.
+   * picked for it until workspace routing is ready.
    *
    * @param {nsIURI} uri - The URI about to be opened
    * @param {Window} defaultWindow - The window Firefox picked
@@ -359,11 +292,7 @@ class nsZenSpaceRoutingManager {
       return false;
     }
     if (this.#file?.dataReady && defaultWindow.gZenStartup?.isReady) {
-      return this.openExternalUriInLittleWindow(
-        uri,
-        defaultWindow,
-        triggeringPrincipal
-      );
+      return false;
     }
     this.openExternalUrisAfterStartup([
       { uri, principal: triggeringPrincipal },
@@ -382,9 +311,6 @@ class nsZenSpaceRoutingManager {
         this.#loaded,
       ]);
       for (const { uri, principal } of entries) {
-        if (this.openExternalUriInLittleWindow(uri, win, principal)) {
-          continue;
-        }
         this.getWindowForExternalUri(uri, win).browserDOMWindow.openURI(
           uri,
           null,
@@ -553,7 +479,9 @@ class nsZenSpaceRoutingManager {
     const allRoutes = this.getAllRoutes();
     for (const route of allRoutes) {
       if (this.isRouteMatching(uriString, route)) {
-        return route.openIn;
+        return route.openIn === LITTLE_WINDOW_ROUTE
+          ? MOST_RECENT_SPACE_ROUTE
+          : route.openIn;
       }
     }
 
@@ -730,7 +658,10 @@ class nsZenSpaceRoutingManager {
    * @returns {string} Returns the default route type for external links
    */
   getDefaultExternalRoute() {
-    return this.#file?.data?.defaultRouteExternal ?? LITTLE_WINDOW_ROUTE;
+    const route = this.#file?.data?.defaultRouteExternal;
+    return !route || route === LITTLE_WINDOW_ROUTE
+      ? MOST_RECENT_SPACE_ROUTE
+      : route;
   }
 
   /**
@@ -779,7 +710,14 @@ class nsZenSpaceRoutingManager {
         if (!Array.isArray(data.routes)) {
           data.routes = [];
         }
-        if (typeof data.defaultRouteExternal !== "string") {
+        // Older profiles may have explicitly saved the mini-window destination.
+        for (const route of data.routes) {
+          if (route?.openIn === LITTLE_WINDOW_ROUTE) {
+            route.openIn = MOST_RECENT_SPACE_ROUTE;
+          }
+        }
+        if (typeof data.defaultRouteExternal !== "string" ||
+            data.defaultRouteExternal === LITTLE_WINDOW_ROUTE) {
           delete data.defaultRouteExternal;
         }
         return data;

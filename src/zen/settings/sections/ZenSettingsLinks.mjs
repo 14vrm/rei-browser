@@ -13,8 +13,6 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const kLittleWindowCommand = "cmd_zenNewLittleWindow";
-const kLittleWindowRoute = "little-window";
-const kMostRecentSpaceRoute = "most-recent-space";
 const kTriggerOff = "none";
 const kTriggers = [
   {
@@ -49,16 +47,6 @@ export class ZenSettingsLinks {
   }
 
   #initLinks() {
-    const externalLinks = document.getElementById(
-      "zen-settings-little-external-links"
-    );
-    externalLinks.addEventListener("toggle", () => {
-      const manager = lazy.gZenSpaceRoutingManager;
-      manager.setDefaultExternalRoute(
-        externalLinks.pressed ? kLittleWindowRoute : kMostRecentSpaceRoute
-      );
-      manager.saveRoutes();
-    });
     for (const trigger of kTriggers) {
       this.#initTrigger(trigger);
     }
@@ -103,10 +91,6 @@ export class ZenSettingsLinks {
   }
 
   #updateLinks() {
-    document.getElementById("zen-settings-little-external-links").pressed =
-      lazy.gZenSpaceRoutingManager.getDefaultExternalRoute() ==
-      kLittleWindowRoute;
-
     const label = document.getElementById("zen-settings-little-shortcut-label");
     if (!label) {
       return;
