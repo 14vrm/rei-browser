@@ -1,0 +1,44 @@
+diff --git a/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs b/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
+--- a/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
++++ b/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
+@@ -78,25 +78,23 @@
+     let rs = lazy.RemoteSettings(COLLECTION_NAME);
+     let payload = "n:" + SBRS_UPDATE_MINIMUM_DELAY + "\n";
+
+-    let requests = this._parseRequest(aRequest);
+-    for (let request of requests) {
+-      let [reqTableName, reqChunkNum] = request;
+-      let entry = this._entries[reqTableName];
+-      if (!entry?.attachment) {
+-        continue;
+-      }
+-
+-      // If the request version is the same as what we have in Remote Settings,
+-      // we are up-to-date now.
+-      if (entry.Version == reqChunkNum) {
+-        continue;
+-      }
+-
++    // Snapshot the metadata before asynchronous work. Limit concurrent
++    // downloads and preserve request order and all-or-nothing delivery.
++    const requests = this._parseRequest(aRequest)
++      .map(([name, chunk]) => [name, chunk, this._entries[name]])
++      .filter(([, chunk, entry]) => entry?.attachment && entry.Version != chunk);
++    const batchSize = 4;
++    let buffers;
++    for (const [index, [reqTableName, reqChunkNum]] of requests.entries()) {
+       let downloadError = false;
+       try {
+-        // SafeBrowsing maintains its own files, so we can remove the downloaded
+-        // files after SafeBrowsing processes the data.
+-        let buffer = await rs.attachments.downloadAsBytes(entry);
++        if (index % batchSize == 0) {
++          const batch = requests.slice(index, index + batchSize);
++          buffers = await Promise.all(
++            batch.map(([, , entry]) => rs.attachments.downloadAsBytes(entry))
++          );
++        }
++        const buffer = buffers[index % batchSize];
+         let bytes = new Uint8Array(buffer);
+         let strData = "";
+         for (let i = 0; i < bytes.length; i++) {

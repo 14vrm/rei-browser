@@ -1,0 +1,16 @@
+diff --git a/toolkit/components/url-classifier/UrlClassifierListManager.sys.mjs b/toolkit/components/url-classifier/UrlClassifierListManager.sys.mjs
+--- a/toolkit/components/url-classifier/UrlClassifierListManager.sys.mjs
++++ b/toolkit/components/url-classifier/UrlClassifierListManager.sys.mjs
+@@ -493,7 +493,11 @@
+
+         // Use the initialUpdateDelay + fuzz unless we had previous updates
+         // and the server told us when to try again.
+-        let updateDelay = initialUpdateDelay;
++        // Reduce the first-use gap for anti-tracking lists only. A saved
++        // server schedule still takes precedence below.
++        let updateDelay = updateUrl == "moz-sbrs:://antitracking"
++          ? initialUpdateDelay % 1000
++          : initialUpdateDelay;
+         let nextUpdatePref =
+           "browser.safebrowsing.provider." + provider + ".nextupdatetime";
+         let nextUpdate = Services.prefs.getCharPref(nextUpdatePref, "");

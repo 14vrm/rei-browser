@@ -3,12 +3,12 @@
 Actions builds the installer without access to signing credentials. Review the
 tag, commit and workflow run, compare artifact digests and test the installer
 before signing. Use a trusted checkout on the signing workstation with
-PowerShell 7.2+, Node 22 and GitHub CLI. For example, with the b3 tag already
+PowerShell 7.2+, Node 22 and GitHub CLI. For example, with the b4 tag already
 pushed and the reviewed installer in a local release directory, run
 
 ```powershell
-./scripts/sign-rei-release.ps1 -Version b3 -Installer ./release/rei-b3-setup.exe
-./scripts/draft-rei-release.ps1 -Version b3 -Directory ./release
+./scripts/sign-rei-release.ps1 -Version b4 -Installer ./release/rei-b4-setup.exe
+./scripts/draft-rei-release.ps1 -Version b4 -Directory ./release
 ```
 
 The draft command checks the manifest signature, product, version, size and

@@ -38,7 +38,7 @@ jobs:
 
       - run: npm ci
       - name: Load Surfer CI setup
-        run: npm run surfer -- ci --brand release --display-version b3
+        run: npm run surfer -- ci --brand release --display-version b4
 
       - name: Download Firefox and dependencies
         run: npm run download
@@ -48,20 +48,37 @@ jobs:
           rustup toolchain install $(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml) --profile minimal
           sh scripts/fetch-site-search-dump.sh
           npm run import -- --verbose
+          node scripts/check-tracking-lists.mjs
           npm run bootstrap
           bash scripts/download-language-packs.sh
-      - name: Compile and package Rei b3
+      - name: Compile and package Rei b4
         env:
           ZEN_RELEASE: "1"
         run: |
           df -h .
           npm run build
           npm run package
-          mv dist/rei-*.tar.xz rei-b3-linux-x64.tar.xz
+          mv dist/rei-*.tar.xz rei-b4-linux-x64.tar.xz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: rei-b3-linux-x64
-          path: rei-b3-linux-x64.tar.xz
+          name: rei-b4-linux-x64
+          path: rei-b4-linux-x64.tar.xz
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
+      - name: Check packaged Rei privacy controls
+        timeout-minutes: 24
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          tar -xJf rei-b4-linux-x64.tar.xz -C "$work"
+          exe="$work/rei/rei"
+          test -x "$exe"
+          git init -q "$work/pto"
+          git -C "$work/pto" fetch --depth=1 https://github.com/privacytests/privacytests.git 63508f7869d5e7da902e356a8b664405a900eab8
+          status=0
+          python3 scripts/test-rei-privacy.py "$exe" || status=1
+          python3 scripts/test-rei-probes.py "$work/pto" "$exe" || status=1
+          python3 scripts/test-rei-dns.py "$exe" --regions || status=1
+          bash scripts/check-dns-providers.sh "$exe" || status=1
+          exit "$status"

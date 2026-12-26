@@ -129,9 +129,9 @@
 - name: dom.security.https_first_pbm
   value: true
 
-# Use Firefox's automatic resolver selection and network compatibility checks.
+# Prefer encrypted resolution, retaining native fallback and local exclusions.
 - name: network.trr.mode
-  value: 0
+  value: 2
 
 - name: dom.webnotifications.requireuserinteraction
   value: true
@@ -210,6 +210,6 @@
 - name: network.http.referer.defaultPolicy.trackers.pbmode
   value: 1
 
-# Reduce entropy in quota estimates without changing the underlying storage.
+# Limit quota and GPU identification while retaining WebGL rendering.
 - name: privacy.fingerprintingProtection.overrides
-  value: "+DiskStorageLimit"
+  value: "+DiskStorageLimit,+WebGLRendererConstant,+WebGLVendorSanitize"
