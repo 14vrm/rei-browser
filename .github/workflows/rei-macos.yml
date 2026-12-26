@@ -30,9 +30,8 @@ jobs:
 
       - name: macOS dependencies
         run: |
-          brew install gnu-sed nasm yasm autoconf@2.13 dos2unix
+          brew install gnu-sed nasm yasm autoconf dos2unix
           echo "$(brew --prefix gnu-sed)/libexec/gnubin" >> "$GITHUB_PATH"
-          echo "$(brew --prefix autoconf@2.13)/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - name: Load Surfer CI setup
         run: npm run surfer -- ci --brand release --display-version b3
