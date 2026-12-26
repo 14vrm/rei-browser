@@ -16,6 +16,13 @@ with ZipFile(sys.argv[1]) as package:
     assert not any(n.lower().endswith("/zen.exe") for n in package.namelist())
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
         base = "chrome/browser/content/browser/rei/"
+        windows = "chrome/browser/content/browser/zen-components/windows/"
+        for module in ("ReiReleaseKey.sys.mjs", "ReiReleases.sys.mjs"):
+            assert browser.read(windows + module).replace(b"\r\n", b"\n") == (
+                Path("src/zen/about") / module
+            ).read_bytes().replace(b"\r\n", b"\n"), module
+        assert any(b"rei.privacy.expireSensitiveGrants" in browser.read(n)
+                   for n in browser.namelist() if n.endswith("/SitePermissions.sys.mjs"))
         for file in ("index.html", "style.css", "fuji.svg", "rei.svg"):
             assert browser.read(base + file).replace(b"\r\n", b"\n") == (
                 Path("src/zen/welcome/rei") / file
@@ -24,6 +31,8 @@ with ZipFile(sys.argv[1]) as package:
         assert b'pref("startup.homepage_welcome_url", "resource:///chrome/browser/content/browser/rei/index.html");' in prefs
         assert b'pref("startup.homepage_welcome_url.additional", "");' in prefs
     with ZipFile(BytesIO(read("omni.ja"))) as toolkit:
+        assert any(b"rei.privacy.strictInitialized" in toolkit.read(n)
+                   for n in toolkit.namelist() if n.endswith("/ContentBlockingPrefs.sys.mjs"))
         constants = next(toolkit.read(n).decode() for n in toolkit.namelist() if n.endswith("/AppConstants.sys.mjs"))
         assert re.search(r'MOZ_APP_VERSION_DISPLAY:\s*"' + re.escape(display) + '"', constants)
         assert 'ZEN_FIREFOX_VERSION: "162.0.2"' in constants

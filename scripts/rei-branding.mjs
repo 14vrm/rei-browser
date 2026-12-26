@@ -12,7 +12,7 @@ const prefs = new Map([
   ["startup.homepage_welcome_url", home],
   ["startup.homepage_welcome_url.additional", ""],
   ["startup.homepage_override_url", home + "#release"],
-  ["app.update.url.manual", repo + "/actions/workflows/rei-windows.yml"],
+  ["app.update.url.manual", repo + "/releases"],
   ["app.update.url.details", home + "#release"],
   ["app.releaseNotesURL", home + "#release"],
   ["app.releaseNotesURL.aboutDialog", home + "#release"],

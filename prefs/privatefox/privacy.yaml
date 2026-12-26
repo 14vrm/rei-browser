@@ -120,3 +120,50 @@
 
 - name: privacy.userContext.ui.enabled
   value: true
+
+# Rei privacy defaults. Firefox's category manager applies the complete
+# Strict definition once, then preserves explicit changes and site exceptions.
+- name: dom.security.https_first
+  value: true
+
+- name: dom.security.https_first_pbm
+  value: true
+
+# Use Firefox's automatic resolver selection and network compatibility checks.
+- name: network.trr.mode
+  value: 0
+
+- name: dom.webnotifications.requireuserinteraction
+  value: true
+
+- name: permissions.desktop-notification.postPrompt.enabled
+  value: false
+
+- name: rei.privacy.cleanCopiedLinks
+  value: true
+
+- name: rei.privacy.expireSensitiveGrants
+  value: true
+
+- name: rei.privacy.strictInitialized
+  value: false
+
+- name: privacy.resistFingerprinting
+  value: false
+
+# Add known click identifiers to Firefox's remotely maintained strip list.
+# Preserve functional parameters such as OAuth state, codes and signatures.
+- name: privacy.query_stripping.strip_list
+  value: "fbclid gclid dclid msclkid twclid ttclid igshid mc_eid mkt_tok yclid wbraid gbraid li_fat_id _hsenc _hsmi"
+
+- name: privacy.partition.network_state
+  value: true
+
+- name: browser.send_pings
+  value: false
+
+- name: network.dns.disablePrefetch
+  value: true
+
+- name: network.prefetch-next
+  value: false

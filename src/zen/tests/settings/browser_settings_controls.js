@@ -196,47 +196,14 @@ add_task(async function test_performance_settings() {
 });
 
 add_task(async function test_update_settings() {
-  if (!AppConstants.MOZ_UPDATER) {
-    return;
-  }
-  const { UpdateUtils } = ChromeUtils.importESModule(
-    "resource://gre/modules/UpdateUtils.sys.mjs"
-  );
-  const wasAutomatic = await UpdateUtils.getAppUpdateAutoEnabled();
   const win = await openSettingsWindow();
   const doc = win.document;
-  ok(!doc.getElementById("zen-settings-updates").hidden, "Updates are shown");
-  const version = doc.getElementById("zen-settings-update-version");
-  await doc.l10n.translateElements([version]);
-  ok(
-    version.textContent.includes(AppConstants.MOZ_APP_VERSION_DISPLAY),
-    "With the version that is installed"
-  );
-
-  const list = doc.getElementById("zen-settings-update-install");
-  const current = wasAutomatic ? "auto" : "manual";
-  const other = wasAutomatic ? "manual" : "auto";
-  await TestUtils.waitForCondition(
-    () => !list.disabled,
-    "The automatic update setting is read"
-  );
-  is(list.value, current, "And shown");
-  list.value = other;
-  list.doCommand();
-  await TestUtils.waitForCondition(
-    () => !list.disabled && list.value == other,
-    "Choosing the other option changes it"
-  );
-  is(
-    await UpdateUtils.getAppUpdateAutoEnabled(),
-    !wasAutomatic,
-    "And stores the new value"
-  );
-
-  await UpdateUtils.setAppUpdateAutoEnabled(wasAutomatic);
-  await TestUtils.waitForCondition(
-    () => list.value == current,
-    "A change made elsewhere shows up"
-  );
+  ok(!doc.getElementById("zen-settings-update-install"), "No automatic installer");
+  if (!doc.getElementById("zen-settings-updates").hidden) {
+    const version = doc.getElementById("zen-settings-update-version");
+    await doc.l10n.translateElements([version]);
+    ok(version.textContent.includes(AppConstants.MOZ_APP_VERSION_DISPLAY),
+      "The installed version is shown");
+  }
   await BrowserTestUtils.closeWindow(win);
 });

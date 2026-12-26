@@ -467,6 +467,8 @@ class nsZenSettingsWindow {
     const preferencesPanes = {
       "open-mods": "paneZenMarketplace",
       "open-sync-settings": "paneSync",
+      "open-etp": "paneEtp",
+      "open-doh": "paneDnsOverHttps",
       "open-privacy-settings": "panePrivacy",
       "open-search-settings": "paneSearch",
       "open-passwords-settings": "panePasswordsAutofill",

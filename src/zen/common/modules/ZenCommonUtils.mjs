@@ -105,7 +105,9 @@ window.gZenCommonActions = {
   getCurrentURLs() {
     const titleOf = tab => tab.linkedBrowser.contentTitle || tab.label;
     const exposableURIOf = uri =>
-      lazy.BrowserUtils.getExposableURI(uri, { stripTracking: true });
+      lazy.BrowserUtils.getExposableURI(uri, {
+        stripTracking: Services.prefs.getBoolPref("rei.privacy.cleanCopiedLinks", true),
+      });
     const uriOf = browser => {
       try {
         if (browser.userTypedValue) {

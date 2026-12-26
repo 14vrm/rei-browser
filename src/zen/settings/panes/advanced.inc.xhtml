@@ -4,6 +4,41 @@
 
         <html:section id="zen-settings-pane-advanced" class="zen-settings-pane" role="tabpanel" data-pane="advanced" hidden="hidden">
           <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-privacy-title"/>
+            <html:p class="zen-settings-note" data-l10n-id="rei-privacy-note"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-gpc"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="privacy.globalprivacycontrol.enabled"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-https"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="dom.security.https_first"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-clean"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.privacy.cleanCopiedLinks"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-notifications"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="dom.webnotifications.requireuserinteraction"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-expire"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.privacy.expireSensitiveGrants"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-privacy-rfp"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="privacy.resistFingerprinting"/>
+              </html:div>
+              <html:div class="zen-settings-row">
+                <html:button class="zen-settings-button" data-action="open-etp" data-l10n-id="rei-privacy-etp"/>
+                <html:button class="zen-settings-button" data-action="open-doh" data-l10n-id="rei-privacy-doh"/>
+              </html:div>
+            </html:div>
+          </html:div>
+
+          <html:div class="zen-settings-group">
             <html:h2 data-l10n-id="zen-settings-window-browsing-header"/>
             <html:div class="zen-settings-card">
               <html:div class="zen-settings-row zen-settings-toggle-row">

@@ -277,3 +277,15 @@ zen-settings-window-drag-from-content = Drag the window from the top of the page
 zen-settings-window-compact-flash-popup = Briefly show the toolbar when switching tabs in compact mode
 zen-settings-window-performance-header = Performance
 zen-settings-window-more-settings = All Settings…
+
+## Rei privacy controls
+rei-privacy-title = Privacy and security
+rei-privacy-note = Tracking protection starts in Strict mode. If a site stops working, use the shield in the address bar to make an exception for that site.
+rei-privacy-gpc = Ask sites not to sell or share my data (Global Privacy Control)
+rei-privacy-https = Try HTTPS first in regular windows
+rei-privacy-clean = Remove known trackers when copying links
+rei-privacy-notifications = Require interaction before a site can request notifications
+rei-privacy-expire = Expire new saved camera, microphone and location permissions after 30 days
+rei-privacy-rfp = Resist fingerprinting (may affect site layout, time zones and media)
+rei-privacy-etp = Tracking protection and cookies
+rei-privacy-doh = DNS over HTTPS

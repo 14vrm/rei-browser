@@ -1,0 +1,27 @@
+diff --git a/browser/components/protections/ContentBlockingPrefs.sys.mjs b/browser/components/protections/ContentBlockingPrefs.sys.mjs
+--- a/browser/components/protections/ContentBlockingPrefs.sys.mjs
++++ b/browser/components/protections/ContentBlockingPrefs.sys.mjs
+@@ -518,6 +518,23 @@
+
+   init() {
+     this.setPrefExpectationsAndUpdate();
++    // Firefox records Standard as a user value even on an untouched profile.
++    // Apply the complete Strict rule set once. Respect custom and managed
++    // profiles, and never reapply after the user selects another category.
++    const marker = "rei.privacy.strictInitialized";
++    if (!Services.prefs.getBoolPref(marker, false)) {
++      const policies = Services.policies.getActivePolicies();
++      if (
++        !Services.prefs.prefIsLocked(this.PREF_CB_CATEGORY) &&
++        !policies?.EnableTrackingProtection &&
++        !policies?.Cookies &&
++        this.prefsMatch("standard")
++      ) {
++        Services.prefs.setStringPref(this.PREF_CB_CATEGORY, "strict");
++        this.updateCBCategory(false);
++      }
++      Services.prefs.setBoolPref(marker, true);
++    }
+     this.matchCBCategory();
+
+     for (let prefix of PREF_PREFIXES_TO_OBSERVE) {

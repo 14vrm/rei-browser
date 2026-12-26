@@ -11,7 +11,6 @@ ChromeUtils.defineESModuleGetters(lazy, {
   LaunchOnLogin: "resource://gre/modules/LaunchOnLogin.sys.mjs",
   ShellService: "moz-src:///browser/components/shell/ShellService.sys.mjs",
   UIState: "resource://services-sync/UIState.sys.mjs",
-  UpdateUtils: "resource://gre/modules/UpdateUtils.sys.mjs",
   Weave: "resource://services-sync/main.sys.mjs",
 });
 
@@ -26,8 +25,6 @@ const kDefaultAvatar = "chrome://browser/skin/fxa/avatar.svg";
 const kJustNowMs = 60 * 1000;
 const kLaunchOnLoginPref = "browser.startup.windowsLaunchOnLogin.enabled";
 
-const kAutoUpdateTopic = "auto-update-config-change";
-const kUpdateHistoryURL = "chrome://mozapps/content/update/history.xhtml";
 
 export class ZenSettingsGeneral {
   constructor(settings) {
@@ -61,7 +58,6 @@ export class ZenSettingsGeneral {
           sync.openConnectAnotherDevice(entryPoint)
         ),
       "sync-sign-out": () => this.#withBrowserSync(sync => sync.disconnect()),
-      "show-update-history": () => this.settings.openDialog(kUpdateHistoryURL),
     };
   }
 
@@ -323,7 +319,8 @@ export class ZenSettingsGeneral {
 
   #initUpdates() {
     if (
-      !lazy.AppConstants.MOZ_UPDATER ||
+      lazy.AppConstants.platform !== "win" ||
+      !Services.appinfo.XPCOMABI.startsWith("x86_64-") ||
       Services.sysinfo.getProperty("isPackagedApp") ||
       !Services.policies.isAllowed("appUpdate")
     ) {
@@ -336,37 +333,5 @@ export class ZenSettingsGeneral {
       { version: lazy.AppConstants.MOZ_APP_VERSION_DISPLAY }
     );
 
-    const list = document.getElementById("zen-settings-update-install");
-    const updateService = Cc[
-      "@mozilla.org/updates/update-service;1"
-    ].getService(Ci.nsIApplicationUpdateService);
-    const isLocked =
-      lazy.UpdateUtils.appUpdateAutoSettingIsLocked() ||
-      updateService.manualUpdateOnly;
-    const setDisabled = disabled => {
-      list.disabled = disabled;
-    };
-    setDisabled(true);
-    const render = async () => {
-      try {
-        const isAutomatic = await lazy.UpdateUtils.getAppUpdateAutoEnabled();
-        list.value = isAutomatic ? "auto" : "manual";
-      } catch (ex) {
-        console.error("Failed to read the automatic update setting", ex);
-      }
-      setDisabled(isLocked);
-    };
-    list.addEventListener("command", async () => {
-      const isAutomatic = list.value == "auto";
-      setDisabled(true);
-      try {
-        await lazy.UpdateUtils.setAppUpdateAutoEnabled(isAutomatic);
-      } catch (ex) {
-        console.error("Failed to store the automatic update setting", ex);
-      }
-      render();
-    });
-    this.settings.watchTopics([kAutoUpdateTopic], render);
-    render();
   }
 }

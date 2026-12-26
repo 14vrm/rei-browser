@@ -1,0 +1,31 @@
+diff --git a/browser/modules/SitePermissions.sys.mjs b/browser/modules/SitePermissions.sys.mjs
+--- a/browser/modules/SitePermissions.sys.mjs
++++ b/browser/modules/SitePermissions.sys.mjs
+@@ -611,11 +611,26 @@
+         perms_scope = Services.perms.EXPIRE_POLICY;
+       }
+
++      // Limit newly remembered web grants. Never shorten an enterprise
++      // policy, change a block, or extend a temporary/session grant.
++      let expires = 0;
++      if (
++        scope === this.SCOPE_PERSISTENT &&
++        state === this.ALLOW &&
++        ["geo", "camera", "microphone"].includes(permissionID) &&
++        principal.isContentPrincipal &&
++        ["http", "https"].includes(principal.scheme) &&
++        Services.prefs.getBoolPref("rei.privacy.expireSensitiveGrants", true)
++      ) {
++        perms_scope = Services.perms.EXPIRE_TIME;
++        expires = Date.now() + 30 * 24 * 60 * 60 * 1000;
++      }
+       Services.perms.addFromPrincipal(
+         principal,
+         permissionID,
+         state,
+-        perms_scope
++        perms_scope,
++        expires
+       );
+     }
+   },

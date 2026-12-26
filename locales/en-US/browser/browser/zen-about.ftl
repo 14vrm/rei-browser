@@ -62,3 +62,11 @@ zen-about-community = { -brand-short-name } is free and open source, built on { 
 zen-about-license = License
 zen-about-rights = Your rights
 zen-about-privacy = Upstream privacy policy
+
+rei-update-source = Check GitHub Releases for signed Windows updates.
+rei-update-no-newer = No newer release is listed on GitHub.
+rei-update-save = Download verified installer
+rei-update-verifying = Downloading and verifying the installer…
+rei-update-unverified = Could not retrieve or verify the release.
+rei-update-saved = Verified { $name }. Open it in Downloads to install.
+rei-update-save-failed = Could not verify or save the installer. Check Downloads for an existing copy.

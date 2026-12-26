@@ -3,10 +3,6 @@
 
 "use strict";
 
-const { AppUpdater } = ChromeUtils.importESModule(
-  "resource://gre/modules/AppUpdater.sys.mjs"
-);
-
 const kAboutURL =
   "chrome://browser/content/zen-components/windows/zen-about.xhtml";
 
@@ -39,9 +35,6 @@ async function openZenAboutDialog() {
   openAboutDialog();
   const win = await opened;
   await win.document.l10n.ready;
-  // The dialog starts a real update check on open; keep the test in control
-  // of the status row instead.
-  win.zenAboutDialog.stopUpdateChecks();
   return win;
 }
 
@@ -117,66 +110,16 @@ add_task(async function test_about_links() {
   await BrowserTestUtils.closeWindow(win);
 });
 
-add_task(async function test_about_update_states() {
+add_task(async function test_about_manual_updates() {
   const win = await openZenAboutDialog();
   const doc = win.document;
-  const dialog = win.zenAboutDialog;
-  const section = doc.getElementById("zen-about-update");
-  const text = doc.getElementById("zen-about-update-text");
-  const button = doc.getElementById("zen-about-update-button");
-
-  if (!AppConstants.MOZ_UPDATER) {
-    ok(section.hidden, "Builds without an updater hide the update row");
-    await BrowserTestUtils.closeWindow(win);
-    return;
+  if (!doc.getElementById("zen-about-update").hidden &&
+      Services.policies.isAllowed("appUpdate")) {
+    is(doc.getElementById("zen-about-update").dataset.state, "never-checked",
+      "Opening About does not contact GitHub");
+    is(doc.getElementById("zen-about-update-button").dataset.l10nId,
+      "zen-about-update-check", "Release checks are user initiated");
   }
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.CHECKING);
-  is(section.dataset.state, "checking", "Checking state is reflected");
-  is(
-    text.getAttribute("data-l10n-id"),
-    "zen-about-update-checking",
-    "Checking text is shown"
-  );
-  ok(button.hidden, "No action while checking");
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.DOWNLOADING, 25, 100);
-  is(section.dataset.state, "downloading", "Downloading state is reflected");
-  ok(
-    doc.l10n.getAttributes(text).args.transfer,
-    "Downloading text carries the transfer amount"
-  );
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.READY_FOR_RESTART);
-  is(section.dataset.state, "ready", "Ready state is reflected");
-  ok(!button.hidden, "Restart button is offered");
-  is(
-    button.getAttribute("data-l10n-id"),
-    "zen-about-update-restart",
-    "Restart button is labelled"
-  );
-  ok(button.classList.contains("primary"), "Restart is the primary action");
-  is(doc.activeElement, button, "Restart button takes focus so Enter works");
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.DOWNLOAD_FAILED);
-  is(section.dataset.state, "failed", "Failed state is reflected");
-  is(
-    button.getAttribute("data-l10n-id"),
-    "zen-about-update-download-manually",
-    "A failed download offers the manual download"
-  );
-  ok(!button.classList.contains("primary"), "Manual download is secondary");
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.NO_UPDATES_FOUND);
-  await TestUtils.waitForCondition(
-    () => section.dataset.state == "up-to-date",
-    "Up to date state shows once the minimum checking time passes"
-  );
-  ok(button.hidden, "Up to date offers no further action");
-
-  dialog.onUpdateStatus(AppUpdater.STATUS.NO_UPDATER);
-  ok(section.hidden, "No updater hides the update row");
-
   await BrowserTestUtils.closeWindow(win);
 });
 
