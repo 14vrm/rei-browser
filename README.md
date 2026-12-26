@@ -8,22 +8,30 @@
 
 <img src="configs/branding/release/logo128.png" width="80" alt="Rei">
 
-Rei is a desktop browser with vertical tabs, workspaces and a dedicated
-settings window. The b3 development version targets Windows x64.
+Rei is a desktop browser with vertical tabs, workspaces, a Fuji sunrise
+theme and a dedicated settings window. **b3** is a development build.
+Enhanced Tracking Protection starts in Strict mode. Use the shield in
+the address bar to add a site exception if a page stops working.
 
-## Building and checking a package
+## Builds
 
-The [Windows workflow](.github/workflows/rei-windows.yml) builds an unsigned
-installer and portable ZIP on manual dispatch. Run the offline session tests
-with `node --test scripts/test-rei-tor.mjs`. Check a packaged ZIP with
-`python scripts/verify-rei.py rei-b3-win64.zip`.
+Run a platform workflow manually and download its artifact from the
+completed run. Artifacts expire after seven days.
 
-The Tor window is an unavailable experiment. Ordinary private windows do
-not use Tor. See the [release criteria](docs/tor-window.md).
+| Platform | Workflow | Package |
+| --- | --- | --- |
+| Windows x64 | [Windows](https://github.com/14vrm/rei-browser/actions/workflows/rei-windows.yml) | Installer and portable ZIP |
+| Linux x64 | [Linux](https://github.com/14vrm/rei-browser/actions/workflows/rei-linux.yml) | tar.xz |
+| macOS Apple Silicon | [macOS](https://github.com/14vrm/rei-browser/actions/workflows/rei-macos.yml) | DMG |
 
-## Upstream
+Builds are unsigned development artifacts. [Release verification](docs/rei-releases.md)
+covers Windows installer metadata. Ordinary private windows do not route
+through Tor. The [Tor experiment](docs/tor-window.md) remains disabled.
 
-Based on [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
+## Development
+
+Read the [contribution guide](CONTRIBUTING.md) for local checks.
+Rei builds on [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
 at `05e2b84a651c98e16c7e5d574d32bd69c0efd009` and Firefox 162.0.2.
-See the [original project credits](docs/upstream-README.md) and source license
-notices. Upstream signing credentials and DRM authorization are not included.
+See [upstream credits](docs/upstream-README.md) and the source license
+notices. Upstream DRM authorization and signing credentials do not transfer to Rei.

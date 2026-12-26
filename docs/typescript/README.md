@@ -6,7 +6,7 @@
 
 # TypeScript
 
-Zen's chrome code stays plain JavaScript. TypeScript is used only to check it:
+Rei's chrome code stays plain JavaScript. TypeScript is used only to check it:
 no `.ts` files, no compile step, no emit. The point is autocompletion and
 catching mistakes that eslint cannot see, such as calling a Gecko method that
 does not exist or passing a number where an interface wants a string.
@@ -24,13 +24,13 @@ no engine: it runs straight after `npm ci`, before the Firefox download.
 | --- | --- |
 | Compiler options | [tsconfig.json](../../tsconfig.json) |
 | Gecko type definitions | `src/zen/@types/`, vendored from the engine's `tools/@types` |
-| Zen's own globals | `src/zen/@types/zen-globals.d.ts`, written by hand |
-| Zen WebIDL types | `src/zen/@types/zen.d.ts`, generated |
+| Rei's own globals | `src/zen/@types/zen-globals.d.ts`, written by hand |
+| Rei WebIDL types | `src/zen/@types/zen.d.ts`, generated |
 | Refreshing the vendored types | `python3 scripts/update_ts_types.py` (needs the engine) |
 
 Because those definitions are in the repo, the Gecko API, the DOM and the
 chrome window globals all resolve without a Firefox checkout. `Services.prefs`,
-`Ci`, `Cc`, `gBrowser` and Zen's `gZenWorkspaces` are all known names.
+`Ci`, `Cc`, `gBrowser` and Rei's `gZenWorkspaces` are all known names.
 
 ## Checking is opt-in, per file
 

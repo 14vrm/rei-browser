@@ -6,7 +6,7 @@
 
 # Coding style
 
-Zen follows Firefox's coding style, because almost everything here is either
+Rei follows Firefox's coding style, because almost everything here is either
 patched into the Firefox tree or loaded into its chrome. These documents come
 from `docs/code-quality/coding-style` in mozilla-central and are reproduced
 under the MPL 2.0, with their Sphinx directives and cross-references rewritten
@@ -34,9 +34,9 @@ rules worth reading here are the ones a linter cannot check.
 
 Type checking has its own section: see [docs/typescript](../typescript/README.md).
 
-## Where these differ from Zen
+## Where these differ from Rei
 
-Two Zen-specific rules are not in these documents:
+Two Rei-specific rules are not in these documents:
 
 - Comments are kept to a strict minimum: name things so the code explains
   itself, and comment only what the code cannot show, such as an external
@@ -45,5 +45,5 @@ Two Zen-specific rules are not in these documents:
   [style-tokens.md](../style-tokens.md); `use-design-tokens` enforces it.
 
 Anything these documents say about filing bugs, Phabricator, or Mozilla's
-Matrix rooms applies to Firefox rather than to Zen. For Zen, see
+Matrix rooms applies to Firefox rather than to Rei. For Rei, see
 [CONTRIBUTING.md](../../CONTRIBUTING.md).
