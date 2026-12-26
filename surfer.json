@@ -20,9 +20,9 @@
       "brandShortName": "Rei",
       "brandFullName": "Rei Browser",
       "release": {
-        "displayVersion": "1.28b",
+        "displayVersion": "b2",
         "github": {
-          "repo": "zen-browser/desktop"
+          "repo": "14vrm/rei-browser"
         },
         "archives": {
           "windows": "windows.mar",
@@ -42,7 +42,7 @@
       "release": {
         "displayVersion": "1.29t",
         "github": {
-          "repo": "zen-browser/desktop"
+          "repo": "14vrm/rei-browser"
         }
       }
     }

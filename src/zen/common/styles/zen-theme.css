@@ -11,7 +11,7 @@
 :root {
   /* Default values */
   --zen-border-radius: 7px;
-  --zen-primary-color: AccentColor;
+  --zen-primary-color: #8864b3;
 
   --zen-background-opacity: 1;
 
@@ -202,7 +202,7 @@
   --zen-hidden-toolbar-transition: var(--zen-hidden-toolbar-transition-duration) ease-in-out;
 
   /* XUL */
-  --zen-main-browser-background: light-dark(rgb(235, 235, 235), #1b1b1b);
+  --zen-main-browser-background: light-dark(#f1eafa, #241f33);
   --zen-main-browser-background-toolbar: var(--zen-main-browser-background);
 
   --browser-area-z-index-toolbox: 2 !important;

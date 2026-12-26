@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+html{background:#fbf6f4;color:#302844;font:17px/1.55 system-ui,sans-serif;scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:.28em}
+a:focus-visible{outline:3px solid #452876;outline-offset:5px}
+header,nav,header a,.action{display:flex;align-items:center}
+header{position:absolute;inset:0 0 auto;padding:clamp(18px,3vw,42px) 5%;justify-content:space-between}
+header a,.action{text-decoration:none;font-weight:600}
+header>a{gap:12px;font-size:1.14rem;letter-spacing:-.04em}
+nav{gap:3vw;font-size:.88rem}
+nav a:hover{text-decoration:underline}
+.sunrise{height:100svh;min-height:max(610px,58vw);text-align:center;padding:clamp(80px,12vh,180px) 18px 0;background:#ede4f8 url(fuji.svg) center / cover no-repeat}
+h1,h2{font:normal clamp(58px,min(8vw,10vh),130px)/1.02 Georgia,serif;letter-spacing:-.064em}
+em{color:#684387}
+.sunrise p{margin:14px auto 22px;color:#514666;font-size:clamp(16px,1.4vw,21px)}
+.action{display:inline-flex;gap:24px;background:#67428c;color:white;padding:12px 22px;border-radius:28px;font-size:16px;transition:background .2s}
+.action:hover{background:#4d2e70}
+.action span{font-size:1.25em;line-height:1}
+#guide,#release{padding:clamp(64px,9vw,130px) 7%;max-width:1300px;margin:auto}
+h2{font-size:clamp(42px,5vw,78px)}
+ol{list-style:none;padding:0;counter-reset:steps;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:60px 0 0}
+li{border-top:1px solid #c9b9d1;padding-top:20px}
+li:before{counter-increment:steps;content:counter(steps,decimal-leading-zero);font:italic 30px Georgia;color:#815991}
+h3{margin:20px 0 10px;font-size:1.2rem;letter-spacing:-.035em}
+kbd{font:inherit;font-size:.9em;border:1px solid #c3b7c8;border-bottom-width:2px;border-radius:5px;padding:0 5px}
+#release{border-top:1px solid #c9b9d1}
+#release p{max-width:55ch;margin:24px 0}
+#release a{color:#613e83}
+@media(min-width:741px) and (max-height:760px){
+ header{padding-block:18px}
+ .sunrise p{margin:8px auto 14px}
+ .action{padding:9px 20px}
+}
+@media(max-width:740px){
+ nav a:first-child{display:none}
+ .sunrise{background-size:cover;padding-top:15svh}
+ h1{font-size:clamp(38px,11vw,64px)}
+ .sunrise p{max-width:29ch}
+ ol{grid-template-columns:1fr;gap:34px;margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

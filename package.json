@@ -7,6 +7,8 @@
   },
   "type": "module",
   "scripts": {
+    "prebuild": "node scripts/rei-branding.mjs",
+    "prebuild:ui": "node scripts/rei-branding.mjs",
     "build": "surfer build",
     "build:ui": "surfer build --ui",
     "start": "cd engine && python3 ./mach run --noprofile",

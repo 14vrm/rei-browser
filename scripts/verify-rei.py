@@ -1,0 +1,28 @@
+"""Verify the compiled browser's user-facing version and offline first run."""
+import json
+import re
+import sys
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+display = json.loads(Path("surfer.json").read_text())["brands"]["release"]["release"]["displayVersion"]
+with ZipFile(sys.argv[1]) as package:
+    def read(suffix):
+        name, = [n for n in package.namelist() if n.partition("/")[2] == suffix]
+        return package.read(name)
+
+    with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
+        base = "chrome/browser/content/browser/rei/"
+        for file in ("index.html", "style.css", "fuji.svg", "rei.svg"):
+            assert browser.read(base + file).replace(b"\r\n", b"\n") == (
+                Path("src/zen/welcome/rei") / file
+            ).read_bytes().replace(b"\r\n", b"\n"), file
+        prefs = next(browser.read(n) for n in browser.namelist() if n.endswith("/firefox-branding.js"))
+        assert b'pref("startup.homepage_welcome_url", "resource:///chrome/browser/content/browser/rei/index.html");' in prefs
+        assert b'pref("startup.homepage_welcome_url.additional", "");' in prefs
+    with ZipFile(BytesIO(read("omni.ja"))) as toolkit:
+        constants = next(toolkit.read(n).decode() for n in toolkit.namelist() if n.endswith("/AppConstants.sys.mjs"))
+        assert re.search(r'MOZ_APP_VERSION_DISPLAY:\s*"' + re.escape(display) + '"', constants)
+        assert 'ZEN_FIREFOX_VERSION: "162.0.2"' in constants
+print("Verified Rei " + display + ", Firefox 162.0.2 and the offline welcome tab")

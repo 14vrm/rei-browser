@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 zen-welcome-title-line1 = Croeso i
-zen-welcome-title-line2 = rhyngrwyd llonyddach
+zen-welcome-title-line2 = Rei
 zen-welcome-back = Nôl
 zen-welcome-skip = Hepgor am nawr
 zen-welcome-import-title = Dewch a'ch stwff gyda chi.

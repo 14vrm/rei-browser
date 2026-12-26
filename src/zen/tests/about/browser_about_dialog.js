@@ -87,13 +87,13 @@ add_task(async function test_about_links() {
   );
   is(
     doc.getElementById("zen-about-issues").href,
-    "https://github.com/zen-browser/desktop/issues",
+    "https://github.com/14vrm/rei-browser/issues",
     "Issues link points at the tracker"
   );
   const releaseNotes = doc.getElementById("zen-about-release-notes");
   ok(
-    !releaseNotes || releaseNotes.href.startsWith("http"),
-    `Release notes link is either dropped or external: ${releaseNotes?.href}`
+    !releaseNotes || releaseNotes.href.startsWith("resource:///chrome/browser/content/browser/rei/"),
+    `Release notes link is either dropped or bundled: ${releaseNotes?.href}`
   );
 
   const tabOpened = BrowserTestUtils.waitForNewTab(

@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 zen-welcome-title-line1 = Bienvenue dans
-zen-welcome-title-line2 = un Internet plus calme
+zen-welcome-title-line2 = Rei
 zen-welcome-back = Retour
 zen-welcome-skip = Ignorer pour le moment
 zen-welcome-import-title = Un nouveau départ, les mêmes favoris

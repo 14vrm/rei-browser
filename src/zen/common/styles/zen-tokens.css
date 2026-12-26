@@ -480,7 +480,7 @@
   --zen-welcome-check-border-color: light-dark(var(--color-black-alpha-30), var(--color-white-alpha-40));
 
   /** components/welcome: background-color **/
-  --zen-welcome-start-button-background: rgb(62, 115, 62);
+  --zen-welcome-start-button-background: #67428c;
   --zen-welcome-mock-browser-background: light-dark(#e2e2e2, #202020);
 
   /** components/welcome: text-color **/

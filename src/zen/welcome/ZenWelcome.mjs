@@ -427,7 +427,7 @@
       }
       gZenFolders.createFolder(tabsToGroup, {
         renameFolder: false,
-        label: "zen basics",
+        label: "Rei basics",
       });
     }
 
@@ -956,6 +956,10 @@
       }
     );
     const button = document.getElementById("zen-welcome-start-button");
+    button.setAttribute(
+      "aria-label",
+      await document.l10n.formatValue("zen-generic-next")
+    );
     button.addEventListener(
       "click",
       async () => {

@@ -1924,17 +1924,17 @@ export class nsZenThemePicker extends nsZenMultiWindowFeature {
       const getBrowserBg = () => {
         if (this.canBeTransparent) {
           if (this.isDarkMode) {
-            return "rgba(0, 0, 0, 0.4)";
+            return "rgba(34, 28, 53, 0.65)";
           }
           // On macOS (vibrancy) and Windows (Mica) a transparent light background
           // sits over a compositor material that keeps UI text readable. Linux has no
           // such material when zen.widget.linux.transparency is enabled, so a fully
           // transparent light theme leaves dark UI text unreadable (gh-15334).
           return AppConstants.platform === "linux"
-            ? "rgba(255, 255, 255, 0.4)"
-            : "transparent";
+            ? "rgba(243, 235, 250, 0.8)"
+            : "rgba(241, 232, 250, 0.55)";
         }
-        return this.isDarkMode ? "#131313" : "#e9e9e9";
+        return this.isDarkMode ? "#241f33" : "#f1eafa";
       };
       return forToolbar ? this.getToolbarModifiedBase() : getBrowserBg();
     } else if (themedColors.length === 1) {

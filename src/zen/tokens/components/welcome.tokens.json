@@ -16,7 +16,7 @@
     "--zen-welcome-sidebar-bg": { "external": true },
     "--zen-welcome-surface-bg": { "external": true },
     "--zen-welcome-tile-bg": { "external": true },
-    "--zen-welcome-start-button-background": { "value": "rgb(62, 115, 62)" },
+    "--zen-welcome-start-button-background": { "value": "#67428c" },
     "--zen-welcome-mock-browser-background": {
       "value": { "light": "#e2e2e2", "dark": "#202020" }
     }

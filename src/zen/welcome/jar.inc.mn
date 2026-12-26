@@ -5,3 +5,7 @@
         content/browser/zen-components/ZenWelcome.mjs                           (../../zen/welcome/ZenWelcome.mjs)
         content/browser/zen-styles/zen-welcome.css                              (../../zen/welcome/zen-welcome.css)
         content/browser/zen-videos/welcome-background.mp4                       (../../zen/welcome/welcome-background.mp4)
+        content/browser/rei/index.html  (../../zen/welcome/rei/index.html)
+        content/browser/rei/style.css  (../../zen/welcome/rei/style.css)
+        content/browser/rei/fuji.svg  (../../zen/welcome/rei/fuji.svg)
+        content/browser/rei/rei.svg  (../../zen/welcome/rei/rei.svg)
