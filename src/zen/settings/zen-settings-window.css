@@ -1171,18 +1171,32 @@
   }
 }
 
-:root[data-pane="all"]:not([data-filtering]) #zen-settings-panes {
-  display: flex;
-  padding: 0;
-  min-height: 0;
+#rei-settings-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: var(--zen-space-8);
+  margin-block-end: var(--zen-space-16);
 }
 
-#zen-settings-pane-all:not([hidden]),
-#rei-preferences {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  width: 100%;
-  border: none;
+#rei-settings-index button {
+  text-align: start;
+  padding: var(--zen-space-10);
+  background: var(--zen-settings-win-card-background);
+  border: 1px solid var(--zen-settings-win-card-border);
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+}
+
+#rei-settings-index button:is(:hover, [aria-current="true"]) {
+  background: color-mix(in srgb, var(--zen-primary-color, #9980cd) 24%, transparent);
+}
+
+#mainPrefPane setting-pane[hidden] {
+  display: none;
+}
+
+#mainPrefPane setting-group {
+  --card-background-color: var(--zen-settings-win-card-background);
+  --card-border-color: var(--zen-settings-win-card-border);
 }

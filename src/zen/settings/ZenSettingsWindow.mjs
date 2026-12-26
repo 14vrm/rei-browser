@@ -15,7 +15,6 @@ import { ZenSettingsShortcuts } from "./sections/ZenSettingsShortcuts.mjs";
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
-  BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   AppConstants: "resource://gre/modules/AppConstants.sys.mjs",
   SubDialogManager: "resource://gre/modules/SubDialog.sys.mjs",
 });
@@ -244,6 +243,11 @@ class nsZenSettingsWindow {
    *   with an unknown or hidden one, the first pane is shown.
    */
   showPane(pane, destination = "paneHome", query = "") {
+    this.#navigation++;
+    if (pane?.startsWith("pane")) {
+      destination = pane;
+      pane = "all";
+    }
     this.filter?.clear();
     let selected = null;
     for (const category of this.#categories) {
@@ -267,11 +271,11 @@ class nsZenSettingsWindow {
     );
     document.documentElement.setAttribute("data-pane", pane);
     document.getElementById("zen-settings-panes").scrollTop = 0;
-    if (pane == "all") {
-      this.#showPreferences(destination, query);
-    }
     for (const section of Object.values(this.sections)) {
       section.onPaneShown?.(pane);
+    }
+    if (pane == "all") {
+      return this.#showPreferences(destination, query);
     }
   }
 
@@ -348,13 +352,17 @@ class nsZenSettingsWindow {
     return button;
   }
 
-  openDialog(url, ...args) {
+  get dialogManager() {
     this.#subDialogs ??= new lazy.SubDialogManager({
       dialogStack: document.getElementById("zen-settings-dialog-stack"),
       dialogTemplate: document.getElementById("zen-settings-dialog-template"),
       dialogOptions: { styleSheets: kSubDialogStyleSheets },
     });
-    this.#subDialogs.open(url, { features: "resizable=no" }, ...args);
+    return this.#subDialogs;
+  }
+
+  openDialog(url, ...args) {
+    this.dialogManager.open(url, { features: "resizable=no" }, ...args);
   }
 
   confirm(title, body, confirmLabel, cancelLabel) {
@@ -402,65 +410,122 @@ class nsZenSettingsWindow {
 
   /* Actions */
 
-  // Use Firefox's actual settings implementation, including enterprise
-  // restrictions, platform-specific controls, subdialogs and search.
-  #pendingPreferences = null;
+  #registered = false;
+  #navigation = 0;
 
-  #showPreferences(destination, query) {
-    const browser = document.getElementById("rei-preferences");
-    // Firefox preference controls obtain these services from their hosting
-    // chrome window. Resolve on demand so closing the opener is harmless.
-    for (const key of [
-      "BrowserAddonUI", "ZoomManager", "ZoomUI", "FullZoom", "gUIDensity",
-      "gSync", "gBrowser",
-    ]) {
-      if (!(key in window)) {
-        Object.defineProperty(window, key, {
-          configurable: true,
-          get: () => lazy.BrowserWindowTracker.getTopWindow()?.[key],
-        });
-      }
-    }
-    const select = async () => {
-      const win = browser.contentWindow;
-      if (
-        browser.currentURI.specIgnoringRef != "about:preferences" ||
-        !browser.contentPrincipal.isSystemPrincipal
-      ) {
-        return;
-      }
-      const backLink = browser.contentDocument.getElementById("category-zen-settings");
-      if (backLink) {
-        backLink.hidden = true;
-      }
-      if (!query) {
-        await win.gotoPref(destination);
-        return;
-      }
-      const search = win.gSearchResultsPane;
-      search.searchInput.value = query;
-      await search.searchFunction({ target: search.searchInput });
-    };
-    if (
-      browser.contentPrincipal?.isSystemPrincipal &&
-      browser.contentWindow?.gSearchResultsPane?.inited
-    ) {
-      select().catch(console.error);
-      return;
-    }
-    const loading = !!this.#pendingPreferences;
-    this.#pendingPreferences = select;
-    if (loading) {
-      return;
-    }
-    browser.addEventListener("Initialized", () => {
-      const pending = this.#pendingPreferences;
-      this.#pendingPreferences = null;
-      pending().catch(console.error);
-    }, { capture: true, once: true });
-    browser.loadURI(Services.io.newURI("about:preferences"), {
-      triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+  #initNativePanes() {
+    window.Preferences.forceEnableInstantApply();
+    Object.defineProperty(window, "gSubDialog", {
+      configurable: true,
+      get: () => this.dialogManager,
     });
+    window.gotoPref = target => this.showPane("all", target || "paneHome");
+    const configs = { ...window.reiPaneConfigs };
+    configs.customHomepage = {
+      parent: "home",
+      groupIds: ["customHomepage"],
+      l10nId: "home-custom-homepage-subpage",
+      module: "chrome://browser/content/preferences/config/home-startup.mjs",
+    };
+    if (lazy.AppConstants.platform == "win" &&
+        Services.prefs.getBoolPref("browser.shell.customIcon.enabled", false) &&
+        !Services.sysinfo.getProperty("hasWinPackageId")) {
+      configs.browserIcon = {
+        parent: "appearance",
+        l10nId: "appearance-browser-icon-subpage-title",
+        groupIds: ["browserIconBasic", "browserIconBonus"],
+        module: "chrome://browser/content/preferences/config/browser-icon.mjs",
+      };
+    }
+    const index = document.getElementById("rei-settings-index");
+    window.SettingPaneManager.registerPanes(configs);
+    for (const pane of document.querySelectorAll("#mainPrefPane setting-pane")) {
+      if (pane.isSubPane || !window.SettingPaneManager.isVisible(pane.paneId)) {
+        continue;
+      }
+      const button = document.createElementNS("http://www.w3.org/1999/xhtml", "button");
+      document.l10n.formatMessages([{ id: pane.config.l10nId }]).then(([message]) => {
+        button.textContent = message?.value ||
+          message?.attributes?.find(attr => attr.name == "heading" || attr.name == "label")?.value ||
+          message?.attributes?.[0]?.value || pane.paneId;
+      });
+      button.dataset.destination = pane.paneId;
+      button.addEventListener("click", () => this.showPane("all", pane.name));
+      index.append(button);
+    }
+    this.#registered = true;
+  }
+
+  async #showPreferences(destination, query) {
+    if (!this.#registered) {
+      this.#initNativePanes();
+    }
+    const current = this.#navigation;
+    const mods = document.getElementById("rei-mods");
+    mods.hidden = destination != "paneZenMarketplace";
+    document.getElementById("rei-settings-index").hidden = !mods.hidden;
+    const panes = [...document.querySelectorAll("#mainPrefPane setting-pane")];
+    for (const pane of panes) {
+      pane.hidden = true;
+    }
+    if (!mods.hidden) {
+      const template = mods.querySelector("template");
+      if (template) {
+        template.replaceWith(template.content);
+        for (const item of mods.querySelectorAll("[data-category]")) {
+          item.hidden = false;
+        }
+        await window.gZenMarketplaceManager.init();
+      }
+      return;
+    }
+    const [category, ...parts] = destination.split("-");
+    const resolved = window.reiResolveCategory(category, parts.join("-"));
+    const available = panes.filter(p => window.SettingPaneManager.isVisible(p.paneId));
+    const target = available.find(p => p.paneId == resolved.category) ??
+      panes.find(p => p.paneId == "home");
+    const parent = window.SettingPaneManager.getWithParents(target.paneId)[0].id;
+    for (const button of document.querySelectorAll("#rei-settings-index button")) {
+      button.setAttribute("aria-current", String(!query && button.dataset.destination == parent));
+    }
+    const words = query.toLocaleLowerCase().split(/\s+/);
+    for (const pane of available) {
+      if (query ? pane.isSubPane : pane !== target) {
+        continue;
+      }
+      if (!pane.initialized) {
+        pane.init();
+      }
+      pane.hidden = false;
+      await pane.updateComplete;
+      if (current != this.#navigation || this.currentPane != "all") {
+        return;
+      }
+      window.gLastCategory.category = pane.name;
+      document.dispatchEvent(new CustomEvent("paneshown", {
+        bubbles: true, detail: { category: pane.name, subcategory: resolved.subcategory },
+      }));
+      if (query) {
+        await document.l10n.translateFragment(pane);
+        if (current != this.#navigation) {
+          return;
+        }
+        const labels = [...pane.querySelectorAll("[label], [aria-label], [data-l10n-id]")];
+        const text = [pane.textContent, ...labels.flatMap(el => [
+          el.getAttribute("label"), el.getAttribute("aria-label"), el.dataset.l10nId,
+        ])].join(" ").toLocaleLowerCase();
+        if (!words.every(word => text.includes(word))) {
+          pane.hidden = true;
+        }
+      }
+    }
+    if (query) {
+      document.getElementById("zen-settings-filter-empty").hidden = available.some(p => !p.hidden);
+    }
+    if (resolved.subcategory) {
+      target.querySelector('[data-subcategory="' + CSS.escape(resolved.subcategory) + '"]')
+        ?.scrollIntoView({ block: "center" });
+    }
   }
 
   #initActions() {

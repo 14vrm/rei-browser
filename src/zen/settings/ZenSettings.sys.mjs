@@ -39,10 +39,10 @@ class nsZenSettings {
    * @returns {boolean} Whether the request was handled here.
    */
   handleOpenPreferences(paneID, extraArgs) {
-    if (paneID || extraArgs?.urlParams) {
+    if (extraArgs?.urlParams || (paneID && !/^pane[A-Z]/.test(paneID))) {
       return false;
     }
-    this.open();
+    this.open(paneID);
     return true;
   }
 

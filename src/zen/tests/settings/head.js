@@ -43,18 +43,6 @@ async function openSettingsWindow(open = () => openPreferences()) {
   return win;
 }
 
-async function expectFirefoxSettingsTab(callback) {
-  await BrowserTestUtils.withNewTab("about:mozilla", async () => {
-    const tabOpened = BrowserTestUtils.waitForNewTab(
-      gBrowser,
-      url => url.startsWith("about:preferences"),
-      true
-    );
-    await callback();
-    BrowserTestUtils.removeTab(await tabOpened);
-  });
-}
-
 function toggleFor(win, pref) {
   return win.document.querySelector(`moz-toggle[data-pref="${pref}"]`);
 }

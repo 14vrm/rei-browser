@@ -9,7 +9,7 @@ add_task(async function test_open_preferences_opens_zen_window_once() {
   is(
     win.document.documentElement.getAttribute("windowtype"),
     ZenSettings.windowType,
-    "openPreferences() opens Zen's settings window"
+    "openPreferences() opens Rei's settings window"
   );
   is(gBrowser.tabs.length, tabCount, "No settings tab was opened");
   ok(isPaneShown(win, "general"), "The window starts on the General pane");
@@ -31,10 +31,13 @@ add_task(async function test_open_with_initial_pane() {
   await BrowserTestUtils.closeWindow(win);
 });
 
-add_task(async function test_pane_requests_still_reach_firefox_settings() {
-  await closeSettingsWindows();
-  await expectFirefoxSettingsTab(() => openPreferences("paneGeneral"));
-  is(countSettingsWindows(), 0, "A pane request doesn't open Zen's window");
+add_task(async function test_preference_request_opens_native_controls() {
+  const tabCount = gBrowser.tabs.length;
+  const win = await openSettingsWindow(() => openPreferences("panePrivacy"));
+  await TestUtils.waitForCondition(() => win.document.getElementById("gpcEnabled"));
+  is(gBrowser.tabs.length, tabCount, "No tab was opened");
+  ok(isPaneShown(win, "all"), "The native controls are in the settings window");
+  await BrowserTestUtils.closeWindow(win);
 });
 
 add_task(async function test_navigation() {
@@ -104,14 +107,21 @@ add_task(async function test_images_cannot_be_dragged() {
 add_task(async function test_full_settings_in_window() {
   const win = await openSettingsWindow();
   const doc = win.document;
-  const browser = doc.getElementById("rei-preferences");
-  const ready = BrowserTestUtils.waitForEvent(browser, "Initialized", true);
-  doc.querySelector('button[data-pane="all"]').click();
-  await ready;
-  is(browser.currentURI.specIgnoringRef, "about:preferences", "Native settings loaded");
-  ok(browser.contentDocument.getElementById("categories"), "All categories available");
-  doc.querySelector('[data-action="open-privacy-settings"]').click();
-  await TestUtils.waitForCondition(() => browser.currentURI.ref == "privacy");
-  is(countSettingsWindows(), 1, "Privacy stays in the dedicated window");
+  ok(!doc.querySelector("#zen-settings-pane-all browser"), "No embedded page");
+  for (const [action, pane] of [
+    ["open-privacy-settings", "panePrivacy"],
+    ["open-passwords-settings", "panePasswordsAutofill"],
+    ["open-permissions-settings", "panePermissionsData"],
+    ["open-accessibility-settings", "paneAccessibility"],
+    ["open-etp", "paneEtp"],
+    ["open-doh", "paneDnsOverHttps"],
+  ]) {
+    doc.querySelector(`[data-action="${action}"]`).click();
+    await TestUtils.waitForCondition(() => doc.querySelector(
+      `setting-pane[data-category="${pane}"]:not([hidden]) setting-control`
+    ));
+    is(doc.querySelectorAll("setting-pane:not([hidden])").length, 1, pane);
+  }
+  is(countSettingsWindows(), 1, "All categories share one window");
   await BrowserTestUtils.closeWindow(win);
 });

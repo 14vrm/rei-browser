@@ -28,7 +28,32 @@ index 3d1fb3e7de7a0e8e42155cc12170c8c8fbe141f5..0ff5de30e83b35c80e604efab8d1e972
          // Replace the template element with the nodes inside of it.
          template.replaceWith(template.content);
  
-@@ -586,6 +589,7 @@ function init_all() {
+@@ -569,3 +572,23 @@
+-document.addEventListener("DOMContentLoaded", init_all, { once: true });
++if (document.documentElement.id == "zen-settings-window") {
++  // Rei owns navigation and renders these controls directly in its window.
++  const { BrowserWindowTracker: tracker } = ChromeUtils.importESModule(
++    "resource:///modules/BrowserWindowTracker.sys.mjs"
++  );
++  for (const key of [
++    "BrowserAddonUI", "ZoomManager", "ZoomUI", "FullZoom", "gUIDensity",
++    "gSync", "gBrowser",
++  ]) {
++    if (!(key in window)) {
++      Object.defineProperty(window, key, {
++        configurable: true,
++        get: () => tracker.getTopWindow()?.[key],
++      });
++    }
++  }
++  window.reiPaneConfigs = CONFIG_PANES;
++  window.reiResolveCategory = resolveLegacyCategory;
++} else {
++  document.addEventListener("DOMContentLoaded", init_all, { once: true });
++}
+
+ function init_all() {
+@@ -586,6 +609,7 @@ function init_all() {
      document.getElementById("category-general").hidden = false;
      document.getElementById("nav-separator").hidden = true;
    }

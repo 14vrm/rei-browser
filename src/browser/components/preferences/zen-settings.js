@@ -715,7 +715,7 @@ var gZenMarketplaceManager = {
 
 {
   const zenSettingsButton = document.getElementById("category-zen-settings");
-  zenSettingsButton.addEventListener(
+  zenSettingsButton?.addEventListener(
     "click",
     event => {
       event.stopPropagation();
