@@ -13,13 +13,13 @@ jobs:
       ZEN_GA_DISABLE_PGO: "1"
       ZEN_RELEASE_BRANCH: release
     steps:
-      - uses: jlumbroso/free-disk-space@main
+      - uses: jlumbroso/free-disk-space@cf1e78c50ca91e757bab3edc229027eebfc07871 # main
         with:
           tool-cache: false
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -119,7 +119,7 @@ jobs:
 
       - name: Setup Rust
         run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain $(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml)
+          rustup toolchain install $(sed -n 's/^channel *= *"\(.*\)"/\1/p' rust-toolchain.toml) --profile minimal
           source $HOME/.cargo/env
           rustup target add x86_64-pc-windows-msvc
           # Stored in build/windows/.windows-rs-version
@@ -142,7 +142,7 @@ jobs:
           mv dist/*.en-US.win64.zip rei-b2-win64.zip
           python3 scripts/verify-rei.py rei-b2-win64.zip
           mv dist/zen.installer.exe rei-b2-setup.exe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rei-b2-win64
           path: |

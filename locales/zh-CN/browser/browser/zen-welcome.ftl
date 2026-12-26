@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 zen-welcome-title-line1 = 欢迎来到
-zen-welcome-title-line2 = Rei
+zen-welcome-title-line2 = 更平静的互联网
 zen-welcome-back = 返回
 zen-welcome-skip = 跳过
 zen-welcome-import-title = 全新出发，收藏如旧。

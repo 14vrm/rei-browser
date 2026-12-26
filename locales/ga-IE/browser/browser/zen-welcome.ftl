@@ -3,7 +3,7 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 zen-welcome-title-line1 = Fáilte go
-zen-welcome-title-line2 = Rei
+zen-welcome-title-line2 = idirlíon níos ciúine
 zen-welcome-back = Ar ais
 zen-welcome-skip = Léim ar feadh tamaill
 zen-welcome-import-title = Tús Úr, Leabharmharcanna Céanna
