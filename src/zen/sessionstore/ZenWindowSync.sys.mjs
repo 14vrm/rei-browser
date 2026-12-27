@@ -138,6 +138,7 @@ class nsZenWindowSync {
    * @type {WeakMap<object, MozTabbrowserTab>}
    */
   #swapedTabsEntriesForWC = new WeakMap();
+  #blankURI;
 
   /**
    * Iterator that yields all currently opened browser windows.
@@ -988,7 +989,7 @@ class nsZenWindowSync {
           this.log(
             `Loading about:blank in our tab ${aOtherTab.id} before swap`
           );
-          aOtherTab.linkedBrowser.loadURI(Services.io.newURI("about:blank"), {
+          aOtherTab.linkedBrowser.loadURI(this.#blankURI ??= Services.io.newURI("about:blank"), {
             triggeringPrincipal:
               Services.scriptSecurityManager.getSystemPrincipal(),
             loadFlags: Ci.nsIWebNavigation.LOAD_FLAGS_REPLACE_HISTORY,
@@ -1025,36 +1026,39 @@ class nsZenWindowSync {
    * @param {object} aOtherTab - The tab in the other window.
    * @param {Function|undefined} callback - The callback function to execute after styling.
    */
-  #styleSwapedBrowsers(aOurTab, aOtherTab, callback = undefined) {
+  async #styleSwapedBrowsers(aOurTab, aOtherTab, callback = undefined) {
     const ourBrowser = aOurTab.linkedBrowser;
     const otherBrowser = aOtherTab.linkedBrowser;
-    // eslint-disable-next-line no-async-promise-executor
-    return new Promise(async resolve => {
-      if (callback) {
-        const otherVisible =
-          aOtherTab.documentGlobal?.gBrowser?.selectedBrowsers.includes(
-            otherBrowser
-          );
-        if (otherVisible) {
-          const mySrc = await this.#captureBrowserToURL(aOtherTab);
-          await this.#createPseudoImageForBrowser(otherBrowser, mySrc);
-        } else {
-          this.#maybeRemovePseudoImageForBrowser(otherBrowser);
+    if (callback) {
+      const isVisible = () =>
+        otherBrowser.isConnected &&
+        aOtherTab.documentGlobal?.gBrowser?.selectedBrowsers.includes(otherBrowser);
+      // A preview is optional. Capture failures must never strand the
+      // serialized swap queue or its in-flight tab references.
+      this.#maybeRemovePseudoImageForBrowser(otherBrowser);
+      if (isVisible()) {
+        try {
+          const src = await this.#captureBrowserToURL(aOtherTab);
+          await this.#createPseudoImageForBrowser(otherBrowser, src, isVisible);
+        } catch (error) {
+          console.warn("Window preview unavailable", error);
         }
-        callback();
-        lazy.setTimeout(() => {
-          otherBrowser.setAttribute("zen-pseudo-hidden", "true");
-          ourBrowser.removeAttribute("zen-pseudo-hidden");
-          this.#maybeRemovePseudoImageForBrowser(ourBrowser);
-          ourBrowser.focus();
-          resolve();
-        });
+      }
+      if (!ourBrowser.isConnected || !otherBrowser.isConnected ||
+          aOurTab.linkedBrowser !== ourBrowser || aOtherTab.linkedBrowser !== otherBrowser ||
+          aOurTab.closing || aOtherTab.closing) {
+        this.#maybeRemovePseudoImageForBrowser(otherBrowser);
         return;
       }
-      ourBrowser.removeAttribute("zen-pseudo-hidden");
-      this.#maybeRemovePseudoImageForBrowser(ourBrowser);
-      resolve();
-    });
+      callback();
+      await new Promise(resolve => lazy.setTimeout(resolve));
+      otherBrowser.setAttribute("zen-pseudo-hidden", "true");
+    }
+    ourBrowser.removeAttribute("zen-pseudo-hidden");
+    this.#maybeRemovePseudoImageForBrowser(ourBrowser);
+    if (callback && ourBrowser.isConnected) {
+      ourBrowser.focus();
+    }
   }
 
   /**
@@ -1078,11 +1082,15 @@ class nsZenWindowSync {
     if (!bitmap) {
       return "";
     }
-    const canvas = new win.OffscreenCanvas(bitmap.width, bitmap.height);
-    canvas.getContext("2d").drawImage(bitmap, 0, 0);
+    let canvas;
+    try {
+      canvas = new win.OffscreenCanvas(bitmap.width, bitmap.height);
+      canvas.getContext("2d").drawImage(bitmap, 0, 0);
+    } finally {
+      bitmap.close();
+    }
     const blob = await canvas.convertToBlob({ type: "image/png" });
-    bitmap.close();
-    return win.URL.createObjectURL(blob);
+    return win.closed ? "" : win.URL.createObjectURL(blob);
   }
 
   /**
@@ -1090,24 +1098,29 @@ class nsZenWindowSync {
    *
    * @param {object} aBrowser - The browser element to create the pseudo image for.
    * @param {string} aSrc - The source URL of the image.
+   * @param {Function} isVisible - Recheck selection after asynchronous work.
    */
-  async #createPseudoImageForBrowser(aBrowser, aSrc) {
+  async #createPseudoImageForBrowser(aBrowser, aSrc, isVisible) {
     if (!aSrc) {
       return;
     }
     const doc = aBrowser.ownerDocument;
-    const img = doc.createElement("img");
-    img.className = "zen-pseudo-browser-image";
-    img.src = aSrc;
-    await img.decode().catch(console.error);
-    if (aBrowser.isConnected) {
-      this.#maybeRemovePseudoImageForBrowser(aBrowser);
-      aBrowser.after(img);
+    const url = doc.defaultView?.URL;
+    try {
+      if (!isVisible()) {
+        return;
+      }
+      const img = doc.createElement("img");
+      img.className = "zen-pseudo-browser-image";
+      img.src = aSrc;
+      await img.decode();
+      if (isVisible()) {
+        this.#maybeRemovePseudoImageForBrowser(aBrowser);
+        aBrowser.after(img);
+      }
+    } finally {
+      url?.revokeObjectURL(aSrc);
     }
-    // The image keeps its own copy of the data once loaded. Without this the
-    // URL would also keep the blob alive until the window closes, even after
-    // the image is gone (e.g. when its tab is closed).
-    doc.defaultView?.URL.revokeObjectURL(aSrc);
   }
 
   /**
@@ -1661,12 +1674,10 @@ class nsZenWindowSync {
   }
 
   on_WindowCloseAndBrowserFlushed(aBrowsers) {
-    if (this.#swapedTabsEntriesForWC.size === 0) {
-      return;
-    }
     for (let browser of aBrowsers) {
       const tab = this.#swapedTabsEntriesForWC.get(browser.permanentKey);
       if (tab) {
+        this.#swapedTabsEntriesForWC.delete(browser.permanentKey);
         try {
           let win = tab.documentGlobal;
           this.log(`Finalizing swap for tab ${tab.id} on window close`);
@@ -1692,9 +1703,6 @@ class nsZenWindowSync {
         }
       }
     }
-    // We don't need to keep these references anymore.
-    // and weak maps don't have a clear method, they get cleared automatically.
-    this.#swapedTabsEntriesForWC = new WeakMap();
   }
 
   on_TabGroupCreate(aEvent) {
