@@ -48,7 +48,6 @@ test("memory pressure ranking only enriches processes with tab references", asyn
 test("startup measurement detaches from the original target, even across window teardown", async () => {
   const text = readFileSync(root + "/sessionstore/StartupPerformance.sys.mjs", "utf8");
   let timer, markers = 0, finishes = 0;
-  const weak = [];
   const timers = {
     clearTimeout(id) { assert.equal(id, timer); },
     setTimeout(fn, delay) {
@@ -65,10 +64,6 @@ test("startup measurement detaches from the original target, even across window 
       ChromeUtils: { addProfilerMarker(k) { if (k === "SSTabRestored") markers++; } },
       Services: { obs: { addObserver() {}, removeObserver() {}, notifyObservers() { finishes++; } } },
       Glean: { sessionRestore: new Proxy({}, { get: () => metric }) },
-      WeakRef: class {
-        constructor(value) { this.value = value; weak.push(this); }
-        deref() { return this.value; }
-      },
       console: { error(...args) { assert.fail(args.join(" ")); } },
     }
   );
@@ -76,14 +71,19 @@ test("startup measurement detaches from the original target, even across window 
   const first = new EventTarget(), second = new EventTarget();
   first.itemCount = second.itemCount = 1;
   for (const tabContainer of [first, second]) {
-    const win = { gBrowser: { tabContainer } };
+    const win = new EventTarget();
+    win.gBrowser = { tabContainer };
     perf.observe(win, "sessionstore-single-window-restored");
     tabContainer.dispatchEvent(new Event("SSTabRestored"));
     win.gBrowser = null;
+    if (tabContainer === first) {
+      win.dispatchEvent(new Event("unload"));
+      first.dispatchEvent(new Event("SSTabRestored"));
+      assert.equal(markers, 1);
+    }
   }
   assert.equal(markers, 2);
-  assert.equal(weak.length, 2);
-  weak[0].value = undefined;
+
   timer();
   await Promise.resolve();
   second.dispatchEvent(new Event("SSTabRestored"));

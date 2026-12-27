@@ -1,16 +1,36 @@
 diff --git a/browser/components/sessionstore/StartupPerformance.sys.mjs b/browser/components/sessionstore/StartupPerformance.sys.mjs
 --- a/browser/components/sessionstore/StartupPerformance.sys.mjs
 +++ b/browser/components/sessionstore/StartupPerformance.sys.mjs
-@@ -230,29 +230,23 @@
+@@ -37,6 +37,9 @@
+
+   // A promise resolved once we have finished restoring all the startup tabs.
+   #promiseFinished = null;
++
++  // Only windows still participating in the current measurement.
++  #pendingCleanups = new Set();
+
+   // Function `resolve()` for `#promiseFinished`.
+   #resolveFinished = null;
+@@ -104,6 +107,13 @@
+     });
+     this.#promiseFinished.then(() => {
+       try {
++        for (const cleanup of this.#pendingCleanups) {
++          try {
++            cleanup();
++          } catch (error) {
++            console.error("StartupPerformance listener cleanup failed", error);
++          }
++        }
+         this.#isRestored = true;
+         Services.obs.notifyObservers(null, this.RESTORED_TOPIC);
+
+@@ -230,30 +240,26 @@
              // window will have been restored before `COLLECT_RESULTS_AFTER_MS`.
              // The last call to `observer` will let us determine how long it took
              // to reach that point.
 -            let win = subject;
 +            const tabs = subject.gBrowser.tabContainer;
-+            // Each restored window extends the deadline. Retain the listener
-+            // target weakly so closing a window during a long restore can
-+            // release its browser chrome before the last window settles.
-+            const target = new WeakRef(tabs);
 
              let observer = () => {
                ChromeUtils.addProfilerMarker("SSTabRestored");
@@ -22,11 +42,9 @@ diff --git a/browser/components/sessionstore/StartupPerformance.sys.mjs b/browse
 -              observer
 -            );
 -            this.#totalNumberOfTabs += win.gBrowser.tabContainer.itemCount;
-+            tabs.addEventListener("SSTabRestored", observer);
-+            this.#totalNumberOfTabs += tabs.itemCount;
-
-             // Once we have finished collecting the results, clean up the observers.
-             this.#promiseFinished.then(() => {
+-
+-            // Once we have finished collecting the results, clean up the observers.
+-            this.#promiseFinished.then(() => {
 -              if (!win.gBrowser.tabContainer) {
 -                // May be undefined during shutdown and/or some tests.
 -                return;
@@ -35,7 +53,20 @@ diff --git a/browser/components/sessionstore/StartupPerformance.sys.mjs b/browse
 -                "SSTabRestored",
 -                observer
 -              );
-+              target.deref()?.removeEventListener("SSTabRestored", observer);
-             });
+-            });
++            tabs.addEventListener("SSTabRestored", observer);
++            this.#totalNumberOfTabs += tabs.itemCount;
++
++            // Every newly restored window pushes back the deadline. Unlink
++            // closed windows immediately instead of retaining one promise
++            // reaction and tab container per window until restoration ends.
++            const cleanup = () => {
++              this.#pendingCleanups.delete(cleanup);
++              tabs.removeEventListener("SSTabRestored", observer);
++              subject.removeEventListener("unload", cleanup);
++            };
++            this.#pendingCleanups.add(cleanup);
++            subject.addEventListener("unload", cleanup, { once: true });
            }
            break;
+         default:
