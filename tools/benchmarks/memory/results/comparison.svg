@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1220" viewBox="0 0 960 1220">
+<rect width="960" height="1220" fill="#faf8ff"/>
+<g font-family="Segoe UI, sans-serif" fill="#302848"><text x="32" y="44" font-size="26">Rei b5 · Desktop memory</text>
+<text x="32" y="90" font-size="15">Private working set (MiB) · median by phase</text>
+<text x="32" y="120" font-size="15">idle</text>
+<text x="32" y="141" font-size="15">Firefox 162.0.2   408.5</text>
+<rect x="32" y="147" rx="4" width="106.83" height="10" fill="#b28263"/>
+<text x="32" y="190" font-size="15">Zen 1.28b   422.6</text>
+<rect x="32" y="196" rx="4" width="110.50" height="10" fill="#577d99"/>
+<text x="32" y="239" font-size="15">Rei b4   422.2</text>
+<rect x="32" y="245" rx="4" width="110.40" height="10" fill="#b69ccd"/>
+<text x="32" y="288" font-size="15">Rei b5   415.3</text>
+<rect x="32" y="294" rx="4" width="108.60" height="10" fill="#674ba2"/>
+<text x="263" y="120" font-size="15">10 tabs</text>
+<text x="263" y="141" font-size="15">Firefox 162.0.2   442.4</text>
+<rect x="263" y="147" rx="4" width="115.69" height="10" fill="#b28263"/>
+<text x="263" y="190" font-size="15">Zen 1.28b   457.7</text>
+<rect x="263" y="196" rx="4" width="119.68" height="10" fill="#577d99"/>
+<text x="263" y="239" font-size="15">Rei b4   458.1</text>
+<rect x="263" y="245" rx="4" width="119.79" height="10" fill="#b69ccd"/>
+<text x="263" y="288" font-size="15">Rei b5   456.0</text>
+<rect x="263" y="294" rx="4" width="119.23" height="10" fill="#674ba2"/>
+<text x="494" y="120" font-size="15">50 tabs</text>
+<text x="494" y="141" font-size="15">Firefox 162.0.2   664.3</text>
+<rect x="494" y="147" rx="4" width="173.72" height="10" fill="#b28263"/>
+<text x="494" y="190" font-size="15">Zen 1.28b   645.8</text>
+<rect x="494" y="196" rx="4" width="168.87" height="10" fill="#577d99"/>
+<text x="494" y="239" font-size="15">Rei b4   174.6</text>
+<rect x="494" y="245" rx="4" width="45.65" height="10" fill="#b69ccd"/>
+<text x="494" y="288" font-size="15">Rei b5   552.1</text>
+<rect x="494" y="294" rx="4" width="144.37" height="10" fill="#674ba2"/>
+<text x="725" y="120" font-size="15">closed</text>
+<text x="725" y="141" font-size="15">Firefox 162.0.2   490.7</text>
+<rect x="725" y="147" rx="4" width="128.32" height="10" fill="#b28263"/>
+<text x="725" y="190" font-size="15">Zen 1.28b   466.7</text>
+<rect x="725" y="196" rx="4" width="122.04" height="10" fill="#577d99"/>
+<text x="725" y="239" font-size="15">Rei b4   310.1</text>
+<rect x="725" y="245" rx="4" width="81.10" height="10" fill="#b69ccd"/>
+<text x="725" y="288" font-size="15">Rei b5   264.2</text>
+<rect x="725" y="294" rx="4" width="69.10" height="10" fill="#674ba2"/>
+<text x="32" y="364" font-size="15">Private commit (MiB) · median by phase</text>
+<text x="32" y="394" font-size="15">idle</text>
+<text x="32" y="415" font-size="15">Firefox 162.0.2   630.3</text>
+<rect x="32" y="421" rx="4" width="96.78" height="10" fill="#b28263"/>
+<text x="32" y="464" font-size="15">Zen 1.28b   671.6</text>
+<rect x="32" y="470" rx="4" width="103.11" height="10" fill="#577d99"/>
+<text x="32" y="513" font-size="15">Rei b4   669.8</text>
+<rect x="32" y="519" rx="4" width="102.84" height="10" fill="#b69ccd"/>
+<text x="32" y="562" font-size="15">Rei b5   672.1</text>
+<rect x="32" y="568" rx="4" width="103.20" height="10" fill="#674ba2"/>
+<text x="263" y="394" font-size="15">10 tabs</text>
+<text x="263" y="415" font-size="15">Firefox 162.0.2   722.1</text>
+<rect x="263" y="421" rx="4" width="110.87" height="10" fill="#b28263"/>
+<text x="263" y="464" font-size="15">Zen 1.28b   830.3</text>
+<rect x="263" y="470" rx="4" width="127.48" height="10" fill="#577d99"/>
+<text x="263" y="513" font-size="15">Rei b4   829.7</text>
+<rect x="263" y="519" rx="4" width="127.39" height="10" fill="#b69ccd"/>
+<text x="263" y="562" font-size="15">Rei b5   828.1</text>
+<rect x="263" y="568" rx="4" width="127.15" height="10" fill="#674ba2"/>
+<text x="494" y="394" font-size="15">50 tabs</text>
+<text x="494" y="415" font-size="15">Firefox 162.0.2   1125.8</text>
+<rect x="494" y="421" rx="4" width="172.85" height="10" fill="#b28263"/>
+<text x="494" y="464" font-size="15">Zen 1.28b   1215.3</text>
+<rect x="494" y="470" rx="4" width="186.59" height="10" fill="#577d99"/>
+<text x="494" y="513" font-size="15">Rei b4   1204.9</text>
+<rect x="494" y="519" rx="4" width="185.01" height="10" fill="#b69ccd"/>
+<text x="494" y="562" font-size="15">Rei b5   1305.3</text>
+<rect x="494" y="568" rx="4" width="200.42" height="10" fill="#674ba2"/>
+<text x="725" y="394" font-size="15">closed</text>
+<text x="725" y="415" font-size="15">Firefox 162.0.2   678.5</text>
+<rect x="725" y="421" rx="4" width="104.17" height="10" fill="#b28263"/>
+<text x="725" y="464" font-size="15">Zen 1.28b   699.3</text>
+<rect x="725" y="470" rx="4" width="107.37" height="10" fill="#577d99"/>
+<text x="725" y="513" font-size="15">Rei b4   710.0</text>
+<rect x="725" y="519" rx="4" width="109.02" height="10" fill="#b69ccd"/>
+<text x="725" y="562" font-size="15">Rei b5   666.2</text>
+<rect x="725" y="568" rx="4" width="102.29" height="10" fill="#674ba2"/>
+<text x="32" y="638" font-size="15">Sampled peak private commit (MiB) · median by phase</text>
+<text x="32" y="668" font-size="15">idle</text>
+<text x="32" y="689" font-size="15">Firefox 162.0.2   720.5</text>
+<rect x="32" y="695" rx="4" width="106.41" height="10" fill="#b28263"/>
+<text x="32" y="738" font-size="15">Zen 1.28b   749.9</text>
+<rect x="32" y="744" rx="4" width="110.75" height="10" fill="#577d99"/>
+<text x="32" y="787" font-size="15">Rei b4   716.6</text>
+<rect x="32" y="793" rx="4" width="105.83" height="10" fill="#b69ccd"/>
+<text x="32" y="836" font-size="15">Rei b5   710.0</text>
+<rect x="32" y="842" rx="4" width="104.86" height="10" fill="#674ba2"/>
+<text x="263" y="668" font-size="15">10 tabs</text>
+<text x="263" y="689" font-size="15">Firefox 162.0.2   744.3</text>
+<rect x="263" y="695" rx="4" width="109.93" height="10" fill="#b28263"/>
+<text x="263" y="738" font-size="15">Zen 1.28b   855.6</text>
+<rect x="263" y="744" rx="4" width="126.37" height="10" fill="#577d99"/>
+<text x="263" y="787" font-size="15">Rei b4   854.8</text>
+<rect x="263" y="793" rx="4" width="126.25" height="10" fill="#b69ccd"/>
+<text x="263" y="836" font-size="15">Rei b5   859.5</text>
+<rect x="263" y="842" rx="4" width="126.93" height="10" fill="#674ba2"/>
+<text x="494" y="668" font-size="15">50 tabs</text>
+<text x="494" y="689" font-size="15">Firefox 162.0.2   1171.9</text>
+<rect x="494" y="695" rx="4" width="173.08" height="10" fill="#b28263"/>
+<text x="494" y="738" font-size="15">Zen 1.28b   1302.7</text>
+<rect x="494" y="744" rx="4" width="192.39" height="10" fill="#577d99"/>
+<text x="494" y="787" font-size="15">Rei b4   1291.0</text>
+<rect x="494" y="793" rx="4" width="190.66" height="10" fill="#b69ccd"/>
+<text x="494" y="836" font-size="15">Rei b5   1305.3</text>
+<rect x="494" y="842" rx="4" width="192.78" height="10" fill="#674ba2"/>
+<text x="725" y="668" font-size="15">closed</text>
+<text x="725" y="689" font-size="15">Firefox 162.0.2   682.5</text>
+<rect x="725" y="695" rx="4" width="100.80" height="10" fill="#b28263"/>
+<text x="725" y="738" font-size="15">Zen 1.28b   724.1</text>
+<rect x="725" y="744" rx="4" width="106.94" height="10" fill="#577d99"/>
+<text x="725" y="787" font-size="15">Rei b4   724.3</text>
+<rect x="725" y="793" rx="4" width="106.97" height="10" fill="#b69ccd"/>
+<text x="725" y="836" font-size="15">Rei b5   714.3</text>
+<rect x="725" y="842" rx="4" width="105.50" height="10" fill="#674ba2"/>
+<text x="32" y="912" font-size="15">Process CPU (% of one core) · median by phase</text>
+<text x="32" y="942" font-size="15">idle</text>
+<text x="32" y="963" font-size="15">Firefox 162.0.2   52.7</text>
+<rect x="32" y="969" rx="4" width="159.62" height="10" fill="#b28263"/>
+<text x="32" y="1012" font-size="15">Zen 1.28b   30.3</text>
+<rect x="32" y="1018" rx="4" width="91.58" height="10" fill="#577d99"/>
+<text x="32" y="1061" font-size="15">Rei b4   39.9</text>
+<rect x="32" y="1067" rx="4" width="120.90" height="10" fill="#b69ccd"/>
+<text x="32" y="1110" font-size="15">Rei b5   39.5</text>
+<rect x="32" y="1116" rx="4" width="119.47" height="10" fill="#674ba2"/>
+<text x="263" y="942" font-size="15">10 tabs</text>
+<text x="263" y="963" font-size="15">Firefox 162.0.2   4.1</text>
+<rect x="263" y="969" rx="4" width="12.42" height="10" fill="#b28263"/>
+<text x="263" y="1012" font-size="15">Zen 1.28b   5.6</text>
+<rect x="263" y="1018" rx="4" width="17.09" height="10" fill="#577d99"/>
+<text x="263" y="1061" font-size="15">Rei b4   4.9</text>
+<rect x="263" y="1067" rx="4" width="14.82" height="10" fill="#b69ccd"/>
+<text x="263" y="1110" font-size="15">Rei b5   3.0</text>
+<rect x="263" y="1116" rx="4" width="8.99" height="10" fill="#674ba2"/>
+<text x="494" y="942" font-size="15">50 tabs</text>
+<text x="494" y="963" font-size="15">Firefox 162.0.2   9.7</text>
+<rect x="494" y="969" rx="4" width="29.32" height="10" fill="#b28263"/>
+<text x="494" y="1012" font-size="15">Zen 1.28b   10.9</text>
+<rect x="494" y="1018" rx="4" width="32.96" height="10" fill="#577d99"/>
+<text x="494" y="1061" font-size="15">Rei b4   8.9</text>
+<rect x="494" y="1067" rx="4" width="26.90" height="10" fill="#b69ccd"/>
+<text x="494" y="1110" font-size="15">Rei b5   54.9</text>
+<rect x="494" y="1116" rx="4" width="166.12" height="10" fill="#674ba2"/>
+<text x="725" y="942" font-size="15">closed</text>
+<text x="725" y="963" font-size="15">Firefox 162.0.2   37.4</text>
+<rect x="725" y="969" rx="4" width="113.30" height="10" fill="#b28263"/>
+<text x="725" y="1012" font-size="15">Zen 1.28b   37.6</text>
+<rect x="725" y="1018" rx="4" width="113.82" height="10" fill="#577d99"/>
+<text x="725" y="1061" font-size="15">Rei b4   49.0</text>
+<rect x="725" y="1067" rx="4" width="148.35" height="10" fill="#b69ccd"/>
+<text x="725" y="1110" font-size="15">Rei b5   32.9</text>
+<rect x="725" y="1116" rx="4" width="99.62" height="10" fill="#674ba2"/>
+</g></svg>
