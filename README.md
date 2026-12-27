@@ -31,7 +31,8 @@ through Tor. The [Tor experiment](docs/tor-window.md) remains disabled.
 ## Development
 
 Read the [contribution guide](CONTRIBUTING.md) for local checks.
-Rei builds on [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
+Rei Browser is made by [14vrm](https://github.com/14vrm).
+It builds on the Zen OSS Team's [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
 at `05e2b84a651c98e16c7e5d574d32bd69c0efd009` and Firefox 162.0.2.
 See [upstream credits](docs/upstream-README.md) and the source license
 notices. Upstream DRM authorization and signing credentials do not transfer to Rei.
