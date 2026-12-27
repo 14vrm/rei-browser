@@ -8,8 +8,8 @@ zen-library-button =
 
 library-footer-close-button =
     .tooltiptext = Close library
-library-footer-donate-button =
-    .tooltiptext = Donate to Zen
+rei-library-footer-project-button =
+    .tooltiptext = Rei on GitHub
 library-footer-customize-button =
     .tooltiptext = Choose tabs
 library-tab-remove-button =

@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Titel ändern…
 tab-context-zen-edit-icon = 
     .label = Symbol ändern…
-zen-themes-corrupted = Deine { -brand-short-name }-Mods-Datei ist beschädigt. Sie wurde auf das Standard-Design zurückgesetzt.
+zen-themes-corrupted = Deine Zen-Mods-Datei ist beschädigt. Sie wurde auf das Standard-Design zurückgesetzt.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Die neue Adressleiste wurde aktiviert und macht neue Tab-Seiten überflüssig.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Update abgeschlossen!
 zen-sidebar-notification-updated-label = Was in { -brand-short-name } neu ist
 zen-sidebar-notification-updated-tooltip = 
     .title = Versionshinweise anzeigen
-zen-sidebar-notification-donate-label = Unterstütze { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Spende für das Projekt
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Funktioniert etwas nicht?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Im abgesicherten Modus neu starten

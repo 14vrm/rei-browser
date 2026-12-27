@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Αλλαγή Ετικέτας...
 tab-context-zen-edit-icon = 
     .label = Αλλαγή Εικονιδίου...
-zen-themes-corrupted = Το αρχείο { -brand-short-name } mods είναι κατεστραμμένο. Έχει γίνει επαναφορά στο προεπιλεγμένο θέμα.
+zen-themes-corrupted = Το αρχείο Zen mods είναι κατεστραμμένο. Έχει γίνει επαναφορά στο προεπιλεγμένο θέμα.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Η νέα γραμμή URL έχει ενεργοποιηθεί, αφαιρώντας την ανάγκη για σελίδες νέας καρτέλας.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Η Ενημέρωση Ολοκληρ�
 zen-sidebar-notification-updated-label = Τι νέο υπάρχει στο { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Προβολή Σημειώσεων Έκδοσης
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Χάλασε κάτι;
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Επανεκκίνηση σε Ασφαλή Λειτουργία

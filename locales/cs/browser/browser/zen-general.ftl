@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Změnit název...
 tab-context-zen-edit-icon = 
     .label = Změnit ikonu...
-zen-themes-corrupted = Váš { -brand-short-name } mods soubor je poškozen. Byl obnoven na výchozí motiv.
+zen-themes-corrupted = Váš Zen mods soubor je poškozen. Byl obnoven na výchozí motiv.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Nový adresní řádek je nyní zapnutý, takže už není potřeba otevírat nové karty.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Aktualizace byla dokončena!
 zen-sidebar-notification-updated-label = Co je nového v prohlížeči { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Zobrazit změny
-zen-sidebar-notification-donate-label = Podpořte { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Přispět na projekt
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Něco se rozbilo?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Restartovat v Nouzovém Režimu

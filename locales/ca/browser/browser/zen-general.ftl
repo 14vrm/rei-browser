@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Canvia l'etiqueta...
 tab-context-zen-edit-icon = 
     .label = Canvia la icona...
-zen-themes-corrupted = El vostre fitxer de modificacions { -brand-short-name } està malmès. S'ha restablert al tema per defecte.
+zen-themes-corrupted = El vostre fitxer de modificacions Zen està malmès. S'ha restablert al tema per defecte.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     La nova barra d'URL s'ha activat, eliminant la necessitat de noves pàgines de pestanya.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Actualització completada!
 zen-sidebar-notification-updated-label = Novetats a { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Mostra les notes de la versió
-zen-sidebar-notification-donate-label = Ajudeu-nos { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Feu una donació al projecte
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Alguna cosa no funciona?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Reinici en mode segur

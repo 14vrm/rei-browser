@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Change Label...
 tab-context-zen-edit-icon = 
     .label = Change Icon...
-zen-themes-corrupted = Fișierul tău de moduri { -brand-short-name } este corupt. Acestea au fost resetate la tema implicită.
+zen-themes-corrupted = Fișierul tău de moduri Zen este corupt. Acestea au fost resetate la tema implicită.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Noua bară URL a fost activată, eliminând necesitatea pentru paginile cu file noi.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Actualizare finalizată!
 zen-sidebar-notification-updated-label = Ce este nou în { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Vezi Notele de Lansare
-zen-sidebar-notification-donate-label = Suportă { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donează proiectului
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = S-a stricat ceva?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Repornește în Modul Sigur

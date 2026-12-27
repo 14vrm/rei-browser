@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Changer le libellé...
 tab-context-zen-edit-icon = 
     .label = Changer l'icône...
-zen-themes-corrupted = Votre fichier de thèmes { -brand-short-name } est corrompu. Il a été réinitialisé au thème par défaut.
+zen-themes-corrupted = Votre fichier de thèmes Zen est corrompu. Il a été réinitialisé au thème par défaut.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     La nouvelle barre d’adresse a été activée, supprimant la nécessité de nouvelles pages d’onglets.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Mise à jour terminée !
 zen-sidebar-notification-updated-label = Quoi de neuf dans { -brand-short-name } ?
 zen-sidebar-notification-updated-tooltip = 
     .title = Voir les notes de version
-zen-sidebar-notification-donate-label = Soutenir { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Faire un don au projet
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Un problème est survenu ?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Redémarrer en mode de dépannage

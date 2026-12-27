@@ -1188,3 +1188,9 @@ setting-control.zen-settings-row :is(moz-box-button, moz-box-group) {
   --box-border: none;
   --box-border-radius: var(--zen-border-radius-8);
 }
+
+/* The native window already provides the Zen Mods heading. */
+#rei-mods #ZenMarketplaceCategory,
+#rei-mods #zenMarketplaceHeader > h2 {
+  display: none;
+}

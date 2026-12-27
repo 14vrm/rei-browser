@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Muuda silti…
 tab-context-zen-edit-icon = 
     .label = Muuda ikooni…
-zen-themes-corrupted = Sinu { -brand-short-name } mods-ide fail on vigane. See on nüüd lähtestatud vaikimisi teemaks.
+zen-themes-corrupted = Sinu Zen mods-ide fail on vigane. See on nüüd lähtestatud vaikimisi teemaks.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Uus asukohariba on sisse lülitatud, mistõttu pole enam uue kaardi lehte tarvis.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Uuendamine on lõppenud!
 zen-sidebar-notification-updated-label = What's new in { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = View Release Notes
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Toeta seda projekti
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Midagi läks katki?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Taaskäivita turvarežiimis

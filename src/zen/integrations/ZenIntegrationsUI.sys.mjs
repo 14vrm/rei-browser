@@ -1022,7 +1022,7 @@ export class ZenIntegrationsUI extends ZenUIComponent {
       case "feedback":
         this.hide();
         this.window.openTrustedLinkIn(
-          "https://links.zen-browser.app/integration-feedback",
+          "https://github.com/14vrm/rei-browser/issues/new",
           "tab"
         );
         break;

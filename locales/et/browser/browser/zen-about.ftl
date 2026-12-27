@@ -53,7 +53,7 @@ zen-about-update-learn-more = Lisateave
 ## Links
 
 zen-about-release-notes = Mida on meil uut
-zen-about-donate = Toeta rahaliselt
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Teavita veast või probleemist
 zen-about-license = Litsents
 zen-about-rights = Sinu õigused

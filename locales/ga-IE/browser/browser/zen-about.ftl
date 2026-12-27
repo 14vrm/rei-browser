@@ -53,7 +53,7 @@ zen-about-update-learn-more = Faigh tuilleadh eolais
 ## Links
 
 zen-about-release-notes = Cad atá nua
-zen-about-donate = Tabhair Síntiús
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Tuairiscigh fadhb
 zen-about-license = Ceadúnas
 zen-about-rights = Do chearta

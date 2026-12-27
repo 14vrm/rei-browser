@@ -53,7 +53,7 @@ zen-about-update-learn-more = 了解更多
 ## Links
 
 zen-about-release-notes = 更新内容
-zen-about-donate = 捐赠
+rei-about-project = Rei · GitHub
 zen-about-report-issue = 报告问题
 zen-about-license = 许可证
 zen-about-rights = 您的权利

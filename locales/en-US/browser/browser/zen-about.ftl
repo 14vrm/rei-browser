@@ -55,12 +55,12 @@ zen-about-update-learn-more = Learn more
 ## Links
 
 zen-about-release-notes = What’s new
-zen-about-donate = Support upstream
+rei-about-project = Rei on GitHub
 zen-about-report-issue = Report an issue
 
 zen-about-license = License
 zen-about-rights = Your rights
-zen-about-privacy = Upstream privacy policy
+zen-about-privacy = Privacy protections
 
 rei-update-source = Check GitHub Releases for signed Windows updates.
 rei-update-no-newer = No newer release is listed on GitHub.

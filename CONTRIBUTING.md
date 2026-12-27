@@ -11,6 +11,15 @@ filing a report. Include the build label from About Rei, operating system,
 steps to reproduce and expected behavior. Remove personal data from examples.
 Keep security-sensitive details out of public reports.
 
+## Settings design
+
+Use Rei's native settings window for new preferences. Place editable controls
+in the relevant sidebar section using the same cards, rows and switches as
+General and Appearance. Reuse the underlying preference bindings, respect
+policy locks and include new controls in settings search. Use a nested panel
+with a Back button for advanced options. Avoid embedding or opening a full
+Firefox settings page.
+
 ## Local checks
 
 Use the Node version in `.nvmrc` and run `npm ci`. Run the focused tests with

@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = Privaatsus ja turvalisus
 zen-settings-window-link-passwords = Salasõnad ja automaattäide
 zen-settings-window-link-permissions = Õigused
 zen-settings-window-link-accessibility = Hõlbustus
-zen-settings-window-link-mods = Mods
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = Lisaseadistused
-zen-settings-window-link-donate = Toeta rahaliselt
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = Rakenduse teave: { -brand-short-name }
 
 ## General

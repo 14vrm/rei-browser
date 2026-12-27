@@ -32,9 +32,18 @@ through Tor. The [Tor experiment](docs/tor-window.md) remains disabled.
 See the [b5 test report](docs/b5-report.md) and
 [Linux packaging and AUR guide](docs/linux-packaging.md).
 
+## Window sync
+
+Rei can keep tabs and workspaces in sync across windows on the same device.
+Open **Settings → Tabs** to choose which tabs to share between windows.
+These controls are separate from account sync across devices.
+
 ## Development
 
 Read the [contribution guide](CONTRIBUTING.md) for local checks.
+
+## Credits
+
 Rei Browser is made by [14vrm](https://github.com/14vrm).
 It builds on the Zen OSS Team's [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
 at `05e2b84a651c98e16c7e5d574d32bd69c0efd009` and Firefox 162.0.2.

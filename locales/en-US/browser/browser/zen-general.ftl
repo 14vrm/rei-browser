@@ -43,7 +43,7 @@ tab-context-zen-edit-title =
 tab-context-zen-edit-icon =
     .label = Change Icon…
 
-zen-themes-corrupted = Your { -brand-short-name } mods file is corrupted. They have been reset to the default theme.
+zen-themes-corrupted = Your Zen Mods file is corrupted. The default theme has been restored.
 
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification = The new URL bar has been enabled, removing the need for new tab pages.<br/><br/>
@@ -258,9 +258,9 @@ zen-sidebar-notification-updated-heading = Update Complete!
 zen-sidebar-notification-updated-label = What's new in { -brand-short-name }
 zen-sidebar-notification-updated-tooltip =
     .title = View Release Notes
-zen-sidebar-notification-donate-label = Support upstream contributors
-zen-sidebar-notification-donate-tooltip =
-    .title = Donations go to the upstream Zen project
+rei-sidebar-notification-project-label = Rei on GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei on GitHub
 zen-sidebar-notification-restart-safe-mode-label = Something broke?
 zen-sidebar-notification-restart-safe-mode-tooltip =
     .title = Restart in Safe Mode

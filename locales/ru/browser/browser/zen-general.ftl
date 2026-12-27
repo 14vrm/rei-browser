@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Переименовать...
 tab-context-zen-edit-icon = 
     .label = Изменить значок...
-zen-themes-corrupted = Файл модов { -brand-short-name } повреждён. Тема сброшена к стандартной.
+zen-themes-corrupted = Файл модов Zen повреждён. Тема сброшена к стандартной.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Новая адресная строка активирована, теперь нет необходимости использовать отдельные страницы для новых вкладок.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Обновление завершен
 zen-sidebar-notification-updated-label = Что нового в { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Примечания к выпуску
-zen-sidebar-notification-donate-label = Поддержать { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Поддержать проект
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Что-то пошло не так?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Перезапустить в безопасном режиме

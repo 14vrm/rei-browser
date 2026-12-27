@@ -53,7 +53,7 @@ zen-about-update-learn-more = Kanna nánar
 ## Links
 
 zen-about-release-notes = Nýtt á döfinni
-zen-about-donate = Styrkja
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Tilkynna vandamál
 zen-about-license = Notkunarleyfi
 zen-about-rights = Réttindi þín

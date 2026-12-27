@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Newid Label…
 tab-context-zen-edit-icon = 
     .label = Newid Eicon…
-zen-themes-corrupted = Mae eich ffeil addasiadau { -brand-short-name } wedi'i llygru. Maen nhw wedi cael eu hailosod i'r thema rhagosodedig.
+zen-themes-corrupted = Mae eich ffeil addasiadau Zen wedi'i llygru. Maen nhw wedi cael eu hailosod i'r thema rhagosodedig.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Mae'r bar URL newydd wedi'i alluogi, sydd yn dileu'r angen am dudalennau tab newydd.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Diweddariad Wedi'i Gwblhau!
 zen-sidebar-notification-updated-label = Beth sy'n newydd yn { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Gweld Nodiadau Rhyddhau
-zen-sidebar-notification-donate-label = Cymorth { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Cyfrannu at y prosiect
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Rhywbeth wedi torri?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Ailgychwyn yn y Modd Diogel

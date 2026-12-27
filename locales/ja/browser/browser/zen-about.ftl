@@ -53,7 +53,7 @@ zen-about-update-learn-more = さらに詳しく
 ## Links
 
 zen-about-release-notes = 更新情報
-zen-about-donate = 寄付
+rei-about-project = Rei · GitHub
 zen-about-report-issue = 問題を報告
 zen-about-license = ライセンス
 zen-about-rights = ユーザーの権利

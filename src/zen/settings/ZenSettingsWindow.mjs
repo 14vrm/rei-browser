@@ -29,7 +29,7 @@ const kDeferredSections = new Map([
   ["appearance", ZenSettingsAppearance],
   ["advanced", ZenSettingsAdvanced],
 ]);
-const kDonateURL = "https://www.zen-browser.app/donate";
+const kProjectURL = "https://github.com/14vrm/rei-browser";
 const kSubDialogStyleSheets = [
   "chrome://browser/skin/preferences/dialog.css",
   "chrome://browser/skin/preferences/preferences.css",
@@ -693,7 +693,7 @@ class nsZenSettingsWindow {
     const actions = this.#actions;
     Object.assign(actions, {
       "open-about": () => this.#openAboutAsChild(),
-      "open-donate": () => window.openTrustedLinkIn(kDonateURL, "tab"),
+      "open-project": () => window.openTrustedLinkIn(kProjectURL, "tab"),
     });
     for (const [action, pane] of Object.entries(preferencesPanes)) {
       actions[action] = () => {

@@ -53,7 +53,7 @@ zen-about-update-learn-more = 더 알아보기
 ## Links
 
 zen-about-release-notes = 새로운 것들
-zen-about-donate = 후원
+rei-about-project = Rei · GitHub
 zen-about-report-issue = 버그 제보하기
 zen-about-license = 라이선스
 zen-about-rights = 당신의 권리

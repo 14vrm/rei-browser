@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = تغيير الاسم...
 tab-context-zen-edit-icon = 
     .label = تغيير الأيقونة...
-zen-themes-corrupted = ملف التعديل { -brand-short-name } الخاص بك تالف. تم إعادة تعيينه إلى السمة الافتراضية.
+zen-themes-corrupted = ملف التعديل Zen الخاص بك تالف. تم إعادة تعيينه إلى السمة الافتراضية.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     تم تمكين شريط URL الجديد، بإزالة الحاجة إلى صفحات علامة تبويب جديدة.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = اكتمل التحديث!
 zen-sidebar-notification-updated-label = ما الجديد في { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = عرض ملاحظات الإصدار
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = شيء معطل؟
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = إعادة التشغيل في الوضع الآمن

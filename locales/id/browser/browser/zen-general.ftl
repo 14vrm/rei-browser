@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Ubah Label...
 tab-context-zen-edit-icon = 
     .label = Ubah Ikon...
-zen-themes-corrupted = Tidak dapat memuat file tema { -brand-short-name } Anda karena rusak. File tersebut telah diatur ulang ke tema default.
+zen-themes-corrupted = Tidak dapat memuat file tema Zen Anda karena rusak. File tersebut telah diatur ulang ke tema default.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Bilah URL baru telah diaktifkan, menghapus kebutuhan untuk halaman tab baru.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Pembaruan Selesai!
 zen-sidebar-notification-updated-label = Apa yang baru di { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Lihat Catatan Rilis
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Ada yang rusak?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Mulai Ulang dalam Mode Aman

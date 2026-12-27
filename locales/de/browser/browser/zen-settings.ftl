@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = Datenschutz & Sicherheit
 zen-settings-window-link-passwords = Passwörter & automatisches Ausfüllen
 zen-settings-window-link-permissions = Berechtigungen
 zen-settings-window-link-accessibility = Barrierefreiheit
-zen-settings-window-link-mods = Mods
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = Weitere Einstellungen
-zen-settings-window-link-donate = Spenden
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = Über { -brand-short-name }
 
 ## General

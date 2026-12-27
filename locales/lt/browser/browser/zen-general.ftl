@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Keisti žymę...
 tab-context-zen-edit-icon = 
     .label = Keisti piktogramą...
-zen-themes-corrupted = Jūsų „{ -brand-short-name }“ modifikacijos failas sugadintas. Jie buvo atkurti į numatytąją temą.
+zen-themes-corrupted = Jūsų „Zen“ modifikacijos failas sugadintas. Jie buvo atkurti į numatytąją temą.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Įjungta naujoji URL juosta, todėl nebereikia naujų kortelių puslapių.<br/><br/>
@@ -216,9 +216,9 @@ zen-sidebar-notification-updated-heading = Atnaujinimas baigtas.
 zen-sidebar-notification-updated-label = Kas naujo naršyklėje „{ -brand-short-name }“
 zen-sidebar-notification-updated-tooltip = 
     .title = Peržiūrėti leidimo pastabas
-zen-sidebar-notification-donate-label = Paremkite „{ -brand-short-name }“
-zen-sidebar-notification-donate-tooltip = 
-    .title = Paaukokite projektui
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Kažkas neveikia?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Paleisti iš naujo saugioje režime

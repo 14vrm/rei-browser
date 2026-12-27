@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = Príobháideachas & Slándáil
 zen-settings-window-link-passwords = Pasfhocail & Líonadh Uathoibríoch
 zen-settings-window-link-permissions = Ceadanna
 zen-settings-window-link-accessibility = Inrochtaineacht
-zen-settings-window-link-mods = Modhnuithe
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = Tuilleadh Socruithe
-zen-settings-window-link-donate = Tabhair Síntiús
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = Maidir le { -brand-short-name }
 
 ## General

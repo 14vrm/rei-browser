@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Athraigh Lipéad...
 tab-context-zen-edit-icon = 
     .label = Athraigh Deilbhín...
-zen-themes-corrupted = Tá do chomhad mods { -brand-short-name } truaillithe. Tá siad athshocraithe chuig an téama réamhshocraithe.
+zen-themes-corrupted = Tá do chomhad mods Zen truaillithe. Tá siad athshocraithe chuig an téama réamhshocraithe.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Tá an barra URL nua cumasaithe, rud a fhágann nach bhfuil gá le leathanaigh cluaisín nua.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Nuashonrú críochnaithe!
 zen-sidebar-notification-updated-label = Cad atá nua i { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Féach ar Nótaí Eisiúna
-zen-sidebar-notification-donate-label = Tacaíocht { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Tabhair síntiús don tionscadal
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Bhris rud éigin?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Atosaigh i Mód Sábháilte

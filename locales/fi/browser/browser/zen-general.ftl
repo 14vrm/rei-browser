@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Change Label...
 tab-context-zen-edit-icon = 
     .label = Change Icon...
-zen-themes-corrupted = { -brand-short-name } modejasi tiedosto on vioittunut. Ne on palautettu oletusteemaan.
+zen-themes-corrupted = Zen modejasi tiedosto on vioittunut. Ne on palautettu oletusteemaan.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Uusi URL-palkki on otettu käyttöön, uusia välilehtisivuja ei enää tarvita.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Päivitys valmis!
 zen-sidebar-notification-updated-label = Mitä uutta { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Katso Julkaisutiedot
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Jotain rikki?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Käynnistä uudelleen vianmääritystilassa

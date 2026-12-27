@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Címke módosítása...
 tab-context-zen-edit-icon = 
     .label = Ikon módosítása...
-zen-themes-corrupted = A te { -brand-short-name } mod fájljaid károsodtak. Vissza lettek állítva az eredeti témára.
+zen-themes-corrupted = A te Zen mod fájljaid károsodtak. Vissza lettek állítva az eredeti témára.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Az új URL sáv engedélyezve lett, így nincs szükség új lapokra.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Frissítés befejezve!
 zen-sidebar-notification-updated-label = { -brand-short-name } újdonságai
 zen-sidebar-notification-updated-tooltip = 
     .title = Változások listájának megtekintése
-zen-sidebar-notification-donate-label = { -brand-short-name } támogatása
-zen-sidebar-notification-donate-tooltip = 
-    .title = Adományozás a projektnek
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Valami elromlott?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Újraindítás biztonságos módban

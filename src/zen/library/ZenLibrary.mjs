@@ -1051,10 +1051,10 @@ export class ZenLibrary extends MozLitElement {
         command: () => this.#toggleCustomizing(),
       },
       {
-        image: "chrome://browser/skin/zen-icons/heart-circle-fill.svg",
-        l10nId: "library-footer-donate-button",
+        image: "chrome://browser/skin/zen-icons/selectable/logo-github.svg",
+        l10nId: "rei-library-footer-project-button",
         command: () => {
-          window.openTrustedLinkIn("https://www.zen-browser.app/donate", "tab");
+          window.openTrustedLinkIn("https://github.com/14vrm/rei-browser", "tab");
           ZenLibrary.animateProgress(0);
         },
       },

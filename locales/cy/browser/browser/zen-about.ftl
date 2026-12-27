@@ -53,7 +53,7 @@ zen-about-update-learn-more = Dysgu rhagor
 ## Links
 
 zen-about-release-notes = Beth sy'n newydd
-zen-about-donate = Rhoi
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Rhoi gwybod am wall
 zen-about-license = Trwydded
 zen-about-rights = Eich hawliau

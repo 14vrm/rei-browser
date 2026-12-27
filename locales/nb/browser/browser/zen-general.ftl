@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Endre etikett...
 tab-context-zen-edit-icon = 
     .label = Endre ikon...
-zen-themes-corrupted = Din { -brand-short-name }-mods fil er skadet. De har blitt tilbakestilt til standardtemaet.
+zen-themes-corrupted = Din Zen-mods fil er skadet. De har blitt tilbakestilt til standardtemaet.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Det nye nettadressefeltet har blitt aktivert, som tar vekk behovet for nye fanesider.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Oppdatering fullført!
 zen-sidebar-notification-updated-label = Hva er nytt i { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Se versjonsnotater
-zen-sidebar-notification-donate-label = Støtt { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donér til prosjektet
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Er noe ødelagt?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Start på nytt i sikker modus

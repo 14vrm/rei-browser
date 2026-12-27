@@ -84,9 +84,14 @@ add_task(async function test_about_links() {
     "The footer displays a single author credit"
   );
   is(
-    doc.getElementById("zen-about-donate").href,
-    "https://www.zen-browser.app/donate",
-    "Donate link points at the donation page"
+    doc.getElementById("rei-about-project").href,
+    "https://github.com/14vrm/rei-browser",
+    "Project link opens the Rei repository"
+  );
+  is(
+    doc.querySelector('[data-l10n-id="zen-about-privacy"]').href,
+    "https://github.com/14vrm/rei-browser/blob/main/docs/b5-privacy-hardening.md",
+    "Privacy information describes Rei"
   );
   is(
     doc.getElementById("zen-about-issues").href,

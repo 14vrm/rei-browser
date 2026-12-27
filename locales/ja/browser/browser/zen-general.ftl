@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = ラベルを変更する…
 tab-context-zen-edit-icon = 
     .label = アイコンを変更する…
-zen-themes-corrupted = { -brand-short-name }モッドファイルが文字化けしています。デフォルトのテーマにリセットされました。
+zen-themes-corrupted = Zenモッドファイルが文字化けしています。デフォルトのテーマにリセットされました。
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     新しいURLバーが有効になり、新しいタブページの必要性がなくなりました。<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = アップデートが完了しまし�
 zen-sidebar-notification-updated-label = { -brand-short-name }の新機能
 zen-sidebar-notification-updated-tooltip = 
     .title = リリースノートを表示する
-zen-sidebar-notification-donate-label = { -brand-short-name }に寄付
-zen-sidebar-notification-donate-tooltip = 
-    .title = プロジェクトに寄付
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = 何か壊れましたか？
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = セーフモードで再起動する

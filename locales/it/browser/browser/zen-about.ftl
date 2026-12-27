@@ -53,7 +53,7 @@ zen-about-update-learn-more = Altre informazioni
 ## Links
 
 zen-about-release-notes = Cosa c'è di nuovo
-zen-about-donate = Effettua una donazione
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Segnala un bug
 zen-about-license = Licenza
 zen-about-rights = I tuoi diritti

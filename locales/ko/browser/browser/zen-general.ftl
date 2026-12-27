@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = 라벨 편집...
 tab-context-zen-edit-icon = 
     .label = 아이콘 편집...
-zen-themes-corrupted = { -brand-short-name } 모드 파일이 손상되었습니다. 기본 테마로 재설정되었습니다.
+zen-themes-corrupted = Zen 모드 파일이 손상되었습니다. 기본 테마로 재설정되었습니다.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     새 탭 페이지가 필요 없는 새로운 주소 표시줄이 활성화 되었습니다.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = 업데이트 완료!
 zen-sidebar-notification-updated-label = { -brand-short-name }의 새로운 기능
 zen-sidebar-notification-updated-tooltip = 
     .title = 업데이트 기록 보기
-zen-sidebar-notification-donate-label = { -brand-short-name } 후원
-zen-sidebar-notification-donate-tooltip = 
-    .title = 프로젝트에 후원하기
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = 무언가 고장났나요?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = 안전 모드로 다시 시작

@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Zmień nazwę...
 tab-context-zen-edit-icon = 
     .label = Zmień ikonę...
-zen-themes-corrupted = Twój plik modyfikacji { -brand-short-name } jest uszkodzony. Przywrócono domyślny motyw.
+zen-themes-corrupted = Twój plik modyfikacji Zen jest uszkodzony. Przywrócono domyślny motyw.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Włączono nowy pasek adresu URL, dzięki czemu nie ma już potrzeby korzystania ze strony nowej karty.<br/><br/>
@@ -212,9 +212,9 @@ zen-sidebar-notification-updated-heading = Aktualizacja ukończona!
 zen-sidebar-notification-updated-label = Co nowego w { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Zobacz informacje o aktualizacji
-zen-sidebar-notification-donate-label = Wesprzyj { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Wesprzyj projekt
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Coś się zepsuło?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Zrestartuj w trybie bezpiecznym

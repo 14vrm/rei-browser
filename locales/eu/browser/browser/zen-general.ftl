@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Etiketa aldatu...
 tab-context-zen-edit-icon = 
     .label = Ikonoa aldatu...
-zen-themes-corrupted = Zure { -brand-short-name }eko mod-artxiboa kaltetuta dago. Lehenetsitako gaia berrezarri da.
+zen-themes-corrupted = Zure Zeneko mod-artxiboa kaltetuta dago. Lehenetsitako gaia berrezarri da.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     URL-barra berria gaitu da. Jada ez dira beharrezkoa fitxa berriak.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Update Complete!
 zen-sidebar-notification-updated-label = What's new in { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = View Release Notes
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Something broke?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Restart in Safe Mode

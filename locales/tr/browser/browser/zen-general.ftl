@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Etiketi değiştir…
 tab-context-zen-edit-icon = 
     .label = Simgeyi değiştir…
-zen-themes-corrupted = { -brand-short-name } adlı modun dosyaları hatalı. Varsayılan temaya sıfırlandılar.
+zen-themes-corrupted = Zen adlı modun dosyaları hatalı. Varsayılan temaya sıfırlandılar.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Yeni adres çubuğu etkinleştirildi ve yeni sekme sayfalarına olan ihtiyaç ortadan kalktı.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Güncelleme tamamlandı!
 zen-sidebar-notification-updated-label = { -brand-short-name }'de neler yeni
 zen-sidebar-notification-updated-tooltip = 
     .title = Sürüm Notlarını Görüntüle
-zen-sidebar-notification-donate-label = { -brand-short-name } uygulamasını destekle
-zen-sidebar-notification-donate-tooltip = 
-    .title = Projeye bağış yap
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Bir sorun mu oluştu?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Güvenli Modda Yeniden Başlat

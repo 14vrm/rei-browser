@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = Gizlilik ve Güvenlik
 zen-settings-window-link-passwords = Parolalar ve Otomatik Doldurma
 zen-settings-window-link-permissions = İzinler
 zen-settings-window-link-accessibility = Erişilebilirlik
-zen-settings-window-link-mods = Modlar
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = Daha Fazla Ayar
-zen-settings-window-link-donate = Bağış yap
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = { -brand-short-name } hakkında
 
 ## General

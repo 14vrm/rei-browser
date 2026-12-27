@@ -53,7 +53,7 @@ zen-about-update-learn-more = Sužinoti daugiau
 ## Links
 
 zen-about-release-notes = Kas naujo
-zen-about-donate = Aukoti
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Pranešti apie problemą
 zen-about-license = Licencija
 zen-about-rights = Jūsų teisės

@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = 隐私与安全
 zen-settings-window-link-passwords = 密码与自动填写
 zen-settings-window-link-permissions = 权限与数据
 zen-settings-window-link-accessibility = 无障碍
-zen-settings-window-link-mods = 模组
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = 更多设置
-zen-settings-window-link-donate = 捐赠
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = 关于 { -brand-short-name }
 
 ## General

@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Naam veranderen...
 tab-context-zen-edit-icon = 
     .label = Icoon veranderen...
-zen-themes-corrupted = Je { -brand-short-name } mods bestand is beschadigd. Ze zijn gereset naar het standaard thema.
+zen-themes-corrupted = Je Zen mods bestand is beschadigd. Ze zijn gereset naar het standaard thema.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     De nieuwe URL-balk is ingeschakeld, waardoor nieuwe tabbladen niet meer nodig zijn.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Update voltooid!
 zen-sidebar-notification-updated-label = Wat is er veranderd in { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Versie-informatie bekijken
-zen-sidebar-notification-donate-label = Steun { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Doneer aan het project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Werkt er iets niet?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Herstarten in veilige modus

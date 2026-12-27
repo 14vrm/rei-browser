@@ -53,7 +53,7 @@ zen-about-update-learn-more = Daha fazla bilgi alın
 ## Links
 
 zen-about-release-notes = Yenilikler
-zen-about-donate = Bağış yap
+rei-about-project = Rei · GitHub
 zen-about-report-issue = Sorun bildir
 zen-about-license = Lisans
 zen-about-rights = Haklarınız

@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Промени етикета...
 tab-context-zen-edit-icon = 
     .label = Промени иконата...
-zen-themes-corrupted = Файлът с модификации на { -brand-short-name } е повреден. Те бяха нулирани до темата по подразбиране.
+zen-themes-corrupted = Файлът с модификации на Zen е повреден. Те бяха нулирани до темата по подразбиране.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Новата адресна лента е активирана, което премахва нуждата от страници за нов раздел.<br/><br/>
@@ -210,9 +210,9 @@ zen-sidebar-notification-updated-heading = Актуализацията е за�
 zen-sidebar-notification-updated-label = Какво е ново в { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Виж бележките към изданието
-zen-sidebar-notification-donate-label = Support { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Donate to the project
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Има проблем?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Рестартирай в безопасен режим

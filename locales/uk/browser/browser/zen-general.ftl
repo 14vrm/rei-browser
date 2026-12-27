@@ -41,7 +41,7 @@ tab-context-zen-edit-title =
     .label = Змінити мітку...
 tab-context-zen-edit-icon = 
     .label = Змінити значок...
-zen-themes-corrupted = Ваш файл модифікацій { -brand-short-name } пошкоджено. Вони були скинуті до типової теми.
+zen-themes-corrupted = Ваш файл модифікацій Zen пошкоджено. Вони були скинуті до типової теми.
 # note: Do not translate the "<br/>" tags in the following string
 zen-new-urlbar-notification =
     Увімкнено новий рядок URL-адрес, що усуває потребу в нових сторінках вкладок.<br/><br/>
@@ -212,9 +212,9 @@ zen-sidebar-notification-updated-heading = Оновлення завершено
 zen-sidebar-notification-updated-label = Що нового в { -brand-short-name }
 zen-sidebar-notification-updated-tooltip = 
     .title = Переглянути примітки до випуску
-zen-sidebar-notification-donate-label = Підтримати { -brand-short-name }
-zen-sidebar-notification-donate-tooltip = 
-    .title = Пожертвуйте на проєкт
+rei-sidebar-notification-project-label = Rei · GitHub
+rei-sidebar-notification-project-tooltip =
+    .title = Rei · GitHub
 zen-sidebar-notification-restart-safe-mode-label = Щось зламалося?
 zen-sidebar-notification-restart-safe-mode-tooltip = 
     .title = Перезапустити в безпечному режимі

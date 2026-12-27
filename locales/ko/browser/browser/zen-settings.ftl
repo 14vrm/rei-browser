@@ -27,9 +27,9 @@ zen-settings-window-link-privacy = 개인정보 & 보안
 zen-settings-window-link-passwords = 비밀번호 & 자동 채우기
 zen-settings-window-link-permissions = 권한
 zen-settings-window-link-accessibility = 접근성
-zen-settings-window-link-mods = 모드
+zen-settings-window-link-mods = Zen Mods
 zen-settings-window-link-more = 더 많은 설정
-zen-settings-window-link-donate = 후원
+rei-settings-window-link-project = Rei · GitHub
 zen-settings-window-link-about = { -brand-short-name }에 대하여
 
 ## General
