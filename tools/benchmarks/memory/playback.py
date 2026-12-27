@@ -10,19 +10,33 @@ from gpu import GPU
 from live import switch
 from run import fixture, sample
 from sweep import guard
-from youtube import STATE, VIDEOS
+from youtube import STATE, VIDEOS as HISTORICAL
+
+VIDEOS = {
+    **HISTORICAL,
+    "earth": ("7fYKMCCPh28", "earth"),
+    "zoom": ("U3rPVlsmiqI", "earth"),
+}
 
 DETAIL = """
 const p = document.querySelector("#movie_player");
 const v = p?.querySelector("video");
 let stats = {};
-try { stats = p?.wrappedJSObject?.getVideoStats?.() || {}; } catch {}
+try { stats = (p?.wrappedJSObject || p)?.getVideoStats?.() || {}; } catch {}
+const codecs = [...document.querySelectorAll('.html5-video-info-panel-content > div')]
+    .find(x => /^(codecs|codecuri)/i.test(x.innerText.trim()))?.innerText;
+const notice = document.querySelector('ytd-player-error-message-renderer,.ytp-error-content-wrap')?.innerText || '';
+const category = /sign in|bot/i.test(notice) ? "interaction" :
+  /network|offline|connection/i.test(notice) ? "connection" :
+  /unavailable/i.test(notice) ? "unavailable" :
+  /error|problem/i.test(notice) ? "player error" : null;
 const text = key => typeof stats[key] === "string" ? stats[key].slice(0, 50) :
   typeof stats[key] === "number" ? stats[key] : null;
 return {width:innerWidth,height:innerHeight,duration:v?.duration||0,
         quality:text("fmt"),audio:text("afmt"),
-        codec:text("vcodec"),rate:v?.playbackRate,hidden:document.hidden,
-        error:v?.error?.code||null,network:v?.networkState};
+        codec:text("vcodec") || codecs?.slice(0,100) || null,
+        rate:v?.playbackRate,hidden:document.hidden,
+        error:v?.error?.code||null,network:v?.networkState,category};
 """
 
 
@@ -88,19 +102,26 @@ def measure(b, gpu, url, clip, height, root, row):
     else:
         return "no verified startup"
     row["firstMs"] = round(1000*(time.monotonic()-start))
-    row["detail"] = b.js(DETAIL)
-    if row["detail"]["duration"] < 125:
+    row["detail"] = b.js(DETAIL) or {}
+    if not row["detail"]:
+        return "no player metadata"
+    duration = row["detail"].get("duration")
+    if not duration or duration - state["time"] < 120:
         return "source too short"
     if not select(b, height):
         return "no requested quality in player menu"
-    for _ in range(35):
+    # A quality change can replace the media element with a paused one.
+    # Start that new element once, before sampling. Never restart a stall.
+    for attempt in range(35):
         time.sleep(1)
-        state = b.js(STATE, False, token, title)
-        if state.get("height") == height and not state.get("paused") and not state["ad"]:
+        state = b.js(STATE, attempt == 2, token, title)
+        if (state.get("height") == height and not state.get("paused")
+                and not state["ad"] and state.get("frames", 0) > 3):
             break
     else:
         row["last"] = state
         return "rendition never stabilized"
+    row["rendition"] = b.js(DETAIL)
     b.js("""window.__reiWaitCount=0;
         document.querySelector('#movie_player video').addEventListener('waiting',()=>window.__reiWaitCount++)""")
     samples = row["samples"] = []
@@ -110,10 +131,12 @@ def measure(b, gpu, url, clip, height, root, row):
         time.sleep(max(0,start+2*i-time.monotonic()))
         st = b.js(STATE, False, token, title)
         s = sample(b)
-        samples.append(dict(t=time.monotonic()-start, state=st, info=b.js(DETAIL),
+        samples.append(dict(t=time.monotonic()-start, state=st, info=b.js(DETAIL) or {},
                             gpu=gpu.sample(b.root), cpu=s["cpu"], count=s["count"],
                             commit=s["commit"], privateWS=s["privateWS"]))
-        if (not st.get("expected") or not st.get("title") or st.get("invalid")
+        if st.get("invalid"):
+            return "player error"
+        if (not st.get("expected") or not st.get("title")
                 or st["ad"] or st.get("height") != height):
             return "source or rendition changed"
         first = samples[0]["state"]
