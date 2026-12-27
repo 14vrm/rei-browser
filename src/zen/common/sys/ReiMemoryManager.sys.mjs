@@ -565,12 +565,18 @@ class MemoryManager {
     keep.setAttribute("type", "checkbox");
     keep.setAttribute("autocheck", "false");
     const site = action("rei-keep-site", tab => this.site(hostOf(tab)));
-    anchor.parentNode.addEventListener("popupshowing", event => {
+    // TabContextMenu initializes contextTab during popupshowing on the
+    // containing popup set. Read it after that handler, including on reopen.
+    win.addEventListener("popupshowing", event => {
       if (event.target !== anchor.parentNode) {
         return;
       }
       const tab = current();
-      keep.setAttribute("checked", String(!!tab?.hasAttribute("rei-keep-active")));
+      if (tab?.hasAttribute("rei-keep-active")) {
+        keep.setAttribute("checked", "true");
+      } else {
+        keep.removeAttribute("checked");
+      }
       const host = hostOf(tab);
       site.disabled = !host || excepted(host, this.sites) || prefs.prefIsLocked(base + "exceptions");
     });
