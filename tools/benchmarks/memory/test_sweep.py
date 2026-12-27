@@ -15,17 +15,17 @@ class SweepChecks(unittest.TestCase):
             if n>1:
                 self.assertFalse(verify(dict(state,ids=["0"]*n),n))
 
-    @patch("sweep.psutil.swap_memory")
+    @patch("sweep.commit_headroom")
     @patch("sweep.psutil.virtual_memory")
     def test_memory_pressure(self, ram, swap):
         ram.return_value.total=8192*M
         ram.return_value.available=768*M
-        swap.return_value.free=4096*M
+        swap.return_value=4096*M
         with self.assertRaises(MemoryError):
             guard()
         ram.return_value.available=2048*M
         guard()
-        swap.return_value.free=900*M
+        swap.return_value=900*M
         with self.assertRaises(MemoryError):
             guard()
 

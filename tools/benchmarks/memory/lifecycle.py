@@ -57,8 +57,7 @@ def batch(b, args, label, action):
             with args.out.open("a") as f:
                 print(json.dumps(row),file=f)
             print(label,action,n,round(s["commit"]/M),row["state"],flush=True)
-            if s["commit"] > 2400*M and n < args.limit:
-                raise MemoryError("stopping large batch")
+
 
 
 if __name__ == "__main__":
