@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install -y python3 python3-pip dos2unix yasm nasm build-essential libgtk2.0-dev libpython3-dev m4 uuid libasound2-dev libcurl4-openssl-dev libdbus-1-dev libdrm-dev libdbus-glib-1-dev libgtk-3-dev libpulse-dev libx11-xcb-dev libxt-dev xvfb lld llvm --fix-missing
 
       - name: Load Surfer CI setup
-        run: npm run surfer -- ci --brand release --display-version b5
+        run: npm run surfer -- ci --brand release --display-version b6
 
       - name: Download Firefox and dependencies
         run: npm run download
@@ -150,16 +150,16 @@ jobs:
           df -h .
           npm run build
           npm run package
-          mv dist/*.en-US.win64.zip rei-b5-win64.zip
-          python3 scripts/verify-rei.py rei-b5-win64.zip
-          mv dist/rei.installer.exe rei-b5-setup.exe
+          mv dist/*.en-US.win64.zip rei-b6-win64.zip
+          python3 scripts/verify-rei.py rei-b6-win64.zip
+          mv dist/rei.installer.exe rei-b6-setup.exe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: inputs.upload_test_build
         with:
-          name: rei-b5-win64
+          name: rei-b6-win64
           path: |
-            rei-b5-win64.zip
-            rei-b5-setup.exe
+            rei-b6-win64.zip
+            rei-b6-setup.exe
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
