@@ -24,7 +24,7 @@ test("Tor profile is private and never uses a shared browser proxy", () => {
   assert.equal(p["identity.fxaccounts.enabled"], false);
 });
 
-for (const mode of ["offline", "wrongHost", "unconfined", "disconnect", "cancel", "exit", "crash"]) {
+for (const mode of ["offline", "wrongHost", "unconfined", "disconnect", "cancel", "exit", "crash", "asyncGuard", "lostBoundary", "writeFailure", "emptyPath", "lostCircuit"]) {
   test("session lifecycle / " + mode, async () => {
     const events = [];
     const abort = new AbortController();
@@ -42,14 +42,17 @@ for (const mode of ["offline", "wrongHost", "unconfined", "disconnect", "cancel"
             assert.equal(port, 19050);
             events.push("restrict");
           },
-          isConfined: () => mode !== "unconfined",
-          isConnected: () => mode !== "disconnect",
+          isConfined: () => mode === "asyncGuard" ? Promise.resolve(false) :
+            mode !== "unconfined" && !(mode === "lostBoundary" && events.includes("configure")),
+          isConnected: () => mode !== "disconnect" &&
+            !(mode === "lostCircuit" && events.includes("configure")),
           async createPrivateProfile() {
             return {
-              path: "disposable",
+              path: mode === "emptyPath" ? "" : "disposable",
               async writePreferences(p) {
                 assert.equal(p["network.proxy.socks_port"], 19050);
                 events.push("configure");
+                if (mode === "writeFailure") throw Error("profile failed");
               },
               async remove() { events.push("remove"); },
             };
