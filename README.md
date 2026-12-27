@@ -15,18 +15,22 @@ the address bar to add a site exception if a page stops working.
 
 ## Builds
 
-Run a platform workflow manually and download its artifact from the
-completed run. Artifacts expire after seven days.
+Run a platform workflow manually. Uploads are off by default. If approved
+for public testing, select **Upload unencrypted test files** and download
+the artifact from the completed run. Uploaded files expire after seven days.
 
 | Platform | Workflow | Package |
 | --- | --- | --- |
 | Windows x64 | [Windows](https://github.com/14vrm/rei-browser/actions/workflows/rei-windows.yml) | Installer and portable ZIP |
-| Linux x64 | [Linux](https://github.com/14vrm/rei-browser/actions/workflows/rei-linux.yml) | tar.xz |
+| Linux x64 | [Linux](https://github.com/14vrm/rei-browser/actions/workflows/rei-linux.yml) | tar.xz and optional DEB, RPM, AppImage and Flatpak |
 | macOS Apple Silicon | [macOS](https://github.com/14vrm/rei-browser/actions/workflows/rei-macos.yml) | DMG |
 
 Builds are unsigned development artifacts. [Release verification](docs/rei-releases.md)
 covers Windows installer metadata. Ordinary private windows do not route
 through Tor. The [Tor experiment](docs/tor-window.md) remains disabled.
+
+See the [b5 test report](docs/b5-report.md) and
+[Linux packaging and AUR guide](docs/linux-packaging.md).
 
 ## Development
 
