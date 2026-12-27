@@ -129,3 +129,22 @@ Tor Browser restricts third-party cookies and standardizes many surfaces. Keep t
 Zen [issue 17460](https://github.com/zen-browser/desktop/issues/17460) and [013f2fa](https://github.com/zen-browser/desktop/commit/013f2fa37ae64497ae28c2fd13145001730054aa) cover deselection before capture. b4 already has this guard. The asynchronous decode race and rejected promise are separate cases. Preserve the selected placeholder document. Reusing a docshell across windows risks sharing history, principals or browsing contexts. [Issue 12922](https://github.com/zen-browser/desktop/issues/12922) illustrates why unload checks matter.
 
 See [Hunting Leaks](https://firefox-source-docs.mozilla.org/xpcom/huntingleaks.html), [DNS resolver design](https://firefox-source-docs.mozilla.org/networking/dns/dns-over-https-trr.html) and [Brave fingerprinting defenses](https://brave.com/privacy-updates/4-fingerprinting-defenses-2.0/). The Mozilla wiki blocked direct [MemShrink](https://wiki.mozilla.org/Performance/MemShrink) and [Fission](https://wiki.mozilla.org/Project_Fission/Memory) access. The AWSY documentation link was unavailable, so the pinned AWSY implementation was used. Deferred items include DMD, heap attribution and process overhead experiments.
+
+## Gecko allocation paths and compiler decision
+
+All Gecko paths in this section refer to [Firefox 162.0.2 at 240969af](https://github.com/mozilla-firefox/firefox/tree/240969af5975604545e2a230c17bcb3868808f45). Changes use existing source overlays under the original MPL 2.0 terms.
+
+| Path | Decision | Constraint |
+|---|---|---|
+| SessionStoreUtils.cpp | Reserve space for known origin and entry counts before appending | Retain separate principal checks and per-origin storage |
+| SessionStore.sys.mjs | Count closed tabs and grouped tabs directly | Keep sorting and restoration indices for callers that request the actual list |
+| TabUnloader.sys.mjs | Skip unrelated process IDs while collecting tab costs | Leave memory-pressure handling, unload order and browser process limits intact |
+| UrlClassifierRemoteSettingsService.sys.mjs | Convert downloaded bytes in bounded 8 KiB batches | Preserve binary values, verification and all-or-nothing update behavior |
+| BrowserWindowTracker.sys.mjs | Identify a generated blank homepage for an existing synced window | Keep user arguments, real homepages, private windows and adopted tabs out of this path |
+| Settings and workspaces | Initialize sections on demand, share refresh work and skip inactive workspace sorting | Initialize search dependencies on first use and keep observers scoped to their owner |
+
+### SpiderMonkey
+
+The [JIT options](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/js/src/jit/JitOptions.cpp), [JitScript lifetime](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/js/src/jit/JitScript.cpp) and [Ion compilation path](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/js/src/jit/Ion.cpp) have different costs. Lowering a warmup threshold could increase code memory and compilation work on short-lived sites. Delaying optimization could increase interaction latency. A small change in total browser memory cannot identify either effect.
+
+The [dashboard probe](../tools/benchmarks/memory/jit.py) checks a deterministic calculation, updates a DOM list and samples frame intervals, then navigates away. It requests anonymized [Gecko memory reporter](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/js/xpconnect/src/XPCJSRuntime.cpp) totals before and after. Buckets can include the browser UI and unrelated runtime activity. Small paths may be aggregated. Timers have limited precision. Use native compilation profiles, bailout counts, code survival across GC and representative site traces before proposing any compiler change. No new JIT tier, warmup tuning, GC threshold or dependency was introduced.
