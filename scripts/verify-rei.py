@@ -19,6 +19,16 @@ with ZipFile(sys.argv[1]) as package:
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
         base = "chrome/browser/content/browser/rei/"
         windows = "chrome/browser/content/browser/rei-components/windows/"
+        for required in (
+            "modules/ReiMemoryManager.sys.mjs",
+            "modules/ReiMemoryPolicy.sys.mjs",
+            "actors/ReiTabSafetyChild.sys.mjs",
+            "modules/rei/settings/ReiSettings.sys.mjs",
+            windows + "settings/sections/ReiSettingsPerformance.mjs",
+            windows + "rei-settings-window.xhtml",
+            "localization/en-US/browser/rei-settings.ftl",
+        ):
+            assert required in browser.namelist(), required
         for module in ("ReiReleaseKey.sys.mjs", "ReiReleases.sys.mjs"):
             assert browser.read(windows + module).replace(b"\r\n", b"\n") == (
                 Path("src/rei/about") / module
@@ -35,6 +45,7 @@ with ZipFile(sys.argv[1]) as package:
     with ZipFile(BytesIO(read("omni.ja"))) as toolkit:
         assert any(b"rei.privacy.strictInitialized" in toolkit.read(n)
                    for n in toolkit.namelist() if n.endswith("/ContentBlockingPrefs.sys.mjs"))
+        assert "moz-src/rei/library/ReiLibrary.mjs" in toolkit.namelist()
         constants = next(toolkit.read(n).decode() for n in toolkit.namelist() if n.endswith("/AppConstants.sys.mjs"))
         assert re.search(r'MOZ_APP_VERSION_DISPLAY:\s*"' + re.escape(display) + '"', constants)
         assert 'ZEN_FIREFOX_VERSION: "162.0.2"' in constants
