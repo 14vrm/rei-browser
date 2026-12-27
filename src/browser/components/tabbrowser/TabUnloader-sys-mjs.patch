@@ -37,3 +37,26 @@ diff --git a/browser/components/tabbrowser/TabUnloader.sys.mjs b/browser/compone
      }
    },
  };
+@@ -195,9 +194,19 @@
+     }
+
+     this._isUnloading = true;
+-    const isTabUnloaded =
+-      await this.unloadLeastRecentlyUsedTab(minInactiveDuration);
+-    this._isUnloading = false;
++    let isTabUnloaded = false;
++    try {
++      const { ReiMemoryManager } = ChromeUtils.importESModule(
++        "resource:///modules/ReiMemoryManager.sys.mjs"
++      );
++      isTabUnloaded = ReiMemoryManager.enabled
++        ? await ReiMemoryManager.run({ native: true, minimum: minInactiveDuration })
++        : await this.unloadLeastRecentlyUsedTab(minInactiveDuration);
++    } catch (error) {
++      console.error("Rei tab unloading failed", error);
++    } finally {
++      this._isUnloading = false;
++    }
+
+     watcher.onUnloadAttemptCompleted(
+       isTabUnloaded ? Cr.NS_OK : Cr.NS_ERROR_NOT_AVAILABLE

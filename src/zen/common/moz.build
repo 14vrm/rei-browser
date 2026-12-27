@@ -3,11 +3,14 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 FINAL_TARGET_FILES.actors += [
+    "actors/ReiTabSafetyChild.sys.mjs",
     "actors/ZenContentHandlerChild.sys.mjs",
     "actors/ZenContentHandlerParent.sys.mjs",
 ]
 
 EXTRA_JS_MODULES += [
+    "sys/ReiMemoryManager.sys.mjs",
+    "sys/ReiMemoryPolicy.sys.mjs",
     "sys/ReiPrivacy.sys.mjs",
     "sys/ZenActorsManager.sys.mjs",
     "sys/ZenContainerFetch.sys.mjs",

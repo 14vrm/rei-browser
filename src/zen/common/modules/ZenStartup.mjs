@@ -29,6 +29,8 @@ class ZenStartup {
 
   init() {
     ChromeUtils.importESModule("resource:///modules/ReiPrivacy.sys.mjs").init();
+    ChromeUtils.importESModule("resource:///modules/ReiMemoryManager.sys.mjs")
+      .ReiMemoryManager.attach(window);
     this.openWatermark();
     this.#zenInitBrowserLayout();
   }
