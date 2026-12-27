@@ -1,7 +1,7 @@
 /* MPL-2.0 */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isRemarketingPixel, shouldBlockPixel } from "../src/zen/common/sys/ReiPrivacy.sys.mjs";
+import { isRemarketingPixel, shouldBlockPixel } from "../src/rei/common/sys/ReiPrivacy.sys.mjs";
 
 const types = { TYPE_IMAGE: 3 };
 const defaults = { "privacy.trackingprotection.enabled": true };

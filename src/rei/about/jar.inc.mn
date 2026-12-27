@@ -1,0 +1,9 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+*       content/browser/rei-components/windows/rei-about.xhtml                  (../../rei/about/rei-about.inc.xhtml)
+        content/browser/rei-components/windows/rei-about.js                     (../../rei/about/rei-about.js)
+        content/browser/rei-styles/rei-about.css                                (../../rei/about/rei-about.css)
+        content/browser/rei-components/windows/ReiReleases.sys.mjs              (../../rei/about/ReiReleases.sys.mjs)
+        content/browser/rei-components/windows/ReiReleaseKey.sys.mjs            (../../rei/about/ReiReleaseKey.sys.mjs)

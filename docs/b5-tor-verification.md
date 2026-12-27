@@ -1,6 +1,6 @@
 # Rei b5 Tor verification
 
-**Disabled.** The build gate in [ReiTorWindow.mjs](../src/zen/common/modules/ReiTorWindow.mjs) is false. No preference enables a Tor session. Ordinary private browsing stays independent. The disabled menu item provides no Tor routing.
+**Disabled.** The build gate in [ReiTorWindow.mjs](../src/rei/common/modules/ReiTorWindow.mjs) is false. No preference enables a Tor session. Ordinary private browsing stays independent. The disabled menu item provides no Tor routing.
 
 The [controller tests](../scripts/test-rei-tor.mjs) run with Node and a simulated supervisor. Run them with `node --test scripts/test-rei-tor.mjs`. They check the build gate, port validation, private profile policy and 12 lifecycle cases. b5 requires an affirmative synchronous isolation and connection result, validates a profile path and rechecks confinement and circuit availability before launch. Unconfirmed checks, wrong listener addresses, cancellation, profile write failure and loss of the boundary or circuit before launch must stop the attempt. Simulated exit and crash exercise the process-stop, profile-removal and supervisor-disposal sequence.
 

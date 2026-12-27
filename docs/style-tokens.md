@@ -1,4 +1,4 @@
-# Zen design tokens
+# Rei design tokens
 
 ## Format
 
@@ -38,7 +38,7 @@ Edit the JSON, then run:
 npm run tokens
 ```
 
-This regenerates `src/zen/common/styles/zen-tokens.css`, which `zen-theme.css`
+This regenerates `src/rei/common/styles/rei-tokens.css`, which `rei-theme.css`
 includes.
 
 When a value really cannot be a token (a font size relative to its parent, for
@@ -51,8 +51,8 @@ font-size: 0.9em;
 
 ## Tokens Studio
 
-Token values are managed in the "Zen Browser" project on
-[Tokens Studio](https://tokens.studio) and pulled into this repository. Nothing
+Rei stores its token values locally. The upstream design project is hosted on
+[Tokens Studio](https://tokens.studio) and can be imported by maintainers. Nothing
 is pushed from the repository to Tokens Studio.
 
 ### Adding a token

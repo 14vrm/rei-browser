@@ -17,8 +17,8 @@ diff --git a/browser/components/sessionstore/SessionStore.sys.mjs b/browser/comp
    TabStateFlusher:
      "moz-src:///browser/components/sessionstore/TabStateFlusher.sys.mjs",
    setTimeout: "resource://gre/modules/Timer.sys.mjs",
-+  ZenSessionStore: "resource:///modules/zen/ZenSessionManager.sys.mjs",
-+  ZenWindowSync: "resource:///modules/zen/ZenWindowSync.sys.mjs",
++  ZenSessionStore: "resource:///modules/rei/ReiSessionManager.sys.mjs",
++  ZenWindowSync: "resource:///modules/rei/ReiWindowSync.sys.mjs",
    blankURI: () => Services.io.newURI("about:blank"),
    gRestoreWindowsToVirtualDesktop: {
      pref: "browser.sessionstore.restore_windows_to_virtual_desktop",

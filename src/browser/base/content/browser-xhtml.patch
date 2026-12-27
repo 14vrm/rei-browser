@@ -14,10 +14,10 @@ index e5ea873ace1272426d3d31a22489afc3f2ab5d47..26c547892a91e8ee49dbe4f0c9345751
  
    <title data-l10n-id="browser-main-window-default-title"></title>
  
-+#include zen-preloaded.inc.xhtml
++#include rei-preloaded.inc.xhtml
    <script src="chrome://browser/content/global-scripts.js"></script>
    <script src="chrome://browser/content/browser-main.js"></script>
-+#include zen-assets.inc.xhtml
++#include rei-assets.inc.xhtml
  </head>
  <html:body xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
  # All sets except for popupsets (commands, keys, and stringbundles)

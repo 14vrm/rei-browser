@@ -6,7 +6,7 @@ index 667641d5c5f1d224fa8db9f501ec7f59abd50e02..1b05edb1addda850b5b446a09af77247
  #include "mozilla/TaskController.h"
  #include "mozilla/URLExtraData.h"
  #include "mozilla/UniquePtr.h"
-+#include "mozilla/ZenGlobalShortcuts.h"
++#include "mozilla/ReiGlobalShortcuts.h"
  #include "mozilla/dom/BindContext.h"
  #include "mozilla/dom/BorrowedAttrInfo.h"
  #include "mozilla/dom/CSSRuleBinding.h"

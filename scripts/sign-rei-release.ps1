@@ -7,7 +7,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $keyName = "Rei Browser Windows Release v1"
-$publicFile = Join-Path $PSScriptRoot "../src/zen/about/ReiReleaseKey.sys.mjs"
+$publicFile = Join-Path $PSScriptRoot "../src/rei/about/ReiReleaseKey.sys.mjs"
 if ($Initialize) {
     if (Test-Path -LiteralPath $publicFile) { throw "A public release key is already pinned." }
     $options = [System.Security.Cryptography.CngKeyCreationParameters]::new()

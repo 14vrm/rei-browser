@@ -1,0 +1,6 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+*       content/browser/rei-styles/rei-split-view.css                           (../../rei/split-view/rei-split-view.css)
+        content/browser/rei-components/ReiViewSplitter.mjs                      (../../rei/split-view/ReiViewSplitter.mjs)

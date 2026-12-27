@@ -1,0 +1,29 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        content/browser/rei-images/layouts/collapsed.png                        (../../rei/images/layouts/collapsed.png)
+        content/browser/rei-images/layouts/multiple-toolbar.png                 (../../rei/images/layouts/multiple-toolbar.png)
+        content/browser/rei-images/layouts/single-toolbar.png                   (../../rei/images/layouts/single-toolbar.png)
+        content/browser/rei-images/grain-bg.png                                 (../../rei/images/grain-bg.png)
+        content/browser/rei-images/sand-bg.png                                  (../../rei/images/sand-bg.png)
+        content/browser/rei-images/denim-bg.png                                 (../../rei/images/denim-bg.png)
+        content/browser/rei-images/tweed-bg.png                                 (../../rei/images/tweed-bg.png)
+        content/browser/rei-images/tweed-bg-1x.png                              (../../rei/images/tweed-bg-1x.png)
+        content/browser/rei-images/tweed-bg-1.5x.png                            (../../rei/images/tweed-bg-1.5x.png)
+        content/browser/rei-images/note-indicator.svg                           (../../rei/images/note-indicator.svg)
+
+        content/browser/rei-images/downloads/download.svg                       (../../rei/images/downloads/download.svg)
+        content/browser/rei-images/downloads/archive.svg                        (../../rei/images/downloads/archive.svg)
+
+        # FavIcons for startup
+        content/browser/rei-images/favicons/calendar.svg                        (../../rei/images/favicons/calendar.svg)
+        content/browser/rei-images/favicons/discord.svg                         (../../rei/images/favicons/discord.svg)
+        content/browser/rei-images/favicons/figma.svg                           (../../rei/images/favicons/figma.svg)
+        content/browser/rei-images/favicons/github.svg                          (../../rei/images/favicons/github.svg)
+        content/browser/rei-images/favicons/gmail.svg                           (../../rei/images/favicons/gmail.svg)
+        content/browser/rei-images/favicons/notion.svg                          (../../rei/images/favicons/notion.svg)
+        content/browser/rei-images/favicons/obsidian.svg                        (../../rei/images/favicons/obsidian.svg)
+        content/browser/rei-images/favicons/slack.svg                           (../../rei/images/favicons/slack.svg)
+        content/browser/rei-images/favicons/tuta.svg                            (../../rei/images/favicons/tuta.svg)
+        content/browser/rei-images/favicons/trello.svg                          (../../rei/images/favicons/trello.svg)

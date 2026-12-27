@@ -8,7 +8,7 @@ index 36e70140b1fbce80635490bed016ba0dfc6206a6..85a96990c6fffc8191719ee355ac875b
  
 -import { tokensTable } from "../../../../toolkit/themes/shared/design-system/dist/semantic-categories.mjs";
 +import { tokensTable as mozTokensTable } from "../../../../toolkit/themes/shared/design-system/dist/semantic-categories.mjs";
-+import { mergeZenTokens } from "../../../../zen/tokens/tokens.mjs";
++import { mergeZenTokens } from "../../../../rei/tokens/tokens.mjs";
 +
 +const tokensTable = mergeZenTokens(mozTokensTable);
  

@@ -1,0 +1,28 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+#include ../../../rei/common/jar.inc.mn
+#include ../../../rei/compact-mode/jar.inc.mn
+#include ../../../rei/browser-toolbar/jar.inc.mn
+#include ../../../rei/drag-and-drop/jar.inc.mn
+#include ../../../rei/split-view/jar.inc.mn
+#include ../../../rei/mods/jar.inc.mn
+#include ../../../rei/spaces/jar.inc.mn
+#include ../../../rei/tabs/jar.inc.mn
+#include ../../../rei/glance/jar.inc.mn
+#include ../../../rei/folders/jar.inc.mn
+#include ../../../rei/integrations/jar.inc.mn
+#include ../../../rei/welcome/jar.inc.mn
+#include ../../../rei/media/jar.inc.mn
+#include ../../../rei/downloads/jar.inc.mn
+#include ../../../rei/images/jar.inc.mn
+#include ../../../rei/vendor/jar.inc.mn
+#include ../../../rei/fonts/jar.inc.mn
+#include ../../../rei/boosts/jar.inc.mn
+#include ../../../rei/share/jar.inc.mn
+#include ../../../rei/library/jar.inc.mn
+#include ../../../rei/little-window/jar.inc.mn
+#include ../../../rei/settings/jar.inc.mn
+#include ../../../rei/about/jar.inc.mn
+#include ../../../rei/migration/jar.inc.mn

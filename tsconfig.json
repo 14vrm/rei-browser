@@ -16,15 +16,15 @@
     "skipLibCheck": true
   },
   "include": [
-    "src/zen/@types/**/*.d.ts",
-    "src/zen/**/*.mjs",
-    "src/zen/**/*.js"
+    "src/rei/@types/**/*.d.ts",
+    "src/rei/**/*.mjs",
+    "src/rei/**/*.js"
   ],
   "exclude": [
     "node_modules",
     "engine",
     ".surfer",
-    "src/zen/tests",
-    "src/zen/vendor"
+    "src/rei/tests",
+    "src/rei/vendor"
   ]
 }

@@ -44,11 +44,11 @@ index ac1558e8a551a9fc790058586d68295ef37a42e3..ca21f8f5f8df94c0711d2cca2bb5571e
  
    overrides: [
 +    {
-+      files: ["zen/**/*.css"],
++      files: ["rei/**/*.css"],
 +      customSyntax: zenPreprocessedSyntax,
 +    },
 +    {
-+      files: ["zen/boosts/zen-selector.css", "zen/boosts/zen-zap.css"],
++      files: ["rei/boosts/rei-selector.css", "rei/boosts/rei-zap.css"],
 +      rules: {
 +        "stylelint-plugin-mozilla/use-design-tokens": null,
 +      },

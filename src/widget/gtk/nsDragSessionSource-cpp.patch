@@ -6,7 +6,7 @@ index a5f67d700f8c80d513f08cc25405b57cf28a2a9a..58186470bcbb7b1eda34ee20a19e29d5
  #include "mozilla/Services.h"
  #include "mozilla/StaticPrefs_widget.h"
  #include "mozilla/WidgetUtilsGtk.h"
-+#include "mozilla/nsZenDragAndDrop.h"
++#include "mozilla/nsReiDragAndDrop.h"
  #include "nsAppShell.h"
  #include "nsArrayUtils.h"
  #include "nsCRT.h"

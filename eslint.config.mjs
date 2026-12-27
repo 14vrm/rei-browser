@@ -10,7 +10,7 @@ import json from "@eslint/json";
 import lit from "eslint-plugin-lit";
 import mozilla from "eslint-plugin-mozilla";
 import reactHooks from "eslint-plugin-react-hooks";
-import zenGlobals from "./src/zen/zen.globals.mjs";
+import zenGlobals from "./src/rei/rei.globals.mjs";
 
 import globals from "globals";
 import path from "path";
@@ -41,7 +41,7 @@ globals.browser = {
   }, {}),
 };
 
-testPaths.browser = testPaths.browser.concat("src/zen/tests/");
+testPaths.browser = testPaths.browser.concat("src/rei/tests/");
 
 /**
  * Takes each path in the paths array, and expands it with the list of extensions
@@ -97,7 +97,7 @@ let config = [
   },
   {
     name: "ignores",
-    ignores: [...globalIgnores, "src/zen/vendor/*"],
+    ignores: [...globalIgnores, "src/rei/vendor/*"],
   },
   {
     name: "all-files",
@@ -452,7 +452,7 @@ let config = [
     },
   },
   ...wrapPathsInConfig(rollouts),
-  globalIgnoresPath(["src/zen/tests/"]),
+  globalIgnoresPath(["src/rei/tests/"]),
 ];
 
 // The various places we get our globals from use true/false rather than

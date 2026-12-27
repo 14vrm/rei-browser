@@ -12,8 +12,8 @@ from `docs/code-quality/coding-style` in mozilla-central and are reproduced
 under the MPL 2.0, with their Sphinx directives and cross-references rewritten
 so they read on GitHub.
 
-Most of this is enforced for you. `npm run lint` runs `./mach lint zen`, which
-applies eslint, stylelint and prettier to everything under `src/zen`, so the
+Most of this is enforced for you. `npm run lint` runs `./mach lint rei`, which
+applies eslint, stylelint and prettier to everything under `src/rei`, so the
 rules worth reading here are the ones a linter cannot check.
 
 ## The documents
@@ -21,12 +21,12 @@ rules worth reading here are the ones a linter cannot check.
 | Document | Applies to |
 | --- | --- |
 | [General](coding_style_general.md) | all code |
-| [JavaScript](coding_style_js.md) | `src/zen/**/*.mjs`, `*.sys.mjs`, chrome scripts |
-| [CSS](css_guidelines.md) | `src/zen/**/*.css` |
+| [JavaScript](coding_style_js.md) | `src/rei/**/*.mjs`, `*.sys.mjs`, chrome scripts |
+| [CSS](css_guidelines.md) | `src/rei/**/*.css` |
 | [Film strip animations](css_guidelines/film_strip_animations.md) | frame-by-frame icon animations |
 | [SVG](svg_guidelines.md) | icons under `src/browser/themes` |
 | [Right-to-left](rtl_guidelines.md) | any UI with a direction |
-| [C++](coding_style_cpp.md) | `src/zen/toolkit` and the patched C++ |
+| [C++](coding_style_cpp.md) | `src/rei/toolkit` and the patched C++ |
 | [clang-format](format_cpp_code_with_clang-format.md) | formatting that C++ |
 | [Using C++ in Firefox code](using_cxx_in_firefox_code.md) | which language features are available |
 | [Python](coding_style_python.md) | `scripts/*.py` |

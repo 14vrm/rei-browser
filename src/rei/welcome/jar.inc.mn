@@ -1,0 +1,11 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        content/browser/rei-components/ReiWelcome.mjs                           (../../rei/welcome/ReiWelcome.mjs)
+        content/browser/rei-styles/rei-welcome.css                              (../../rei/welcome/rei-welcome.css)
+        content/browser/rei-videos/welcome-background.mp4                       (../../rei/welcome/welcome-background.mp4)
+        content/browser/rei/index.html  (../../rei/welcome/rei/index.html)
+        content/browser/rei/style.css  (../../rei/welcome/rei/style.css)
+        content/browser/rei/fuji.svg  (../../rei/welcome/rei/fuji.svg)
+        content/browser/rei/rei.svg  (../../rei/welcome/rei/rei.svg)

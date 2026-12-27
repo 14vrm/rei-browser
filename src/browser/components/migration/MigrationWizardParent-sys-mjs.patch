@@ -6,7 +6,7 @@ index cea5d6b33c8f23c73afb799e5ebc7076b61de26c..2ac8960ad94f91bcc01a50569dce6d98
    return new Localization([
      "branding/brand.ftl",
      "browser/migrationWizard.ftl",
-+    "browser/zen-migration.ftl",
++    "browser/rei-migration.ftl",
    ]);
  });
  
@@ -14,7 +14,7 @@ index cea5d6b33c8f23c73afb799e5ebc7076b61de26c..2ac8960ad94f91bcc01a50569dce6d98
      "chrome://browser/content/migration/migration-wizard-constants.mjs",
    PasswordFileMigrator:
      "moz-src:///browser/components/migration/FileMigrators.sys.mjs",
-+  ZenMigrationUtils: "resource:///modules/zen/ZenMigrationUtils.sys.mjs",
++  ZenMigrationUtils: "resource:///modules/rei/ReiMigrationUtils.sys.mjs",
  });
  
  if (AppConstants.platform == "macosx") {

@@ -1,0 +1,18 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+*       content/browser/rei-components/windows/rei-settings-window.xhtml        (../../rei/settings/rei-settings-window.inc.xhtml)
+        content/browser/rei-components/windows/settings/ReiSettingsWindow.mjs                   (../../rei/settings/ReiSettingsWindow.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsAdvanced.mjs        (../../rei/settings/sections/ReiSettingsAdvanced.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsPerformance.mjs        (../../rei/settings/sections/ReiSettingsPerformance.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsAppearance.mjs      (../../rei/settings/sections/ReiSettingsAppearance.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsContainers.mjs      (../../rei/settings/sections/ReiSettingsContainers.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsFilter.mjs          (../../rei/settings/sections/ReiSettingsFilter.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsGeneral.mjs         (../../rei/settings/sections/ReiSettingsGeneral.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsLanguage.mjs        (../../rei/settings/sections/ReiSettingsLanguage.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsLinks.mjs           (../../rei/settings/sections/ReiSettingsLinks.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsSearch.mjs          (../../rei/settings/sections/ReiSettingsSearch.mjs)
+        content/browser/rei-components/windows/settings/sections/ReiSettingsShortcuts.mjs       (../../rei/settings/sections/ReiSettingsShortcuts.mjs)
+        content/browser/rei-styles/rei-settings-window.css                      (../../rei/settings/rei-settings-window.css)
+        content/browser/rei-styles/rei-settings-subdialog.css                   (../../rei/settings/rei-settings-subdialog.css)

@@ -10,7 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { TOKENS_DIR, loadZenTokens } from "../src/zen/tokens/tokens.mjs";
+import { TOKENS_DIR, loadZenTokens } from "../src/rei/tokens/tokens.mjs";
 
 export const STUDIO_FILE = join(TOKENS_DIR, "tokens-studio.json");
 
@@ -218,7 +218,7 @@ function sameShadow(a, b) {
 /**
  * Converts one token to its Tokens Studio representation.
  *
- * @param {import("../src/zen/tokens/tokens.mjs").ZenToken} token
+ * @param {import("../src/rei/tokens/tokens.mjs").ZenToken} token
  * @returns {{type: string, values: Record<string, unknown>} | null}
  *   The value of the token in each set it belongs to, or null if the token
  *   cannot be represented in Figma.

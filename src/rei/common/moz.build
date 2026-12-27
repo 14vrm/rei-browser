@@ -1,0 +1,36 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+FINAL_TARGET_FILES.actors += [
+    "actors/ReiContentHandlerChild.sys.mjs",
+    "actors/ReiContentHandlerParent.sys.mjs",
+    "actors/ReiTabSafetyChild.sys.mjs",
+]
+
+EXTRA_JS_MODULES += [
+    "sys/ReiActorsManager.sys.mjs",
+    "sys/ReiContainerFetch.sys.mjs",
+    "sys/ReiCustomizableUI.sys.mjs",
+    "sys/ReiMemoryManager.sys.mjs",
+    "sys/ReiMemoryPolicy.sys.mjs",
+    "sys/ReiPeriodicTask.sys.mjs",
+    "sys/ReiPrivacy.sys.mjs",
+    "sys/ReiProviderManager.sys.mjs",
+    "sys/ReiUIMigration.sys.mjs",
+]
+
+if CONFIG["MOZ_PROFILE_GENERATE"] or CONFIG["MOZ_CS_PROFILE_GENERATE"]:
+    EXTRA_JS_MODULES += [
+        "sys/ReiPGOTraining.sys.mjs",
+    ]
+
+EXTRA_JS_MODULES.rei += [
+    "modules/ReiToasts.mjs",
+    "modules/ReiVerticalTabsManager.mjs",
+]
+
+EXTRA_JS_MODULES.rei.ui += [
+    "sys/ui/ReiProgressBar.sys.mjs",
+    "sys/ui/ReiUIComponent.sys.mjs",
+]

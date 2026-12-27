@@ -8,7 +8,7 @@ set -eu
 DUMP_REPO="https://github.com/zen-browser/site-search-dumps"
 DUMP_BRANCH="deploy"
 DUMP_FILE="site-search.json"
-DESTINATION="$(pwd)/src/zen/urlbar/ZenSiteSearchDump.json"
+DESTINATION="$(pwd)/src/rei/urlbar/ReiSiteSearchDump.json"
 
 CLONE_DIR="$(mktemp -d)"
 trap 'rm -rf "$CLONE_DIR"' EXIT

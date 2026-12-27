@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const read = path => readFileSync(new URL("../src/zen/" + path, import.meta.url),"utf8");
+const read = path => readFileSync(new URL("../src/rei/" + path, import.meta.url),"utf8");
 function section(text,start,end) {
   const a = text.indexOf(start), b = text.indexOf(end,a);
   assert.ok(a >= 0 && b > a);
@@ -11,7 +11,7 @@ function section(text,start,end) {
 }
 
 test("deferred sections initialize once and register actions before use", () => {
-  const setup = section(read("settings/ZenSettingsWindow.mjs"),"  #actions =","  #initActions()");
+  const setup = section(read("settings/ReiSettingsWindow.mjs"),"  #actions =","  #initActions()");
   let count=0;
   class Search {
     constructor() { count++; }
@@ -30,7 +30,7 @@ test("deferred sections initialize once and register actions before use", () => 
 });
 
 test("a burst of engine notifications schedules only one follow-up batch", async () => {
-  const code=section(read("settings/sections/ZenSettingsSearch.mjs"),"  #refreshing =","  async #renderEngines()");
+  const code=section(read("settings/sections/ReiSettingsSearch.mjs"),"  #refreshing =","  async #renderEngines()");
   let calls=0;
   const manager=vm.runInNewContext(`new class {
     ${code}
@@ -42,7 +42,7 @@ test("a burst of engine notifications schedules only one follow-up batch", async
 });
 
 test("shared essentials and repeated resize targets update each space once", () => {
-  const code=section(read("spaces/ZenSpaceManager.mjs"),"  onPinnedTabsResize(entries","  async onTabBrowserInserted");
+  const code=section(read("spaces/ReiSpaceManager.mjs"),"  onPinnedTabsResize(entries","  async onTabBrowserInserted");
   const seen=[];
   const obj=vm.runInNewContext(`new class {
     _hasInitializedTabsStrip = true;

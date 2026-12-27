@@ -13,8 +13,8 @@ index 12b35ace7a3e9273e5a9b6cb80dff60372d85e83..889c3a09e2c051ccb324393934e75096
 +*.min.mjs
 +*.inc
 +**/mochitests/**
-+**/zen/tests/performance/**
-+**/zen/tests/ui/color-tinting/**
-+zen/tokens/tokens-studio.json
++**/rei/tests/performance/**
++**/rei/tests/ui/color-tinting/**
++rei/tokens/tokens-studio.json
 +*.svg
 +

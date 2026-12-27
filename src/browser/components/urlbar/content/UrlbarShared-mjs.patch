@@ -44,7 +44,7 @@ index b07c68da2d2c22f1755c2b50f7fedd3f12bf4bb0..0076f8dd46630bc478ae7ee66fae913a
 +      {
 +        source: this.RESULT_SOURCE.WORKSPACES,
 +        restrict: this.RESTRICT_TOKENS.WORKSPACE,
-+        icon: "chrome://browser/skin/zen-icons/selectable/layers.svg",
++        icon: "chrome://browser/skin/rei-icons/selectable/layers.svg",
 +        pref: "shortcuts.workspaces",
 +        telemetryLabel: "workspaces",
 +        uiLabel: "urlbar-search-mode-workspaces",

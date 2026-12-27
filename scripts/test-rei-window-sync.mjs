@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 
-const code = readFileSync(new URL("../src/zen/sessionstore/ZenWindowSync.sys.mjs", import.meta.url), "utf8");
+const code = readFileSync(new URL("../src/rei/sessionstore/ReiWindowSync.sys.mjs", import.meta.url), "utf8");
 const section = (a,b) => code.slice(code.indexOf(a),code.indexOf(b,code.indexOf(a)));
 const methods = section("  #enqueueSwap(aCallback) {","  /**") +
   section("  async #withTabSwapInFlight(", "  /**") +
@@ -69,7 +69,7 @@ for (const failure of ["capture","encode","decode","deselect","none"]) {
 
 test("only generated blank homepages in normal synced windows are placeholders", () => {
   const tracker = readFileSync(new URL("../src/browser/modules/BrowserWindowTracker-sys-mjs.patch", import.meta.url), "utf8");
-  const spaces = readFileSync(new URL("../src/zen/spaces/ZenSpaceManager.mjs", import.meta.url), "utf8");
+  const spaces = readFileSync(new URL("../src/rei/spaces/ReiSpaceManager.mjs", import.meta.url), "utf8");
   const added = tracker.split("\n").filter(line => line.startsWith("+")).map(line => line.slice(1)).join("\n");
   const guard = added.slice(added.indexOf("// Only a synthesized"), added.indexOf("if (win._zenStartupSyncFlag"));
   const handler = spaces.slice(spaces.indexOf("  handleInitialTab("), spaces.indexOf("  changeWorkspaceIcon("));

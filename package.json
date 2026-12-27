@@ -24,7 +24,7 @@
     "sync:raw": "surfer update",
     "sync:rc": "python3 scripts/update_ff.py --rc",
     "sync:l10n": "python3 scripts/update_ff.py --just-l10n",
-    "lint": "npm run tokens -- --check && cd engine && ./mach lint zen",
+    "lint": "npm run tokens -- --check && cd engine && ./mach lint rei",
     "lint:fix": "npm run lint -- --fix",
     "typecheck": "tsc -p tsconfig.json",
     "mac-localizations": "python3 scripts/update_mac_localizations.py",

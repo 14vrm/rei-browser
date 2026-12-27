@@ -11,7 +11,7 @@ ACTIONS={
  "tabs": (100, "const t=add(); remove(t);"),
  "pins": (100, "const t=add();g.pinTab(t);g.unpinTab(t);remove(t);"),
  "settings": (50, """
- const {ZenSettings}=ChromeUtils.importESModule('resource:///modules/zen/settings/ZenSettings.sys.mjs');
+ const {ZenSettings}=ChromeUtils.importESModule('resource:///modules/rei/settings/ReiSettings.sys.mjs');
  const w=ZenSettings.open('advanced');
  await until(()=>w.gZenSettingsWindow);
  await tick(120);

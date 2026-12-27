@@ -30,11 +30,11 @@ GENERATED = [
     "lib.gecko.xpcom.d.ts",
 ]
 
-KEPT = ["zen.d.ts", "zen-globals.d.ts"]
+KEPT = ["rei.d.ts", "rei-globals.d.ts"]
 
 ENGINE_PATH = os.path.join("engine", "tools", "@types")
-SRC_PATH = os.path.join("src", "zen", "@types")
-ZEN_REFERENCE = '/// <reference types="./zen.d.ts" />'
+SRC_PATH = os.path.join("src", "rei", "@types")
+ZEN_REFERENCE = '/// <reference types="./rei.d.ts" />'
 
 
 def copy(relative):

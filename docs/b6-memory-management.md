@@ -1,8 +1,8 @@
 # Rei b6 memory management
 
-Rei uses one browser-process scheduler, [ReiMemoryManager](../src/zen/common/sys/ReiMemoryManager.sys.mjs).
-The independent [policy](../src/zen/common/sys/ReiMemoryPolicy.sys.mjs) scores candidates.
-[ReiTabSafetyChild](../src/zen/common/actors/ReiTabSafetyChild.sys.mjs) answers a yes/no question for each document.
+Rei uses one browser-process scheduler, [ReiMemoryManager](../src/rei/common/sys/ReiMemoryManager.sys.mjs).
+The independent [policy](../src/rei/common/sys/ReiMemoryPolicy.sys.mjs) scores candidates.
+[ReiTabSafetyChild](../src/rei/common/actors/ReiTabSafetyChild.sys.mjs) answers a yes/no question for each document.
 Gecko owns the tab, history, process, cache, network and restore lifetimes throughout.
 
 ## What happens to an inactive tab

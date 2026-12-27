@@ -29,7 +29,7 @@ globalThis.Services = {
     },
   },
 };
-const { ZenContentHandlerParent } = await import("../src/zen/common/actors/ZenContentHandlerParent.sys.mjs");
+const { ZenContentHandlerParent } = await import("../src/rei/common/actors/ReiContentHandlerParent.sys.mjs");
 const window = {
   gBrowser: { getTabForBrowser: () => ({ userContextId: 7 }) },
   gZenGlanceManager: { openGlance: data => calls.push(data) },

@@ -6,7 +6,7 @@ index 4538bc60edb59109c03c204730cf9e610694352d..0ea7f46ebac03314794e43cfd5e1fce5
  #include "mozilla/NullPrincipal.h"
  #include "mozilla/ProfilerLabels.h"
  #include "mozilla/WebBrowserPersistDocumentParent.h"
-+#include "mozilla/ZenBlockedShortcuts.h"
++#include "mozilla/ReiBlockedShortcuts.h"
  #include "mozilla/dom/CanonicalBrowsingContext.h"
  #include "mozilla/dom/CrashReport.h"
  #include "mozilla/dom/WindowGlobalParent.h"

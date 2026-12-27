@@ -11,7 +11,7 @@ p.add_argument("exe")
 p.add_argument("out",type=Path)
 args=p.parse_args()
 args.out.mkdir(exist_ok=True,parents=True)
-settings='ChromeUtils.importESModule("resource:///modules/zen/settings/ZenSettings.sys.mjs").ZenSettings'
+settings='ChromeUtils.importESModule("resource:///modules/rei/settings/ReiSettings.sys.mjs").ZenSettings'
 take="""
 const done=arguments[arguments.length-1];
 (async()=>{

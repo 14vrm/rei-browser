@@ -7,7 +7,7 @@ index 4f4efe572909441abdd81909282936702c225621..2b47a2c9e97cf87641a0be9814f9a6be
      whenFalse: "ExtensionStorageEngineBridge",
    };
 +  result.Spaces = {
-+    module: "resource:///modules/zen/ZenSpacesSync.sys.mjs",
++    module: "resource:///modules/rei/ReiSpacesSync.sys.mjs",
 +    symbol: "ZenSpacesSyncEngine",
 +  };
    return result;

@@ -8,7 +8,7 @@ index 8e4858743b401a8a6b942781532b2298a1195958..0ec82f310914e91c126931b591f96d3e
        />
 +      <html:link
 +        rel="localization"
-+        href="browser/preferences/zen-preferences.ftl"
++        href="browser/preferences/rei-preferences.ftl"
 +      />
        <html:link rel="localization" href="toolkit/global/mozSupportLink.ftl" />
      </linkset>

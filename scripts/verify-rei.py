@@ -18,16 +18,16 @@ with ZipFile(sys.argv[1]) as package:
     assert not any(n.lower().endswith("/zen.exe") for n in package.namelist())
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
         base = "chrome/browser/content/browser/rei/"
-        windows = "chrome/browser/content/browser/zen-components/windows/"
+        windows = "chrome/browser/content/browser/rei-components/windows/"
         for module in ("ReiReleaseKey.sys.mjs", "ReiReleases.sys.mjs"):
             assert browser.read(windows + module).replace(b"\r\n", b"\n") == (
-                Path("src/zen/about") / module
+                Path("src/rei/about") / module
             ).read_bytes().replace(b"\r\n", b"\n"), module
         assert any(b"rei.privacy.expireSensitiveGrants" in browser.read(n)
                    for n in browser.namelist() if n.endswith("/SitePermissions.sys.mjs"))
         for file in ("index.html", "style.css", "fuji.svg", "rei.svg"):
             assert browser.read(base + file).replace(b"\r\n", b"\n") == (
-                Path("src/zen/welcome/rei") / file
+                Path("src/rei/welcome/rei") / file
             ).read_bytes().replace(b"\r\n", b"\n"), file
         prefs = next(browser.read(n) for n in browser.namelist() if n.endswith("/firefox-branding.js"))
         assert b'pref("startup.homepage_welcome_url", "resource:///chrome/browser/content/browser/rei/index.html");' in prefs

@@ -6,7 +6,7 @@ index 09086411d3c70673ff3e1a123951067a59afbc25..cef59d84b924f17c91a5af070674f3c8
    BrowserUsageTelemetry: "resource:///modules/BrowserUsageTelemetry.sys.mjs",
    CustomizableWidgets:
      "moz-src:///browser/components/customizableui/CustomizableWidgets.sys.mjs",
-+  ZenCustomizableUI: "resource:///modules/ZenCustomizableUI.sys.mjs",
++  ZenCustomizableUI: "resource:///modules/ReiCustomizableUI.sys.mjs",
    HomePage: "resource:///modules/HomePage.sys.mjs",
    PanelMultiView:
      "moz-src:///browser/components/customizableui/PanelMultiView.sys.mjs",

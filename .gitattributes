@@ -5,7 +5,7 @@
 *.patch linguist-language=C++
 *.d.ts linguist-language=TypeScript
 
-src/zen/tests/** linguist-language=C++
+src/rei/tests/** linguist-language=C++
 
 *.patch text eol=lf
 

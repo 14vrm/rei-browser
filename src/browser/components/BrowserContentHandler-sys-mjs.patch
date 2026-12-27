@@ -7,7 +7,7 @@ index 17f9d8e8905bc2c71150af26c19da4f118c6d8b5..a0299e823362c553990df2be3577b192
    SpecialMessageActions:
      "resource://messaging-system/lib/SpecialMessageActions.sys.mjs",
 +  gZenSpaceRoutingManager:
-+    "resource:///modules/zen/spacerouting/ZenSpaceRoutingManager.sys.mjs",
++    "resource:///modules/rei/spacerouting/ReiSpaceRoutingManager.sys.mjs",
  });
  
  /**

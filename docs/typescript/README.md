@@ -23,9 +23,9 @@ no engine: it runs straight after `npm ci`, before the Firefox download.
 | Piece | Where |
 | --- | --- |
 | Compiler options | [tsconfig.json](../../tsconfig.json) |
-| Gecko type definitions | `src/zen/@types/`, vendored from the engine's `tools/@types` |
-| Rei's own globals | `src/zen/@types/zen-globals.d.ts`, written by hand |
-| Rei WebIDL types | `src/zen/@types/zen.d.ts`, generated |
+| Gecko type definitions | `src/rei/@types/`, vendored from the engine's `tools/@types` |
+| Rei's own globals | `src/rei/@types/rei-globals.d.ts`, written by hand |
+| Rei WebIDL types | `src/rei/@types/rei.d.ts`, generated |
 | Refreshing the vendored types | `python3 scripts/update_ts_types.py` (needs the engine) |
 
 Because those definitions are in the repo, the Gecko API, the DOM and the
@@ -40,7 +40,7 @@ chrome window globals all resolve without a Firefox checkout. `Services.prefs`,
 // @ts-check
 ```
 
-This is deliberate. With checking forced on across `src/zen` there are
+This is deliberate. With checking forced on across `src/rei` there are
 thousands of errors, nearly all of them missing JSDoc on existing code rather
 than real defects, so turning it on everywhere would mean a gate that can never
 be green. Instead the gate is green now and files join it one at a time.
@@ -51,7 +51,7 @@ usually by adding JSDoc types rather than changing code.
 [bestPractices.md](bestPractices.md) is the guide to writing those annotations
 so TypeScript understands them.
 
-`src/zen/vendor` and `src/zen/tests` are excluded, the first is
+`src/rei/vendor` and `src/rei/tests` are excluded, the first is
 minified third-party code, the second is mochitests whose harness globals are
 not typed.
 
@@ -66,7 +66,7 @@ own setup, so a few commands and paths translate:
 | --- | --- |
 | `./mach lint -l typescript path` | `npm run typecheck` |
 | `./mach ts update` | `python3 scripts/update_ts_types.py` |
-| `tools/@types/...` | `src/zen/@types/...` |
+| `tools/@types/...` | `src/rei/@types/...` |
 | a per-directory `tsconfig.json` | one `tsconfig.json` at the repo root |
 | `tools/lint/typescript.yml` lists enabled directories | a `// @ts-check` comment per file |
 

@@ -6,7 +6,7 @@ index 3a13dfbd5db89ab2a82447a016ebf1095c66edbb..c0b595868607f20e8d87870e95b58d7f
      "moz-src:///browser/components/sessionstore/SessionWriter.sys.mjs",
    SessionWriter:
      "moz-src:///browser/components/sessionstore/SessionWriter.sys.mjs",
-+  ZenSessionStore: "resource:///modules/zen/ZenSessionManager.sys.mjs",
++  ZenSessionStore: "resource:///modules/rei/ReiSessionManager.sys.mjs",
  });
  
  const DEK_NAME_SESSIONSTORE = "sessionstore";

@@ -6,7 +6,7 @@ index cab9cabbc9b2bb128a4433eb3dae0b9046d13ded..a71b9d094f67c5d764d43bd87874fc12
  
  @layer tokens-foundation, tokens-browser-theme, tokens-foundation-brand, tokens-foundation-nova, tokens-browser-theme-nova, tokens-foundation-brand-nova, tokens-prefers-contrast, tokens-prefers-contrast-nova, tokens-forced-colors, tokens-forced-colors-nova;
  
-+@import url("chrome://browser/content/zen-styles/zen-theme.css");
++@import url("chrome://browser/content/rei-styles/rei-theme.css");
 +
  :root,
  :host(.anonymous-content-host) {

@@ -1,0 +1,38 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        content/browser/reiThemeModifier.js                                     (../../rei/common/reiThemeModifier.js)
+        content/browser/ReiPreloadedScripts.js                                  (../../rei/common/ReiPreloadedScripts.js)
+        content/browser/rei-sets.js                                             (../../rei/common/rei-sets.js)
+
+        content/browser/ReiStartup.mjs                                          (../../rei/common/modules/ReiStartup.mjs)
+        content/browser/ReiUpdates.mjs                                          (../../rei/common/modules/ReiUpdates.mjs)
+        content/browser/ReiUIManager.mjs                                        (../../rei/common/modules/ReiUIManager.mjs)
+        content/browser/rei-components/ReiCommonUtils.mjs                       (../../rei/common/modules/ReiCommonUtils.mjs)
+        content/browser/rei-components/ReiSessionStore.mjs                      (../../rei/common/modules/ReiSessionStore.mjs)
+        content/browser/rei-components/ReiHasPolyfill.mjs                       (../../rei/common/modules/ReiHasPolyfill.mjs)
+        content/browser/rei-components/ReiSidebarNotification.mjs               (../../rei/common/modules/ReiSidebarNotification.mjs)
+        content/browser/rei-components/ReiTorWindow.mjs                        (../../rei/common/modules/ReiTorWindow.mjs)
+        content/browser/rei-components/ReiMenubar.mjs                           (../../rei/common/modules/ReiMenubar.mjs)
+
+        content/browser/rei-components/ReiEmojisData.min.mjs                    (../../rei/common/emojis/ReiEmojisData.min.mjs)
+        content/browser/rei-components/ReiEmojiPicker.mjs                       (../../rei/common/emojis/ReiEmojiPicker.mjs)
+
+*       content/browser/rei-styles/rei-theme.css                                (../../rei/common/styles/rei-theme.css)
+        content/browser/rei-styles/rei-buttons.css                              (../../rei/common/styles/rei-buttons.css)
+        content/browser/rei-styles/rei-browser-ui.css                           (../../rei/common/styles/rei-browser-ui.css)
+        content/browser/rei-styles/rei-animations.css                           (../../rei/common/styles/rei-animations.css)
+        content/browser/rei-styles/rei-panel-ui.css                             (../../rei/common/styles/rei-panel-ui.css)
+*       content/browser/rei-styles/rei-single-components.css                    (../../rei/common/styles/rei-single-components.css)
+        content/browser/rei-styles/rei-sidebar.css                              (../../rei/common/styles/rei-sidebar.css)
+*       content/browser/rei-styles/rei-toolbar.css                              (../../rei/common/styles/rei-toolbar.css)
+        content/browser/rei-styles/rei-browser-container.css                    (../../rei/common/styles/rei-browser-container.css)
+        content/browser/rei-styles/rei-omnibox.css                              (../../rei/common/styles/rei-omnibox.css)
+        content/browser/rei-styles/rei-popup.css                                (../../rei/common/styles/rei-popup.css)
+        content/browser/rei-styles/rei-branding.css                             (../../rei/common/styles/rei-branding.css)
+        content/browser/rei-styles/rei-sidebar-notification.css                 (../../rei/common/styles/rei-sidebar-notification.css)
+
+        content/browser/rei-styles/rei-panels/bookmarks.css                     (../../rei/common/styles/rei-panels/bookmarks.css)
+        content/browser/rei-styles/rei-panels/print.css                         (../../rei/common/styles/rei-panels/print.css)
+        content/browser/rei-styles/rei-panels/dialog.css                        (../../rei/common/styles/rei-panels/dialog.css)

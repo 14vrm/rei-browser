@@ -6,7 +6,7 @@ index 981ba1075751627481fa181416a21f90bbabba28..97772c6aeb33d4a6f3a9cada8aed0aa4
    <link rel="stylesheet" href="chrome://browser/content/preferences/widgets/setting-control.css" />
    <link rel="stylesheet" href="chrome://browser/content/ipprotection/vpn-site-rules-list.css" />
  
-+#include zen-preferences-links.xhtml
++#include rei-preferences-links.xhtml
 +
    <link rel="localization" href="branding/brand.ftl"/>
    <link rel="localization" href="browser/browser.ftl"/>
@@ -17,7 +17,7 @@ index 981ba1075751627481fa181416a21f90bbabba28..97772c6aeb33d4a6f3a9cada8aed0aa4
      <html:moz-page-nav id="categories" data-l10n-id="category-nav-heading" allownoselection="true">
 +      <html:moz-page-nav-button id="category-zen-settings"
 +        view="zenSettingsWindow"
-+        iconsrc="chrome://browser/skin/zen-icons/settings.svg"
++        iconsrc="chrome://browser/skin/rei-icons/settings.svg"
 +        data-l10n-id="zen-preferences-open-zen-settings">
 +      </html:moz-page-nav-button>
        <html:moz-page-nav-button id="category-general"
@@ -38,7 +38,7 @@ index 981ba1075751627481fa181416a21f90bbabba28..97772c6aeb33d4a6f3a9cada8aed0aa4
          <vbox id="mainPrefPane">
  #include searchResults.inc.xhtml
  #include main.inc.xhtml
-+#include zenMarketplace.inc.xhtml
++#include reiMarketplace.inc.xhtml
          </vbox>
        </vbox>
      </vbox>

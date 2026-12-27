@@ -1,0 +1,38 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+MOZ_SRC_FILES += [
+  "sections/ReiLibraryBoostsSection.mjs",
+  "sections/ReiLibraryDownloadsSection.mjs",
+  "sections/ReiLibraryHistorySection.mjs",
+  "sections/ReiLibraryMediaSection.mjs",
+  "sections/ReiLibrarySearchSection.mjs",
+  "sections/ReiLibrarySpaceRoutingSection.mjs",
+  "sections/ReiLibrarySpacesSection.mjs",
+
+  "ReiLibrary.mjs",
+  "ReiLibraryDragAndDrop.mjs",
+  "ReiLibraryMediaPreview.mjs",
+  "ReiLibraryUtils.sys.mjs",
+  "ReiLibraryWidget.sys.mjs",
+]
+
+XPIDL_SOURCES += [
+    "nsIReiLibraryFiles.idl",
+]
+
+EXPORTS.mozilla += [
+    "nsReiLibraryFiles.h",
+]
+
+SOURCES += [
+    "nsReiLibraryFiles.cpp",
+]
+
+XPCOM_MANIFESTS += [
+    "components.conf",
+]
+
+FINAL_LIBRARY = "xul"
+XPIDL_MODULE = "rei_library"

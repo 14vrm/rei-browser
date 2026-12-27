@@ -6,7 +6,7 @@ index 4918a19b2e1e1c1e13286339b088f57213413029..4c010e956410fdab16303d9cd68de5d1
  #include "mozilla/dom/Document.h"
  #include "mozilla/dom/DocumentInlines.h"
  #include "mozilla/gfx/2D.h"
-+#include "mozilla/nsZenDragAndDrop.h"
++#include "mozilla/nsReiDragAndDrop.h"
  #include "nsArrayUtils.h"
  #include "nsCOMPtr.h"
  #include "nsClipboard.h"

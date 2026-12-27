@@ -1,7 +1,7 @@
 /* MPL-2.0 */
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { verifyManifest, assertInstaller } from "../src/zen/about/ReiReleases.sys.mjs";
+import { verifyManifest, assertInstaller } from "../src/rei/about/ReiReleases.sys.mjs";
 
 const [tag, folder] = process.argv.slice(2);
 if (!tag || !folder) throw new Error("Usage: verify-release.mjs TAG DIRECTORY");

@@ -6,7 +6,7 @@ index 3d1fb3e7de7a0e8e42155cc12170c8c8fbe141f5..0ff5de30e83b35c80e604efab8d1e972
        styleSheets: [
          "chrome://browser/skin/preferences/dialog.css",
          "chrome://browser/skin/preferences/preferences.css",
-+        "chrome://browser/skin/preferences/zen-preferences.css",
++        "chrome://browser/skin/preferences/rei-preferences.css",
        ],
        resizeCallback: async ({ title, frame }) => {
          // Search within main document and highlight matched keyword.

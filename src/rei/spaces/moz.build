@@ -1,0 +1,20 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+EXTRA_JS_MODULES.rei += [
+  "ReiGradientGenerator.mjs",
+  "ReiSpace.mjs",
+  "ReiSpaceAddSwipe.mjs",
+  "ReiSpaceCreation.mjs",
+  "ReiSpaceIcons.mjs",
+  "ReiSpaceLock.sys.mjs",
+  "ReiSpaceManager.mjs",
+  "ReiSpacesSwipe.mjs",
+]
+
+SOURCES += [
+  "nsReiSwipeOverrides.cpp",
+]
+
+FINAL_LIBRARY = "xul"

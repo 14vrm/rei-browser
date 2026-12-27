@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import * as policy from "../src/zen/common/sys/ReiMemoryPolicy.sys.mjs";
+import * as policy from "../src/rei/common/sys/ReiMemoryPolicy.sys.mjs";
 
 const { pressure, MiB, MINUTE, timeout, importance, excepted, grace, protectedTab } = policy;
 test("pressure scales by physical RAM and recovers with hysteresis", () => {
@@ -85,7 +85,7 @@ function harness() {
     getIntPref:(_,def)=>def,getStringPref:(_,def)=>def,
     getDefaultBranch:()=>({setStringPref(){},setBoolPref(){},setIntPref(){}}),
     addObserver(){},removeObserver(){}};
-  const src=readFileSync("src/zen/common/sys/ReiMemoryManager.sys.mjs","utf8");
+  const src=readFileSync("src/rei/common/sys/ReiMemoryManager.sys.mjs","utf8");
   const m=vm.runInNewContext(src.slice(src.indexOf("const lazy =")).replace(
     "export const ReiMemoryManager = new MemoryManager();","new MemoryManager()"),{
       ...policy,Ci:{},Date:{now:()=>now},console,
@@ -131,7 +131,7 @@ test("activation, navigation, closure or disabling while flushing cancels discar
 });
 
 test("safety actor rejects edits, active media, printing and changed controls", () => {
-  const src=readFileSync("src/zen/common/actors/ReiTabSafetyChild.sys.mjs","utf8");
+  const src=readFileSync("src/rei/common/actors/ReiTabSafetyChild.sys.mjs","utf8");
   const Actor=vm.runInNewContext(src.replace("export class","class")+"\nReiTabSafetyChild",
     {JSWindowActorChild:class {}});
   const actor=new Actor();

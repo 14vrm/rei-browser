@@ -1,0 +1,23 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        content/browser/rei-styles/rei-boosts.css                               (../../rei/boosts/rei-boosts.css)
+        content/browser/rei-styles/rei-boosts-share.css                         (../../rei/boosts/rei-boosts-share.css)
+        content/browser/rei-styles/content/rei-zap.css                          (../../rei/boosts/rei-zap.css)
+        content/browser/rei-styles/rei-zap-bar.css                              (../../rei/boosts/rei-zap-bar.css)
+        content/browser/rei-components/ReiZapBar.mjs                            (../../rei/boosts/ReiZapBar.mjs)
+        content/browser/rei-styles/content/rei-selector.css                     (../../rei/boosts/rei-selector.css)
+        content/browser/rei-styles/rei-advanced-color-options.css               (../../rei/boosts/rei-advanced-color-options.css)
+
+        # Windows
+*       content/browser/rei-components/windows/rei-boost-editor.xhtml           (../../rei/boosts/rei-boost-editor.inc.xhtml)
+        content/browser/rei-components/windows/rei-boost-editor.js              (../../rei/boosts/rei-boost-editor.js)
+*       content/browser/rei-components/windows/rei-boost-share.xhtml            (../../rei/boosts/rei-boost-share.inc.xhtml)
+        content/browser/rei-components/windows/rei-boost-share.js               (../../rei/boosts/rei-boost-share.js)
+*       content/browser/rei-components/windows/rei-boost-receive.xhtml          (../../rei/boosts/rei-boost-receive.inc.xhtml)
+        content/browser/rei-components/windows/rei-boost-receive.js             (../../rei/boosts/rei-boost-receive.js)
+
+        # Images
+        content/browser/rei-images/boost-indicator.svg                          (../../rei/images/boost-indicator.svg)
+        content/browser/rei-images/boost-share-heart.png                        (../../rei/images/boost-share-heart.png)

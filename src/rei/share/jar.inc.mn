@@ -1,0 +1,7 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+*       content/browser/rei-styles/rei-share.css                                (../../rei/share/rei-share.css)
+*       content/browser/rei-components/windows/rei-share-confirm.xhtml          (../../rei/share/rei-share-confirm.inc.xhtml)
+        content/browser/rei-components/windows/rei-share-confirm.js             (../../rei/share/rei-share-confirm.js)

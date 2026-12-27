@@ -42,7 +42,7 @@ index 61a4c0694b71bdbba7296a9d3130b71aec1a54ab..805fa03d1717cbf73fe826097dcf8179
 +</html:div>
          </tabs>
  
-+#include ../../../zen/media/zen-media-controls.inc.xhtml
++#include ../../../rei/media/rei-media-controls.inc.xhtml
          <toolbarbutton id="new-tab-button"
                         class="toolbarbutton-1 chromeclass-toolbar-additional"
                         data-l10n-id="tabs-toolbar-new-tab"
@@ -51,7 +51,7 @@ index 61a4c0694b71bdbba7296a9d3130b71aec1a54ab..805fa03d1717cbf73fe826097dcf8179
      <toolbarbutton class="content-analysis-indicator toolbarbutton-1 content-analysis-indicator-icon"/>
  
 -#include titlebar-items.inc.xhtml
-+#include zen-sidebar-icons.inc.xhtml
++#include rei-sidebar-icons.inc.xhtml
  
    </toolbar>
 +</hbox>

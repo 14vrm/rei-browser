@@ -66,4 +66,4 @@ index 01ae38c20c9c63994bfdd21216ec431a2bcc2d7b..dc531e18b9fceb9bc04ebde2557142ab
 @@ -429,2 +415,3 @@
  #endif
    </keyset>
-+#include zen-keysets.inc.xhtml
++#include rei-keysets.inc.xhtml

@@ -6,7 +6,7 @@ index 05a5fd3d69605ec8c65d84c27657179916c2ac4d..90a8d9f4eb94547cb3dd211dcf63259e
      "moz-src:///browser/components/sessionstore/StartupPerformance.sys.mjs",
    sessionStoreLogger:
      "moz-src:///browser/components/sessionstore/SessionLogger.sys.mjs",
-+  ZenSessionStore: "resource:///modules/zen/ZenSessionManager.sys.mjs",
++  ZenSessionStore: "resource:///modules/rei/ReiSessionManager.sys.mjs",
  });
  
  const STATE_RUNNING_STR = "running";

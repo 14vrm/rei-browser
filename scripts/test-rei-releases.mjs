@@ -5,7 +5,7 @@ import { readFile, writeFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compareVersions, checkRelease, verifyManifest, assertInstaller } from "../src/zen/about/ReiReleases.sys.mjs";
+import { compareVersions, checkRelease, verifyManifest, assertInstaller } from "../src/rei/about/ReiReleases.sys.mjs";
 
 test("beta, stable and downgrade ordering", () => {
   assert.ok(compareVersions("b10", "b9") > 0);
@@ -33,7 +33,7 @@ test("verify signatures with an ephemeral key and reject tampering", async t => 
   },true,["sign","verify"]);
   const pub = Buffer.from(await subtle.exportKey("spki",pair.publicKey)).toString("base64");
   const file = join(dir,"ReiReleases.sys.mjs");
-  await writeFile(file,await readFile(new URL("../src/zen/about/ReiReleases.sys.mjs",import.meta.url)));
+  await writeFile(file,await readFile(new URL("../src/rei/about/ReiReleases.sys.mjs",import.meta.url)));
   await writeFile(join(dir,"ReiReleaseKey.sys.mjs"),'export const RELEASE_KEY = "' + pub + '";');
   const api = await import(pathToFileURL(file));
   const payload = JSON.stringify({product:"rei-windows-x64",version:"b4",bytes:1234,sha256:"a".repeat(64)});

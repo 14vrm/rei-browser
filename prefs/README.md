@@ -3,5 +3,5 @@
 This directory contains configuration files for Rei. They are divided by folder according to the source / component they belong to and further divided by file according to their purpose.
 
 - `firefox/`: Preferences to override Firefox defaults.
-- `zen/`: Preferences to configure Rei-specific features.
+- `rei/`: Preferences to configure Rei-specific features.
 - `privatefox/` & `fastfox/`: _Some_ of the preferences got extracted from [Betterfox](https://github.com/yokoffing/Betterfox).

@@ -30,7 +30,7 @@ index cadf7a21603f37d16bc2d48f8d83f85fc7292f0a..28a633d601364ff60538484e280c6d5d
      if (window.MozXULElement) {
        window.MozXULElement.insertFTLIfNeeded("branding/brand.ftl");
        window.MozXULElement.insertFTLIfNeeded("browser/migrationWizard.ftl");
-+      window.MozXULElement.insertFTLIfNeeded("browser/zen-migration.ftl");
++      window.MozXULElement.insertFTLIfNeeded("browser/rei-migration.ftl");
      }
      document.l10n.connectRoot(shadow);
  

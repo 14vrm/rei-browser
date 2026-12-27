@@ -4,7 +4,7 @@ set -euo pipefail
 payload=$(realpath -e "$1")
 prefix=${2:?destination prefix required}
 root=$(cd "$(dirname "$0")/../.." && pwd)
-icon=${REI_ASSETS:-$root/src/zen/welcome/rei}/rei.svg
+icon=${REI_ASSETS:-$root/src/rei/welcome/rei}/rei.svg
 desktop=${REI_ASSETS:-$root/build/AppDir}/rei.desktop
 id=${3:-rei}
 test -x "$payload/rei"

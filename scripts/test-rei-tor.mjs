@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   TOR_WINDOW_AVAILABLE, openTorWindow, runIsolatedSession, torProfilePreferences,
-} from "../src/zen/common/modules/ReiTorWindow.mjs";
+} from "../src/rei/common/modules/ReiTorWindow.mjs";
 
 test("no production Tor launch before independent isolation tests", async () => {
   assert.equal(TOR_WINDOW_AVAILABLE, false);

@@ -107,9 +107,9 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-const STATIC_PREFS: &str = "../engine/modules/libpref/init/zen-static-prefs.inc";
+const STATIC_PREFS: &str = "../engine/modules/libpref/init/rei-static-prefs.inc";
 const FIREFOX_PREFS: &str = "../engine/browser/app/profile/firefox.js";
-const DYNAMIC_PREFS: &str = "../engine/browser/app/profile/zen.js";
+const DYNAMIC_PREFS: &str = "../engine/browser/app/profile/rei.js";
 
 #[derive(Serialize, Deserialize, PartialEq, Debug)]
 struct Preference {
@@ -320,9 +320,9 @@ fn unlock_overridden_upstream_prefs(content: &str, prefs: &[Preference]) -> Stri
         + "\n"
 }
 
-fn prepare_zen_prefs(prefs: &[Preference]) {
-    // Add `#include zen.js` to the bottom of the firefox.js file if it doesn't exist
-    let line = "#include zen.js";
+fn prepare_rei_prefs(prefs: &[Preference]) {
+    // Add `#include rei.js` to the bottom of the firefox.js file if it doesn't exist
+    let line = "#include rei.js";
     let firefox_prefs_path = get_config_path().join(FIREFOX_PREFS);
     if let Ok(original) = fs::read_to_string(&firefox_prefs_path) {
         let mut content = unlock_overridden_upstream_prefs(&original, prefs);
@@ -394,6 +394,6 @@ fn main() {
 
     let mut preferences = load_preferences();
     expand_pref_values(&mut preferences);
-    prepare_zen_prefs(&preferences);
+    prepare_rei_prefs(&preferences);
     write_preferences(&preferences);
 }

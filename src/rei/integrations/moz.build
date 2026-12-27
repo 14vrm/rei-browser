@@ -1,0 +1,20 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+EXTRA_JS_MODULES.rei.integrations += [
+    "providers/FigmaIntegration.sys.mjs",
+    "providers/GithubPullIntegration.sys.mjs",
+    "providers/GmailIntegration.sys.mjs",
+    "providers/GoogleCalendarIntegration.sys.mjs",
+    "providers/GoogleIntegration.sys.mjs",
+    "providers/NotionIntegration.sys.mjs",
+    "providers/ReiFigmaApi.sys.mjs",
+    "providers/ReiGithubPulls.sys.mjs",
+    "providers/ReiGmailFeed.sys.mjs",
+    "providers/ReiGoogleCalendarAgenda.sys.mjs",
+    "providers/ReiNotionApi.sys.mjs",
+    "ReiIntegration.sys.mjs",
+    "ReiIntegrationsManager.sys.mjs",
+    "ReiIntegrationsUI.sys.mjs",
+]

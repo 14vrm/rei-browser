@@ -31,7 +31,7 @@ def generate(artifacts,output,binary):
             raise ValueError("Firefox pin mismatch")
     dest=output/package
     dest.mkdir(parents=True,exist_ok=True)
-    files=[ROOT/"packaging/linux/install.sh",ROOT/"build/AppDir/rei.desktop",ROOT/"src/zen/welcome/rei/rei.svg"]
+    files=[ROOT/"packaging/linux/install.sh",ROOT/"build/AppDir/rei.desktop",ROOT/"src/rei/welcome/rei/rei.svg"]
     for f in files:
         shutil.copyfile(f,dest/f.name)
     sums="\n            ".join("'"+digest(f)+"'" for f in [payload,*[dest/f.name for f in files]])

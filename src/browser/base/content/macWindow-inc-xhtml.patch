@@ -6,7 +6,7 @@ index bf9c45905a8cf21d53326e996b181412e6801aa2..e3ec0045df4d94314d33f1fcc4d4edf6
  <script src="chrome://browser/content/global-scripts.js"></script>
  
  <script src="chrome://browser/content/nonbrowser-mac.js"></script>
-+<script src="chrome://browser/content/zen-sets.js"></script>
++<script src="chrome://browser/content/rei-sets.js"></script>
  
  # All sets except for popupsets (commands, keys, and stringbundles)
  # *must* go into the browser-sets.inc.xhtml file so that they can be shared with

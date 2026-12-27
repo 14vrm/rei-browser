@@ -17,7 +17,7 @@ PROBE = """
 const resolve = arguments[arguments.length - 1];
 (async () => {
   const { ZenIntegrationsManager } = ChromeUtils.importESModule(
-    "resource:///modules/zen/integrations/ZenIntegrationsManager.sys.mjs"
+    "resource:///modules/rei/integrations/ReiIntegrationsManager.sys.mjs"
   );
   await ZenIntegrationsManager.init();
   const homes = {
