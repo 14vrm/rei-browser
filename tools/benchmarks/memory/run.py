@@ -109,10 +109,29 @@ m.getReports((proc,path,kind,units,n)=>{
 TABS = """const g=window.gBrowser, tabs=Array.from(g.tabs).filter(t=>!t.closing && t.linkedBrowser?.currentURI?.spec.startsWith(arguments[0]));"""
 
 
+def commit_headroom():
+    if os.name != "nt":
+        return psutil.virtual_memory().available + psutil.swap_memory().free
+    # PERFORMANCE_INFORMATION starts with a DWORD padded to pointer alignment.
+    info = (ctypes.c_size_t*16)()
+    if not ctypes.windll.psapi.GetPerformanceInfo(info,ctypes.sizeof(info)):
+        raise ctypes.WinError()
+    return (info[2]-info[1])*info[10]
+
+
+def guard():
+    vm = psutil.virtual_memory()
+    if vm.available < max(1024*M, vm.total*.12):
+        raise MemoryError("low physical memory headroom")
+    if commit_headroom() < 2048*M:
+        raise MemoryError("low commit headroom")
+
+
 def record(b,phase,seconds,extra=None):
     data = []
     start=time.monotonic()
     while True:
+        guard()
         r=sample(b)
         r["t"]=round(time.monotonic()-b.started,3)
         data.append(r)
@@ -134,6 +153,7 @@ def workload(b):
     previous=0
     for size in (1,5,10,20,50):
         if size>args.tabs:break
+        guard()
         start=time.monotonic()
         b.js("""const g=window.gBrowser;
           for(let i=arguments[1];i<arguments[2];i++){

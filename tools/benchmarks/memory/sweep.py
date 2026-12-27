@@ -1,16 +1,13 @@
 """Compare untouched and experimental browser resources in isolated profiles."""
 import argparse
-import ctypes
-import os
 import json
 import random
 import tempfile
 import time
 from pathlib import Path
 
-import psutil
 from browser import Browser
-from run import fixture, sample, MEMORY, TABS, M
+from run import fixture, sample, MEMORY, TABS, M, guard
 
 POINTS = (0, 1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 75, 100)
 SHORT = (0, 1, 5, 10, 20, 50)
@@ -45,24 +42,6 @@ return {sessionBytes:new TextEncoder().encode(JSON.stringify(state)).length,
   closed:state.windows[0]._closedTabs?.length,contexts:window.gBrowser.browsers.length,
   hiddenBrowsers:document.querySelectorAll('browser[hidden]').length};
 """
-
-
-def commit_headroom():
-    if os.name != "nt":
-        return psutil.virtual_memory().available + psutil.swap_memory().free
-    # PERFORMANCE_INFORMATION starts with a DWORD padded to pointer alignment.
-    info = (ctypes.c_size_t*16)()
-    if not ctypes.windll.psapi.GetPerformanceInfo(info,ctypes.sizeof(info)):
-        raise ctypes.WinError()
-    return (info[2]-info[1])*info[10]
-
-
-def guard():
-    vm = psutil.virtual_memory()
-    if vm.available < max(1024*M, vm.total*.12):
-        raise MemoryError("low physical memory headroom")
-    if commit_headroom() < 2048*M:
-        raise MemoryError("low commit headroom")
 
 
 def verify(tabs, n):

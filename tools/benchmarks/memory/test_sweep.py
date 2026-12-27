@@ -28,8 +28,8 @@ class SweepChecks(unittest.TestCase):
             if n>1:
                 self.assertFalse(verify(dict(state,ids=["0"]*n),n))
 
-    @patch("sweep.commit_headroom")
-    @patch("sweep.psutil.virtual_memory")
+    @patch("run.commit_headroom")
+    @patch("run.psutil.virtual_memory")
     def test_memory_pressure(self, ram, swap):
         ram.return_value.total=8192*M
         ram.return_value.available=768*M
