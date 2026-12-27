@@ -1,0 +1,112 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+        <html:section id="zen-settings-pane-performance" class="zen-settings-pane" role="tabpanel" data-pane="performance" hidden="hidden">
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-perf-saver"/>
+            <html:p class="zen-settings-note" data-l10n-id="rei-perf-note"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-enabled"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.memorySaver.enabled"/>
+              </html:div>
+              <html:div class="zen-settings-row">
+                <html:label class="zen-settings-row-text" for="rei-mode" data-l10n-id="rei-perf-mode"/>
+                <html:select id="rei-mode">
+                  <html:option value="conservative" data-l10n-id="rei-perf-conservative"/>
+                  <html:option value="balanced" data-l10n-id="rei-perf-balanced"/>
+                  <html:option value="aggressive" data-l10n-id="rei-perf-aggressive"/>
+                  <html:option value="custom" data-l10n-id="rei-perf-custom"/>
+                </html:select>
+              </html:div>
+              <html:div class="zen-settings-row" id="rei-timeout-row">
+                <html:label class="zen-settings-row-text" for="rei-timeout" data-l10n-id="rei-perf-timeout"/>
+                <html:input id="rei-timeout" type="number" min="5" max="10080" step="1" list="rei-minutes"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-hibernate"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.workspaceHibernation.enabled"/>
+              </html:div>
+              <html:div class="zen-settings-row" id="rei-workspace-row">
+                <html:label class="zen-settings-row-text" for="rei-workspace" data-l10n-id="rei-perf-workspace"/>
+                <html:input id="rei-workspace" type="number" min="5" max="10080" step="1" list="rei-minutes"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" id="rei-mode-note"/>
+            <html:datalist id="rei-minutes">
+              <html:option value="5"/>
+              <html:option value="10"/>
+              <html:option value="15"/>
+              <html:option value="30"/>
+              <html:option value="45"/>
+              <html:option value="60"/>
+              <html:option value="120"/>
+            </html:datalist>
+          </html:div>
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-perf-activity"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row">
+                <html:span class="zen-settings-row-text" id="rei-summary"/>
+                <html:button class="zen-settings-button" id="rei-free" data-l10n-id="rei-perf-free"/>
+              </html:div>
+              <html:div class="zen-settings-row">
+                <html:span class="zen-settings-row-text" id="rei-counts"/>
+                <html:button class="zen-settings-button" id="rei-refresh" data-l10n-id="rei-perf-refresh"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" id="rei-last"/>
+            <html:p class="zen-settings-note" role="status" id="rei-feedback" hidden="hidden"/>
+          </html:div>
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-perf-protection"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-pins"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.memorySaver.protectPinned"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-essentials"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.memorySaver.protectEssentials"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-paused"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.memorySaver.protectMedia"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="rei-perf-indicators"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="rei.performance.memorySaver.showIndicators"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" data-l10n-id="rei-perf-safety"/>
+          </html:div>
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-perf-exceptions"/>
+            <html:p class="zen-settings-note" data-l10n-id="rei-perf-sites-note"/>
+            <html:div class="zen-settings-card" id="rei-sites">
+              <html:div class="zen-settings-row">
+                <html:input type="text" id="rei-host" data-l10n-id="rei-perf-host" autocomplete="off"/>
+                <html:button class="zen-settings-button" id="rei-add" data-l10n-id="rei-perf-add"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" id="rei-site-error" role="alert" data-l10n-id="rei-perf-invalid" hidden="hidden"/>
+          </html:div>
+          <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="zen-settings-window-performance-header"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-label-from="performance-use-recommended-settings-checkbox-2"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="browser.preferences.defaultPerformanceSettings.enabled"/>
+              </html:div>
+              <html:div id="zen-settings-hardware-acceleration" class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-label-from="performance-allow-hw-accel"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="layers.acceleration.disabled" data-pref-on="false" data-pref-off="true"/>
+              </html:div>
+            </html:div>
+          </html:div>
+
+          <html:div class="zen-settings-group">
+            <html:button class="zen-settings-button" id="rei-reset" data-l10n-id="rei-perf-reset"/>
+          </html:div>
+        </html:section>

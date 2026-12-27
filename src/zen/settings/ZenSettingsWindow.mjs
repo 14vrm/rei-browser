@@ -3,6 +3,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 import { html } from "chrome://global/content/vendor/lit.all.mjs";
+import { ZenSettingsPerformance } from "./sections/ZenSettingsPerformance.mjs";
 import { ZenSettingsAdvanced } from "./sections/ZenSettingsAdvanced.mjs";
 import { ZenSettingsAppearance } from "./sections/ZenSettingsAppearance.mjs";
 import { ZenSettingsFilter } from "./sections/ZenSettingsFilter.mjs";
@@ -27,6 +28,7 @@ const kDeferredSections = new Map([
   ["shortcuts", ZenSettingsShortcuts],
   ["links", ZenSettingsLinks],
   ["appearance", ZenSettingsAppearance],
+  ["performance", ZenSettingsPerformance],
   ["advanced", ZenSettingsAdvanced],
 ]);
 const kProjectURL = "https://github.com/14vrm/rei-browser";

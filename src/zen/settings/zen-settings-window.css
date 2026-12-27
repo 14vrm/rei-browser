@@ -1194,3 +1194,35 @@ setting-control.zen-settings-row :is(moz-box-button, moz-box-group) {
 #rei-mods #zenMarketplaceHeader > h2 {
   display: none;
 }
+
+#zen-settings-pane-performance {
+  & :is(input, select) {
+    color: inherit;
+    background: var(--zen-settings-button-background);
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font: inherit;
+    min-inline-size: 0;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  & input[type="number"] {
+    inline-size: 7em;
+  }
+
+  & #rei-host {
+    flex: 1;
+  }
+
+  & #rei-reset {
+    align-self: flex-start;
+  }
+
+  & .zen-settings-row-text {
+    overflow-wrap: anywhere;
+  }
+}
