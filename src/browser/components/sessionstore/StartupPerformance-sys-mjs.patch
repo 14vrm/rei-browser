@@ -1,0 +1,41 @@
+diff --git a/browser/components/sessionstore/StartupPerformance.sys.mjs b/browser/components/sessionstore/StartupPerformance.sys.mjs
+--- a/browser/components/sessionstore/StartupPerformance.sys.mjs
++++ b/browser/components/sessionstore/StartupPerformance.sys.mjs
+@@ -230,29 +230,23 @@
+             // window will have been restored before `COLLECT_RESULTS_AFTER_MS`.
+             // The last call to `observer` will let us determine how long it took
+             // to reach that point.
+-            let win = subject;
++            const tabs = subject.gBrowser.tabContainer;
++            // Each restored window extends the deadline. Retain the listener
++            // target weakly so closing a window during a long restore can
++            // release its browser chrome before the last window settles.
++            const target = new WeakRef(tabs);
+
+             let observer = () => {
+               ChromeUtils.addProfilerMarker("SSTabRestored");
+               this.#latestRestoredTimeStamp = Date.now();
+               this.#totalNumberOfEagerTabs += 1;
+             };
+-            win.gBrowser.tabContainer.addEventListener(
+-              "SSTabRestored",
+-              observer
+-            );
+-            this.#totalNumberOfTabs += win.gBrowser.tabContainer.itemCount;
++            tabs.addEventListener("SSTabRestored", observer);
++            this.#totalNumberOfTabs += tabs.itemCount;
+
+             // Once we have finished collecting the results, clean up the observers.
+             this.#promiseFinished.then(() => {
+-              if (!win.gBrowser.tabContainer) {
+-                // May be undefined during shutdown and/or some tests.
+-                return;
+-              }
+-              win.gBrowser.tabContainer.removeEventListener(
+-                "SSTabRestored",
+-                observer
+-              );
++              target.deref()?.removeEventListener("SSTabRestored", observer);
+             });
+           }
+           break;
