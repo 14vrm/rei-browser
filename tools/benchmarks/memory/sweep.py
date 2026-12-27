@@ -70,7 +70,7 @@ def verify(tabs, n):
             sorted(map(int, tabs["ids"])) == list(range(n)))
 
 
-def sweep(b, root, args, common):
+def sweep(b, root, args, common, gpu=None):
     previous = 0
     previous_commit = None
     for point in (*(POINTS if args.full else SHORT), "closed", "recovered"):
@@ -112,6 +112,8 @@ def sweep(b, root, args, common):
         if n and previous_commit is not None:
             row["marginal"] = (samples[-1]["commit"]-previous_commit)/(n-previous)
         previous_commit = samples[-1]["commit"]
+        if gpu:
+            row["gpu"] = gpu.sample(b.root)
         if args.diagnostic:
             row.update(gecko=b.js(REPORT,wait=True), session=b.js(SESSION))
         with args.out.open("a") as f:
@@ -129,6 +131,8 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--full",action="store_true")
     p.add_argument("--diagnostic",action="store_true")
+    p.add_argument("--visible",action="store_true")
+    p.add_argument("--delay",type=float,default=0,help="quiet seconds before first checkpoint")
     args=p.parse_args()
     server,root=fixture()
     try:
@@ -141,13 +145,22 @@ def main():
                 guard()
                 label,exe=entry.split("=",1)
                 with tempfile.TemporaryDirectory() as profile:
-                    b=Browser(exe,profile,headless=True)
+                    from gpu import GPU
+                    b=Browser(exe,profile,headless=not args.visible)
+                    gpu=None
                     try:
+                        if args.visible:
+                            gpu=GPU()
                         b.js("window.resizeTo(1280,840)")
+                        time.sleep(args.delay)
                         common=dict(label=label,run=run,identity=b.identity,diagnostic=args.diagnostic,
-                                    startup=b.latency,settle=args.settle,full=args.full)
-                        sweep(b,root,args,common)
+                                    startup=b.latency,settle=args.settle,full=args.full,
+                                    visible=args.visible,delay=args.delay,
+                                    viewport=b.js("return [innerWidth,innerHeight,devicePixelRatio]"))
+                        sweep(b,root,args,common,gpu)
                     finally:
+                        if gpu:
+                            gpu.close()
                         b.close()
     finally:
         server.shutdown()

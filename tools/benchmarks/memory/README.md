@@ -131,9 +131,26 @@ proxy, not the heap cost of session history. Reporter paths overlap, including
 JIT code, DOM and window objects. Do not add these to private commit.
 The lifecycle runner uses a single pair of workspaces for switch tests.
 Stopping driver tracking is a diagnostic control for retained windows.
-No runner forces collection, minimizes a window or trims a working set.
+Neither sweep nor lifecycle forces collection, minimizes a window or trims a working set.
 
 Replay captures the public HTML once per invocation and serves it locally
 without site scripts, images, external styles or credentials. Only timings
 and digests are recorded. A replay helps isolate document loading and
 layout, but cannot explain third-party execution or regional live responses.
+
+Use distinct output files. All runners append, and two b5 resource overlays can
+share the same executable hash. Record the source commit and unique label.
+
+    python records.py original=OLD final=NEW > worker.jsonl
+    python sweep.py original=OLD final=NEW --delay 45 --out delayed.jsonl
+    python sweep.py original=OLD final=NEW --visible --diagnostic --out visible.jsonl
+    python playback.py original=OLD final=NEW --height 720 --clip splashdown --out video.jsonl
+
+The record probe requires exact agreement with CanonicalJSON, including the
+last update and tombstones. It reports five timed calls after a warmup.
+The visible tests may take focus. Windows PDH reports shared GPU storage
+separately. A missing decoder counter is unknown. The video probe requires
+four ready background documents and 120 seconds of elapsed and played time at
+the requested height. Repeat with 1080 and 1440 where offered. A valid interval
+alone does not establish matched codec, hardware decoding or audio sync.
+Compare only confirmed matching formats, rates, acceleration and viewports.
