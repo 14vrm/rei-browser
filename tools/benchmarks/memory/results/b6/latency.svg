@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="277" viewBox="0 0 880 277" role="img">
+<title>Selection to restored title · ms</title><rect width="100%" height="100%" rx="14" fill="#faf8ff"/>
+<g font-family="system-ui,sans-serif" fill="#29203e">
+<text x="24" y="34" font-size="19">Selection to restored title · ms</text>
+<rect x="24" y="55" width="12" height="12" rx="3" fill="#7561c3"/>
+<text x="43" y="66" font-size="13">Median</text>
+<rect x="204" y="55" width="12" height="12" rx="3" fill="#b84b75"/>
+<text x="223" y="66" font-size="13">p95</text>
+<text x="24" y="109" font-size="13">Tab</text>
+<rect x="162" y="93.0" width="190.36" height="12.0" rx="2" fill="#7561c3"/>
+<text x="359.3569518512293" y="105.0" font-size="12">214.78</text>
+<rect x="162" y="107.0" width="431.44" height="12.0" rx="2" fill="#b84b75"/>
+<text x="600.4438519016549" y="119.0" font-size="12">486.81</text>
+<text x="24" y="149" font-size="13">Workspace</text>
+<rect x="162" y="133.0" width="264.95" height="12.0" rx="2" fill="#7561c3"/>
+<text x="433.9540821783843" y="145.0" font-size="12">298.96</text>
+<rect x="162" y="147.0" width="580.00" height="12.0" rx="2" fill="#b84b75"/>
+<text x="749.0" y="159.0" font-size="12">654.43</text>
+<text x="24" y="189" font-size="13">Split</text>
+<rect x="162" y="173.0" width="168.18" height="12.0" rx="2" fill="#7561c3"/>
+<text x="337.18254053145483" y="185.0" font-size="12">189.76</text>
+<rect x="162" y="187.0" width="416.17" height="12.0" rx="2" fill="#b84b75"/>
+<text x="585.1734639304433" y="199.0" font-size="12">469.58</text>
+<text x="24" y="257" font-size="12">Rei Browser b6   /   Windows x64   /   disposable profiles</text>
+</g></svg>

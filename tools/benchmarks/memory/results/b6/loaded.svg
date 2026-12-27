@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="437" viewBox="0 0 880 437" role="img">
+<title>Private commit by loaded tab count · MiB</title><rect width="100%" height="100%" rx="14" fill="#faf8ff"/>
+<g font-family="system-ui,sans-serif" fill="#29203e">
+<text x="24" y="34" font-size="19">Private commit by loaded tab count · MiB</text>
+<rect x="24" y="55" width="12" height="12" rx="3" fill="#7561c3"/>
+<text x="43" y="66" font-size="13">0 tabs</text>
+<rect x="204" y="55" width="12" height="12" rx="3" fill="#b84b75"/>
+<text x="223" y="66" font-size="13">20 tabs</text>
+<rect x="384" y="55" width="12" height="12" rx="3" fill="#257b87"/>
+<text x="403" y="66" font-size="13">50 tabs</text>
+<text x="24" y="109" font-size="13">Firefox</text>
+<rect x="162" y="93.0" width="302.30" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="471.2991071428571" y="100.33333333333333" font-size="12">653.8</text>
+<rect x="162" y="102.33333333333333" width="382.38" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="551.3820153061224" y="109.66666666666666" font-size="12">827.0</text>
+<rect x="162" y="111.66666666666667" width="518.46" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="687.4582270408163" y="119.0" font-size="12">1121.3</text>
+<text x="24" y="149" font-size="13">Zen</text>
+<rect x="162" y="133.0" width="311.64" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="480.6390306122449" y="140.33333333333334" font-size="12">674.0</text>
+<rect x="162" y="142.33333333333334" width="431.90" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="600.9021045918366" y="149.66666666666669" font-size="12">934.1</text>
+<rect x="162" y="151.66666666666666" width="572.88" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="741.8794642857142" y="159.0" font-size="12">1239.0</text>
+<text x="24" y="189" font-size="13">Rei b5</text>
+<rect x="162" y="173.0" width="313.40" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="482.39604591836735" y="180.33333333333334" font-size="12">677.8</text>
+<rect x="162" y="182.33333333333334" width="435.42" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="604.4161352040817" y="189.66666666666669" font-size="12">941.7</text>
+<rect x="162" y="191.66666666666666" width="572.00" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="741.000956632653" y="199.0" font-size="12">1237.1</text>
+<text x="24" y="229" font-size="13">b6 off</text>
+<rect x="162" y="213.0" width="309.74" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="478.74330357142856" y="220.33333333333334" font-size="12">669.9</text>
+<rect x="162" y="222.33333333333334" width="434.58" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="603.5838647959183" y="229.66666666666669" font-size="12">939.9</text>
+<rect x="162" y="231.66666666666666" width="575.15" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="744.1450892857142" y="239.0" font-size="12">1243.9</text>
+<text x="24" y="269" font-size="13">Conservative</text>
+<rect x="162" y="253.0" width="309.84" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="478.83577806122446" y="260.3333333333333" font-size="12">670.1</text>
+<rect x="162" y="262.3333333333333" width="433.89" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="602.8903061224489" y="269.66666666666663" font-size="12">938.4</text>
+<rect x="162" y="271.6666666666667" width="580.00" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="749.0" y="279.0" font-size="12">1254.4</text>
+<text x="24" y="309" font-size="13">Balanced</text>
+<rect x="162" y="293.0" width="312.06" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="481.0551658163265" y="300.3333333333333" font-size="12">674.9</text>
+<rect x="162" y="302.3333333333333" width="435.60" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="604.6010841836735" y="309.66666666666663" font-size="12">942.1</text>
+<rect x="162" y="311.6666666666667" width="574.68" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="743.6827168367347" y="319.0" font-size="12">1242.9</text>
+<text x="24" y="349" font-size="13">Aggressive</text>
+<rect x="162" y="333.0" width="310.99" height="7.333333333333334" rx="2" fill="#7561c3"/>
+<text x="479.99170918367344" y="340.3333333333333" font-size="12">672.6</text>
+<rect x="162" y="342.3333333333333" width="437.17" height="7.333333333333334" rx="2" fill="#b84b75"/>
+<text x="606.1731505102041" y="349.66666666666663" font-size="12">945.5</text>
+<rect x="162" y="351.6666666666667" width="578.75" height="7.333333333333334" rx="2" fill="#257b87"/>
+<text x="747.7515943877551" y="359.0" font-size="12">1251.7</text>
+<text x="24" y="417" font-size="12">Rei Browser b6   /   Windows x64   /   disposable profiles</text>
+</g></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="277" viewBox="0 0 880 277" role="img">
+<title>Five workspaces with ten fixtures each · MiB</title><rect width="100%" height="100%" rx="14" fill="#faf8ff"/>
+<g font-family="system-ui,sans-serif" fill="#29203e">
+<text x="24" y="34" font-size="19">Five workspaces with ten fixtures each · MiB</text>
+<rect x="24" y="55" width="12" height="12" rx="3" fill="#7561c3"/>
+<text x="43" y="66" font-size="13">Median</text>
+<text x="24" y="109" font-size="13">Fully loaded</text>
+<rect x="162" y="93.0" width="580.00" height="26.0" rx="2" fill="#7561c3"/>
+<text x="749.0" y="109.0" font-size="12">1391.45</text>
+<text x="24" y="149" font-size="13">After expiry</text>
+<rect x="162" y="133.0" width="340.16" height="26.0" rx="2" fill="#7561c3"/>
+<text x="509.15940206259654" y="149.0" font-size="12">816.06</text>
+<text x="24" y="189" font-size="13">After return</text>
+<rect x="162" y="173.0" width="340.01" height="26.0" rx="2" fill="#7561c3"/>
+<text x="509.0093427719286" y="189.0" font-size="12">815.7</text>
+<text x="24" y="257" font-size="12">Rei Browser b6   /   Windows x64   /   disposable profiles</text>
+</g></svg>
