@@ -52,7 +52,30 @@ class Handler(BaseHTTPRequestHandler):
             # interpreting its absence on the second site as isolation.
             phases = [["write", "same"], ["cross"], []][i]
             html = """<div id="test_results"></div><script>
+            function context() {
+              return [new Intl.DateTimeFormat().resolvedOptions().timeZone,
+                new Date(2026,0,15).getTimezoneOffset(),new Date(2026,6,15).getTimezoneOffset(),
+                navigator.language,navigator.hardwareConcurrency];
+            }
             async function postDataAndCarryOn(data) {
+              const url=URL.createObjectURL(new Blob(["postMessage(("+context.toString()+")())"],
+                {type:"text/javascript"}));
+              const worker=new Worker(url);
+              const other=await new Promise(resolve=>worker.onmessage=e=>resolve(e.data));
+              worker.terminate();
+              URL.revokeObjectURL(url);
+              const frame=document.createElement('iframe');
+              document.body.appendChild(frame);
+              const child=frame.contentWindow.eval("("+context.toString()+")()");
+              frame.remove();
+              const local=context();
+              data.consistency={
+                worker:JSON.stringify(local)===JSON.stringify(other),
+                iframe:JSON.stringify(local)===JSON.stringify(child),
+                // Firefox 162 nsRFPService::GetSpoofedJSTimeZone uses Reykjavik.
+                utc:local[0]==="Atlantic/Reykjavik" && local[1]===0 && local[2]===0,
+                language:local[3], cores:local[4]
+              };
               for (const phase of PHASES) {
                 await Promise.all(URLS.map(url => fetch(url, {
                   credentials:'include',mode:'no-cors',cache:'no-store',
@@ -90,6 +113,11 @@ class Handler(BaseHTTPRequestHandler):
         if self.path != "/" + token or host not in SITES:
             return self.send_error(404)
         data = json.loads(self.rfile.read(min(65536, int(self.headers["Content-Length"]))))
+        probe = data.pop("consistency")
+        probe["header"] = self.headers.get("Accept-Language","").split(",")[0].lower() == probe.pop("language").lower()
+        # RuntimeService::ClampedHardwareConcurrency in the pinned engine.
+        probe["standardCPU"] = probe.pop("cores") == (8 if sys.platform == "darwin" else 4)
+        contexts[host] = probe
         self.send_response(204)
         self.end_headers()
         results.put((host, data))
@@ -116,7 +144,10 @@ def stop(proc):
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("checkout", type=Path)
 parser.add_argument("exe", type=Path)
+parser.add_argument("--enhanced",action="store_true",help="Test optional native resistFingerprinting")
+parser.add_argument("--hardware",action="store_true",help="Test b5 hardware option with factory targets")
 args = parser.parse_args()
+contexts = {}
 device = source("deviceFingerprinting.js").replace("https://results.privacytests.org/post", "/timeout")
 trackers = {}
 for item in json.loads(source("trackers.json")):
@@ -137,8 +168,13 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0),
     tls = prepare_tls(profile, hosts, port)
     server.socket = tls.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    proc = launch(profile, pages[0], {"network.dns.localDomains": ",".join(hosts),
-                                      "network.proxy.type": 0, "network.trr.mode": 5})
+    prefs = {"network.dns.localDomains": ",".join(hosts), "network.proxy.type": 0, "network.trr.mode": 5}
+    if args.enhanced:
+        prefs["privacy.resistFingerprinting"] = True
+    if args.hardware:
+        prefs["privacy.fingerprintingProtection.overrides"] = (
+            "+DiskStorageLimit,+WebGLRendererConstant,+WebGLVendorSanitize,+AudioContext,+NavigatorHWConcurrency")
+    proc = launch(profile, pages[0], prefs)
     try:
         data = dict(results.get(timeout=50) for _ in SITES)
     finally:
@@ -159,7 +195,15 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0),
         report["trackerCookies"][trackers[h][0]] = (
             "shared" if events.get("cross") else "isolated"
             if events.get("same") and "cross" in events else "inconclusive")
+    report["context"] = {key:all(contexts[h][key] for h in SITES) for key in contexts[SITES[0]]}
     print(json.dumps(report, indent=2))
+    required = ["worker","iframe","header"]
+    if args.enhanced:
+        required.append("utc")
+    if args.hardware:
+        required.append("standardCPU")
+    if not all(report["context"][key] for key in required):
+        raise SystemExit(1)
     if "shared" in report["trackerCookies"].values() or any(
             "inconclusive" in d.values() for d in report.values()):
         raise SystemExit(1)
