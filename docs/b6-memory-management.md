@@ -1,0 +1,30 @@
+# Rei b6 memory management
+
+Rei uses one browser-process scheduler, [ReiMemoryManager](../src/zen/common/sys/ReiMemoryManager.sys.mjs).
+The independent [policy](../src/zen/common/sys/ReiMemoryPolicy.sys.mjs) scores candidates.
+[ReiTabSafetyChild](../src/zen/common/actors/ReiTabSafetyChild.sys.mjs) answers a yes/no question for each document.
+Gecko owns the tab, history, process, cache, network and restore lifetimes throughout.
+
+## What happens to an inactive tab
+
+1. Selected tabs run normally. Background documents retain Gecko scheduling, throttling and rendering policies. Rei adds no script to the page. There is no general-purpose freeze state in this integration. A pending tab has released its live document and requires a reload.
+2. Startup attaches to each normal browser window. A single timer backs off to two minutes at normal pressure and stops when there is no background work. Tab, workspace, preference and pressure events can reactivate it. Weak keys associate visits, last activity, grace and upload IDs with their owners. Closing the last managed window removes global observers and cancels the timer.
+3. The timer reads available physical RAM through Gecko. At 8 GiB, entry thresholds are 3,072, 2,048, 1,024 and 512 MiB. Scale by physical RAM divided by 8 GiB, clamped to 0.5–2. Returning to a lower pressure state requires 15% extra headroom. A low-memory notification or native unload request raises urgency for one minute. Native Windows commit pressure enters through Gecko's watcher. The policy accepts an explicit commit budget for tests. Production does not independently poll system commit, browser working set or private bytes. Thresholds remain provisional.
+4. The process map is requested only after a deadline expires. Gecko apportions process estimates by frame weight where available. The score favors inactive workspaces, elapsed time, larger shares and exclusive processes. Visits, reload history and pins reduce priority. Recent access is approximated by activation and departure. There is no persistent attention log.
+5. A pass considers all stored tabs. Duplicate live IDs, active sync swaps, private windows, selected or visible documents, Glance, split groups, pending tabs, unsafe navigation, dialogs, WebRTC, capture, media, restoring documents and active uploads can veto unloading. Enabled exceptions include subdomains with a label boundary. A document check rejects edited forms, beforeunload, printing, active editors, PiP, running media and uncertain frame trees. Failure, a 1.5 second timeout or a frame replacement cancels that attempt. Only the existing explicit single-tab command retains Gecko's user-requested behavior.
+6. Rei flushes pending session data with prepareDiscardBrowser, checks document identity and activity again after asynchronous work, and calls non-forcing discardBrowser. The native permitUnload and dialog checks remain in effect. No parallel session archive is created. Existing workspace selection restores the selected page. Other entries remain lazy. All split views are excluded, including hidden ones, to avoid Zen's cascading group discard. Pinned or protected tabs can keep a workspace partly loaded.
+7. A normal pass discards at most one tab. Higher states permit two, three, four or four. The manager samples after success, stops if pressure eases, waits 30/20/10/5/3 seconds and retries blocked documents later. Native watcher requests ask for one. Restored documents get five minutes of protection, doubling to a two-hour maximum. All automatic work is serialized. Re-enabling after a preference change invalidates in-flight checks.
+
+## Controls and data boundaries
+
+Under **Settings → Performance**, Balanced starts at 45 minutes, Conservative at 120 and Aggressive at 15. Custom accepts 5–10,080 minutes. Inactive workspaces have a separate 20-minute default. Serious pressure caps even custom deadlines. Turning off workspace hibernation excludes inactive workspaces from proactive passes. Turning off Memory Saver leaves the original Firefox emergency path in place.
+
+**Free up memory now** waives inactivity deadlines and requests native heap minimization. It still respects protected tabs. The timer never requests heap minimization. Context-menu commands target other tabs, expired tabs or a specific workspace. Per-tab protection lasts for that tab. Site exceptions persist as normalized hostnames in local preferences. Reset also removes these exceptions. Active media is always protected. The media preference also protects paused media with playback progress.
+
+Statistics refresh on opening the section, returning to a visible document or explicit refresh. The process total uses one memory value per process from requestProcInfo and can include shared pages and private-process memory. It differs from the Windows private commit metric. Counts exclude private windows, ignore empty placeholders and count stored tab instances across windows. A hibernated workspace has only pending ordinary tabs. A workspace containing active media may show partial reclamation. No URLs, user input, private tab counters or estimates of hypothetical savings are logged. No pressure API is exposed to websites.
+
+## Safety boundaries
+
+A page can hold application state entirely in JavaScript, in a shadow tree or in an unobservable transfer. Form and network heuristics cannot guarantee recovery of such state. Use **Always Keep This Tab Active** or site exceptions for critical work. Active HTTP request bodies are tracked by channel ID. Ordinary downloads managed by Gecko can outlive a page. An edited document stays protected even if a framework replaces its form. Canceled queries and unsupported pages err toward preserving the tab. Automatic candidates require HTTP(S). Explicit workspace commands can also target data pages.
+
+There are no changes to Fission, sandbox, fingerprinting, DNS, certificate validation, extension permissions, private session isolation, Tor availability or JIT settings. See [measurements](b6-memory-benchmarks.md) and [source notes](b6-optimization-research.md).
