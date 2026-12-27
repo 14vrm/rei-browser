@@ -9,7 +9,7 @@
 <img src="configs/branding/release/logo128.png" width="80" alt="Rei">
 
 Rei is a desktop browser with vertical tabs, workspaces, a Fuji sunrise
-theme and a dedicated settings window. **b4** is a development build.
+theme and a dedicated settings window. **b5** is a development build.
 Enhanced Tracking Protection starts in Strict mode. Use the shield in
 the address bar to add a site exception if a page stops working.
 

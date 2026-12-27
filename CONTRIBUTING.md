@@ -15,7 +15,7 @@ Keep security-sensitive details out of public reports.
 
 Use the Node version in `.nvmrc` and run `npm ci`. Run the focused tests with
 `node --test scripts/test-rei-releases.mjs scripts/test-rei-tor.mjs`.
-For a Windows package, run `python scripts/verify-rei.py rei-b4-win64.zip`.
+For a Windows package, run `python scripts/verify-rei.py rei-b5-win64.zip`.
 
 Use the [platform workflows](.github/workflows) for toolchain setup and
 build commands. Edit the overlays in `src/` and the defaults in `prefs/`.
