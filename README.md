@@ -13,6 +13,13 @@ theme and a dedicated settings window. **b6** is a development build.
 Enhanced Tracking Protection starts in Strict mode. Use the shield in
 the address bar to add a site exception if a page stops working.
 
+## Memory Saver
+
+Open **Settings → Performance** to choose a mode, set a workspace timeout
+or protect websites from automatic unloading. Balanced is the default.
+A dashed outline marks an unloaded tab. Selecting it reloads the page.
+Read [how Memory Saver works](docs/b6-memory-management.md) for safety limits.
+
 ## Builds
 
 Run a platform workflow manually. Uploads are off by default. If approved

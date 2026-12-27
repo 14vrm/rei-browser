@@ -9,7 +9,15 @@
 Search [Rei issues](https://github.com/14vrm/rei-browser/issues) before
 filing a report. Include the build label from About Rei, operating system,
 steps to reproduce and expected behavior. Remove personal data from examples.
-Keep security-sensitive details out of public reports.
+Use [private security reporting](SECURITY.md) for sensitive details.
+
+## Source layout
+
+Rei's browser components live under [src/rei](src/rei). Preference
+definitions are in [prefs/rei](prefs/rei), and Fluent resources use the
+`rei-` filename prefix. Keep existing profile keys, extension contracts
+and CSS selectors stable when changing a module or asset path.
+Run `node --test scripts/test-rei-*.mjs` after a change.
 
 ## Settings design
 

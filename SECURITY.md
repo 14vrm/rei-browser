@@ -4,8 +4,12 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/.
    -->
 
-# Security Policy
+# Rei Browser security policy
 
-## Reporting a Vulnerability
+[Report a vulnerability privately](https://github.com/14vrm/rei-browser/security/advisories/new)
+to Rei Browser's maintainer, 14vrm. Include your version from About Rei,
+operating system, what happened and the smallest set of steps that reproduces it.
+Please omit personal browsing data, cookies and credentials.
 
-Please report security vulnerabilities [here](https://github.com/zen-browser/desktop/security/advisories/new)
+Keep security-sensitive details out of public issues. For general bugs,
+use the [Rei issue tracker](https://github.com/14vrm/rei-browser/issues).
