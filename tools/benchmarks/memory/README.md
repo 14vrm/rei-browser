@@ -83,3 +83,25 @@ process to separate automation retention from actual extra tabs. It uses no
 driver window-selection commands after pausing. Run the default diagnostic
 as well. Both collect memory after forced minimization and wait beyond the
 startup restoration timer for a final sample.
+## Visible real-site runs
+
+Run with no personal profile open in these test processes. Both scripts
+create separate temporary profiles with first-run prompts suppressed.
+They navigate to real public websites and consume network bandwidth.
+The YouTube probe mutes the HTML video and selects Reject all for
+optional cookies when that choice is available. It cannot sign in or
+continue through an interactive challenge.
+
+```sh
+python live.py B5 B4 --runs 3 --out results/live/web.jsonl
+python youtube.py B4 B5 --clip splashdown --runs 4 --out results/live/youtube.jsonl
+python youtube.py B4 B5 --clip apollo --runs 4 --out results/live/youtube.jsonl
+python live_report.py results/live
+```
+
+Choose an empty output directory for new measurements. The JSONL writers
+append to existing files. A failed video attempt with the correct destination
+is retained. The development runs that targeted the wrong URL and incomplete
+driver trials were excluded. Automatic video quality changed during the tests.
+These scripts leave system volume unchanged. They only measure video playback,
+without judging audio quality or DRM compatibility.
