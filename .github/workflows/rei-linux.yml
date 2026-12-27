@@ -1,5 +1,11 @@
 name: Rei Browser Linux x64
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      check_formats:
+        description: Build DEB, RPM, AppImage and Flatpak locally on the runner without publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -84,3 +90,15 @@ jobs:
           python3 scripts/test-rei-dns.py "$exe" --regions || status=1
           bash scripts/check-dns-providers.sh "$exe" || status=1
           exit "$status"
+      - name: Validate additional Linux packages without uploading
+        if: inputs.check_formats
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y rpm squashfs-tools desktop-file-utils flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive --no-related flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.mozilla.firefox.BaseApp//25.08
+          work=$(mktemp -d)
+          tar -xJf rei-b5-linux-x64.tar.xz -C "$work"
+          bash packaging/linux/package.sh "$work/rei" "$work/packages"
+          sha256sum "$work"/packages/*
