@@ -127,7 +127,7 @@ def main():
                 with tempfile.TemporaryDirectory() as profile:
                     from gpu import GPU
                     prefs = {}
-                    if args.modes:
+                    if args.modes and label != "b5":
                         if label not in ("disabled", "balanced", "aggressive", "conservative"):
                             p.error("invalid performance mode")
                         prefs["rei.performance.memorySaver.enabled"] = label != "disabled"

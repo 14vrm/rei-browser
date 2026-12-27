@@ -42,10 +42,30 @@ def check(b, root):
     print("edited form, selection, site and tab protection, container, restore grace passed")
 
 
+def playback(b, root):
+    b.call("Marionette:SetContext", {"value":"content"})
+    b.call("WebDriver:Navigate", {"url":root+"6"})
+    b.js("document.querySelector('video').play()")
+    until(lambda:b.js("return document.querySelector('video').currentTime>0"))
+    b.call("Marionette:SetContext", {"value":"chrome"})
+    b.js(BASE+"""window.reiPlaying=g.selectedTab;
+       g.selectedTab=g.addTrustedTab(arguments[0]+"2",{skipAnimation:true})""",root)
+    until(lambda:b.js(BASE+"return g.selectedBrowser.contentTitle==='ready-2'"))
+    assert call(b,"return m.run({manual:true,immediate:true})")==0
+    assert b.js(BASE+"return !window.reiPlaying.hasAttribute('pending')")
+    print("playing video protected with optional paused-media protection off")
+
+
 def main(exe):
     guard()
     server,root=fixture()
     try:
+        with tempfile.TemporaryDirectory() as tmp:
+            b=Browser(exe,tmp,{"media.autoplay.default":0,KEY+"protectMedia":False},headless=True)
+            try:
+                playback(b,root)
+            finally:
+                b.close()
         with tempfile.TemporaryDirectory() as tmp:
             for step in range(3):
                 b=Browser(exe,tmp,{"browser.privatebrowsing.autostart":step==2},headless=True)
