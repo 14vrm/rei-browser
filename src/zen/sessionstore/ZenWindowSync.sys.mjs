@@ -794,9 +794,11 @@ class nsZenWindowSync {
    */
   async #withTabSwapInFlight(aOurTab, aCallback) {
     this.#inflightSwapTabs.add(aOurTab.id);
+    aOurTab.reiSyncSwap = true;
     try {
       return await aCallback();
     } finally {
+      delete aOurTab.reiSyncSwap;
       this.#inflightSwapTabs.delete(aOurTab.id);
     }
   }

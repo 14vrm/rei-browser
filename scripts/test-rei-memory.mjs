@@ -88,7 +88,7 @@ function harness() {
   const src=readFileSync("src/zen/common/sys/ReiMemoryManager.sys.mjs","utf8");
   const m=vm.runInNewContext(src.slice(src.indexOf("const lazy =")).replace(
     "export const ReiMemoryManager = new MemoryManager();","new MemoryManager()"),{
-      ...policy,Date:{now:()=>now},console,
+      ...policy,Ci:{},Date:{now:()=>now},console,
       setTimeout:fn=>{pending.add(fn);return fn},clearTimeout:id=>pending.delete(id),
       PrivateBrowsingUtils:{isWindowPrivate:()=>false},
       Services:{prefs,wm:{getEnumerator:()=>[win]},obs:{
@@ -117,7 +117,8 @@ test("one timer, inactive workspace expiry, cooldown and teardown",async()=>{
 });
 
 test("activation, navigation, closure or disabling while flushing cancels discard",async()=>{
-  for(const change of [h=>{h.tab.selected=true},h=>{h.tab.closing=true},
+  for(const change of [h=>{h.tab.selected=true},h=>{h.tab.reiSyncSwap=true},
+    h=>{h.m.handleEvent({type:"TabSelect",target:h.tab,currentTarget:h.win})},h=>{h.tab.closing=true},
     h=>{h.browser.browsingContext.currentWindowGlobal={...h.frame}},h=>h.disable(),
     h=>{h.frame.hasBeforeUnload=true},h=>{h.tab.group={hasAttribute:()=>true}},
     h=>{h.frame.hasActivePeerConnections=()=>true}]) {
@@ -127,4 +128,58 @@ test("activation, navigation, closure or disabling while flushing cancels discar
     assert.equal(await h.m.run(),0);
     assert.equal(h.count(),0);
   }
+});
+
+test("safety actor rejects edits, active media, printing and changed controls", () => {
+  const src=readFileSync("src/zen/common/actors/ReiTabSafetyChild.sys.mjs","utf8");
+  const Actor=vm.runInNewContext(src.replace("export class","class")+"\nReiTabSafetyChild",
+    {JSWindowActorChild:class {}});
+  const actor=new Actor();
+  const doc=actor.document={readyState:"complete",querySelector:()=>null,querySelectorAll:()=>[]};
+  const safe=()=>actor.receiveMessage({name:"CanUnload",data:{protectMedia:false}});
+  assert.ok(safe());
+  for (const flag of ["pictureInPictureElement","fullscreenElement"]) {
+    doc[flag]={};
+    assert.ok(!safe());
+    delete doc[flag];
+  }
+  actor.handleEvent({type:"beforeprint"});
+  assert.ok(!safe());
+  actor.handleEvent({type:"afterprint"});
+  for(const [group,node] of [["audio",{paused:false}],["video",{paused:true,srcObject:{}}],
+    ["input",{value:"edited",defaultValue:""}],["input",{files:[{}]}],
+    ["textarea",{value:"new",defaultValue:"old"}]]) {
+    doc.querySelectorAll=selector=>selector.includes(group)?[node]:[];
+    assert.ok(!safe());
+  }
+  doc.querySelectorAll=()=>[];
+  assert.ok(safe());
+  actor.handleEvent({type:"input"});
+  assert.ok(!safe());
+});
+
+test("a just-restored tab is protected even from immediate batches",async()=>{
+  const h=harness();
+  h.tab.removeAttribute=()=>{};
+  h.advance(100);
+  for(const type of ["SSTabRestoring","SSTabRestored"]){
+    h.m.handleEvent({type,target:h.tab,currentTarget:h.win});
+    assert.equal(await h.m.run({manual:true,immediate:true}),0);
+  }
+  h.advance(6);
+  assert.equal(await h.m.run({manual:true,immediate:true}),1);
+});
+
+test("active uploads and permission prompts prevent native discard",async()=>{
+  const h=harness();
+  h.advance(150);
+  const channel={requestMethod:"POST",channelId:1,loadInfo:{browsingContext:{
+    top:h.browser.browsingContext}},uploadStream:{},QueryInterface(){return this}};
+  h.m.observe(channel,"http-on-modify-request");
+  assert.equal(await h.m.run(),0);
+  h.m.observe(channel,"http-on-stop-request");
+  h.browser.tabDialogBox={_tabDialogManager:{_dialogs:[{}]}};
+  assert.equal(await h.m.run(),0);
+  h.browser.tabDialogBox=null;
+  assert.equal(await h.m.run(),1);
 });

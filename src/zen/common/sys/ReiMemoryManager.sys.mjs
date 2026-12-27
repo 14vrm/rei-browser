@@ -48,6 +48,7 @@ function hostOf(tab) {
 // One process-wide scheduler. Neither timers nor the preference observer
 // capture a window. Per-document state belongs to its window actor.
 class MemoryManager {
+  now = () => Date.now();
   windows = new WeakMap();
   activity = new WeakMap();
   uploads = new WeakMap();
@@ -105,22 +106,25 @@ class MemoryManager {
     }
   }
 
+  constructor() {
+    const branch = prefs.getDefaultBranch(PREFIX);
+    for (const [key, value] of Object.entries(DEFAULTS)) {
+      if (typeof value === "boolean") {
+        branch.setBoolPref(key, value);
+      } else if (typeof value === "number") {
+        branch.setIntPref(key, value);
+      } else {
+        branch.setStringPref(key, value);
+      }
+    }
+  }
+
   attach(win) {
     if (this.windows.has(win.document) || PrivateBrowsingUtils.isWindowPrivate(win)) {
       return;
     }
-    this.windows.set(win.document, { changed: Date.now(), spaces: new Map() });
+    this.windows.set(win.document, { changed: this.now(), spaces: new Map() });
     if (!this.count++) {
-      const branch = prefs.getDefaultBranch(PREFIX);
-      for (const [key, value] of Object.entries(DEFAULTS)) {
-        if (typeof value === "boolean") {
-          branch.setBoolPref(key, value);
-        } else if (typeof value === "number") {
-          branch.setIntPref(key, value);
-        } else {
-          branch.setStringPref(key, value);
-        }
-      }
       prefs.addObserver(PREFIX, this);
       Services.obs.addObserver(this, "memory-pressure");
       Services.obs.addObserver(this, "http-on-modify-request");
@@ -176,7 +180,7 @@ class MemoryManager {
       this.schedule(5000);
     } else if (topic === "memory-pressure") {
       if (data === "low-memory" || data === "low-memory-ongoing") {
-        this.signalUntil = Date.now() + MINUTE;
+        this.signalUntil = this.now() + MINUTE;
         this.schedule(1500);
       }
     } else {
@@ -207,16 +211,24 @@ class MemoryManager {
   handleEvent(event) {
     const win = event.currentTarget;
     const tab = event.target;
-    const now = Date.now();
+    const now = this.now();
     if (event.type === "rei-workspace-changed") {
       const state = this.windows.get(win.document);
+      // Only retain departure times for workspaces that still own tabs.
+      const ids = new Set(Array.from(tabs(win), t => t.getAttribute("zen-workspace-id")));
       state.spaces.set(event.detail, now);
+      for (const id of state.spaces.keys()) {
+        if (!ids.has(id)) {
+          state.spaces.delete(id);
+        }
+      }
       this.generation++;
     } else if (event.type === "TabClose") {
       this.activity.delete(tab);
     } else {
       const item = this.activity.get(tab) || { visits: 0, restores: 0 };
       item.time = now;
+      item.revision = (item.revision || 0) + 1;
       if (event.type === "SSTabRestoring" || event.type === "SSTabRestored") {
         tab.removeAttribute("rei-unloaded");
       }
@@ -243,12 +255,19 @@ class MemoryManager {
     }
     this.timer = setTimeout(() => {
       this.timer = null;
-      this.run().catch(console.error);
-    }, Math.max(delay, this.nextAllowed - Date.now()));
+      if (this.busy) {
+        this.schedule();
+        return;
+      }
+      this.run().catch(error => {
+        console.error(error);
+        this.schedule();
+      });
+    }, Math.max(delay, this.nextAllowed - this.now()));
   }
 
   sample() {
-    const signal = this.signalUntil > Date.now() ? 3 : 0;
+    const signal = this.signalUntil > this.now() ? 3 : 0;
     try {
       const memory = Cc["@mozilla.org/ml-utils;1"].getService(Ci.nsIMLUtils);
       const total = memory.totalPhysicalMemory;
@@ -276,35 +295,8 @@ class MemoryManager {
       return null;
     }
     const act = this.activity.get(tab);
-    const bc = browser.browsingContext;
-    const host = hostOf(tab);
-    if (!bc || !host || protectedTab({
-      selected: tab.selected || win.gBrowser.selectedTab === tab || tab.multiselected,
-      visible: browser.docShellIsActive || browser.zenModeActive,
-      split: tab.group?.hasAttribute("split-view-group") || tab.hasAttribute("split-view-group"),
-      glance: tab.glanceTab || tab.hasAttribute("zen-glance-tab"),
-      private: bc.usePrivateBrowsing,
-      pending: tab.hasAttribute("pending"),
-      busy: tab.hasAttribute("busy") || browser.webProgress?.isLoadingDocument,
-      closed: tab.closing,
-      unsafe: browser.userTypedValue != null || tab.hasAttribute("zen-empty-tab"),
-      sharing: tab.hasAttribute("sharing") || lazy.webrtcUI.browserHasStreams(browser),
-      pip: tab.pictureinpicture || tab.hasAttribute("pictureinpicture"),
-      dialog: tab.hasAttribute("attention") || tab.hasAttribute("pendingpaint") ||
-        win.PopupNotifications?.getNotificationsForBrowser?.(browser)?.length ||
-        win.gBrowser.getTabDialogBox(browser)._tabDialogManager._dialogs.length,
-      undiscardable: tab.undiscardable,
-      playing: tab.soundPlaying || bc.mediaController?.isPlaying,
-      upload: this.uploads.get(bc)?.size,
-      restoring: act?.restoring || tab.hasAttribute("restoring"),
-      kept: tab.hasAttribute("rei-keep-active"),
-      exception: excepted(host, policy.sites),
-      pinned: tab.pinned,
-      essential: tab.hasAttribute("zen-essential"),
-    }, policy)) {
-      return null;
-    }
-    if (act?.until > now) {
+    if (act?.until > now || (!options.manual && act?.retry > now) ||
+        tab.reiSyncSwap) {
       return null;
     }
     const last = Math.max(act?.time || 0, tab.lastAccessed || 0, state.changed);
@@ -318,7 +310,37 @@ class MemoryManager {
     if (!options.manual && away && !policy.hibernate) {
       return null;
     }
-    return { tab, browser, bc, space, away, age, pinned: tab.pinned,
+    const bc = browser.browsingContext;
+    const host = hostOf(tab);
+    // Preserve explicit workspace unloading of self-contained data pages.
+    const manualData = options.manual && options.space && browser.currentURI?.scheme === "data";
+    if (!bc || (!host && !manualData) || protectedTab({
+      selected: tab.selected || win.gBrowser.selectedTab === tab || tab.multiselected,
+      visible: browser.docShellIsActive || browser.zenModeActive,
+      split: tab.group?.hasAttribute("split-view-group") || tab.hasAttribute("split-view-group"),
+      glance: tab.glanceTab || tab.hasAttribute("zen-glance-tab"),
+      private: bc.usePrivateBrowsing,
+      pending: tab.hasAttribute("pending"),
+      busy: tab.hasAttribute("busy") || browser.webProgress?.isLoadingDocument,
+      closed: tab.closing,
+      unsafe: browser.userTypedValue != null || tab.hasAttribute("zen-empty-tab"),
+      sharing: tab.hasAttribute("sharing") || lazy.webrtcUI.browserHasStreams(browser),
+      pip: tab.pictureinpicture || tab.hasAttribute("pictureinpicture"),
+      dialog: tab.hasAttribute("attention") || tab.hasAttribute("pendingpaint") ||
+        win.PopupNotifications?.getNotificationsForBrowser?.(browser)?.length ||
+        browser.tabDialogBox?._tabDialogManager._dialogs.length,
+      undiscardable: tab.undiscardable || tab.hasAttribute("undiscardable"),
+      playing: tab.soundPlaying || bc.mediaController?.isPlaying,
+      upload: this.uploads.get(bc)?.size,
+      restoring: act?.restoring || tab.hasAttribute("restoring"),
+      kept: tab.hasAttribute("rei-keep-active"),
+      exception: excepted(host, policy.sites),
+      pinned: tab.pinned,
+      essential: tab.hasAttribute("zen-essential"),
+    }, policy)) {
+      return null;
+    }
+    return { tab, browser, bc, space, away, age, revision: act?.revision, pinned: tab.pinned,
       visits: act?.visits || 0, restores: act?.restores || 0, bytes: 0 };
   }
 
@@ -329,8 +351,8 @@ class MemoryManager {
           tab.linkedBrowser !== browser || browser.browsingContext !== bc) {
         return false;
       }
-      const fresh = this.candidate(tab, policy, options, Date.now());
-      return fresh && fresh.space === item.space && fresh.away === item.away;
+      const fresh = this.candidate(tab, policy, options, this.now());
+      return fresh && fresh.revision === item.revision && fresh.space === item.space && fresh.away === item.away;
     };
     if (!valid()) {
       return false;
@@ -373,7 +395,7 @@ class MemoryManager {
     if (this.busy || (!options.manual && !this.enabled)) {
       return 0;
     }
-    const now = Date.now();
+    const now = this.now();
     if (options.native) {
       this.signalUntil = now + MINUTE;
     }
@@ -396,7 +418,7 @@ class MemoryManager {
           if (tab.hasAttribute("pending") || tab.closing) {
             continue;
           }
-          if (!tab.selected) {
+          if (!tab.selected && !tab.hasAttribute("zen-empty-tab")) {
             delay = [2 * MINUTE, MINUTE, 30000, 15000, 10000][level];
           }
           let candidate;
@@ -442,8 +464,10 @@ class MemoryManager {
           break;
         }
         attempted++;
+        let success = false;
         try {
           if (await this.discard(item, policy, options, generation)) {
+            success = true;
             unloaded++;
             if (!options.manual && this.sample() < level) {
               break;
@@ -452,12 +476,19 @@ class MemoryManager {
         } catch {
           // A closed context or rejected query is never permission to unload.
         }
+        if (!success && !options.manual && item.tab.isConnected) {
+          // Rotate past blocked frames instead of querying the same eight
+          // media tabs on every scan and starving lower-ranked candidates.
+          const activity = this.activity.get(item.tab) || { visits: 0, restores: 0 };
+          activity.retry = this.now() + 5 * MINUTE;
+          this.activity.set(item.tab, activity);
+        }
         if (options.manual && attempted % 3 === 0) {
           await new Promise(resolve => setTimeout(resolve, 60));
         }
       }
       if (unloaded && !options.manual) {
-        this.last = Date.now();
+        this.last = this.now();
         delay = [30000, 20000, 10000, 5000, 3000][this.level];
         this.nextAllowed = this.last + delay;
       }

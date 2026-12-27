@@ -2,7 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-import { ReiMemoryManager as manager } from "resource:///modules/ReiMemoryManager.sys.mjs";
+// Settings has its own module loader. Share the browser process scheduler.
+const { ReiMemoryManager: manager } = ChromeUtils.importESModule(
+  "resource:///modules/ReiMemoryManager.sys.mjs"
+);
 import { PREFIX, MiB } from "resource:///modules/ReiMemoryPolicy.sys.mjs";
 
 const kRecommendedPerformancePref =
