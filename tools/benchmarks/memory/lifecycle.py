@@ -34,6 +34,8 @@ def batch(b, args, label, action):
         if result is not True:
             raise RuntimeError(result)
         script = """await spaces.changeWorkspaceWithID(arguments[0]%2 ? window.reiSecond.uuid : window.reiInitial);"""
+    if args.delay:
+        time.sleep(args.delay)
     times = []
     for n in range(args.limit+1):
         guard()
@@ -50,13 +52,25 @@ def batch(b, args, label, action):
             s=sample(b)
             row=dict(label=label, action=action, cycles=n, elapsed=time.monotonic()-b.started,
                      tracking=not args.no_tracking, sample=s, state=b.js(CHECK),
-                     times=times, settle=args.settle)
+                     times=times, settle=args.settle, delay=args.delay)
             times=[]
             if args.diagnostic:
                 row.update(gecko=b.js(REPORT,wait=True),session=b.js(SESSION))
             with args.out.open("a") as f:
                 print(json.dumps(row),file=f)
             print(label,action,n,round(s["commit"]/M),row["state"],flush=True)
+    if args.recovery:
+        # A fresh stream keeps late samples out of the endpoint medians.
+        start = time.monotonic()
+        for seconds in (5, 15, 30, 60):
+            time.sleep(max(0, start + seconds - time.monotonic()))
+            guard()
+            row = dict(label=label, action=action, cycles=args.limit, delay=args.delay,
+                       idle=time.monotonic()-start, sample=sample(b), state=b.js(CHECK))
+            if args.diagnostic:
+                row.update(gecko=b.js(REPORT,wait=True),session=b.js(SESSION))
+            with args.recovery.open("a") as f:
+                print(json.dumps(row), file=f)
 
 
 
@@ -66,10 +80,14 @@ if __name__ == "__main__":
     p.add_argument("--only",nargs="+",choices=list(ACTIONS),required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--limit",type=int,default=200)
+    p.add_argument("--delay",type=float,default=0,help="idle before starting cycles")
+    p.add_argument("--recovery",type=Path,help="separate output for one minute of natural recovery")
     p.add_argument("--settle",type=float,default=3)
     p.add_argument("--no-tracking",action="store_true")
     p.add_argument("--diagnostic",action="store_true")
     args=p.parse_args()
+    if args.recovery and args.out.resolve() == args.recovery.resolve():
+        p.error("use separate paths for recovery and cycle measurements")
     for action in args.only:
         for entry in args.build:
             label,exe=entry.split("=",1)

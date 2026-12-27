@@ -154,3 +154,9 @@ four ready background documents and 120 seconds of elapsed and played time at
 the requested height. Repeat with 1080 and 1440 where offered. A valid interval
 alone does not establish matched codec, hardware decoding or audio sync.
 Compare only confirmed matching formats, rates, acceleration and viewports.
+
+For post-window measurements, use a distinct recovery file. The delay option
+starts cycles after the startup deadline for a separate timing control.
+
+    python lifecycle.py final=NEW --only windows --diagnostic --no-tracking --limit 50 --out cycles.jsonl --recovery late.jsonl
+    python lifecycle.py final=NEW --only windows --diagnostic --no-tracking --delay 15 --limit 50 --out delayed-cycles.jsonl --recovery delayed-late.jsonl
