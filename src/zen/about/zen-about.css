@@ -246,10 +246,6 @@
   gap: var(--zen-space-4);
 }
 
-#zen-about-community {
-  line-height: 1.4;
-}
-
 @media (prefers-reduced-motion: reduce) {
   #zen-about-update-button {
     transition: none;

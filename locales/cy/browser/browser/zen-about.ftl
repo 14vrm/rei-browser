@@ -55,7 +55,6 @@ zen-about-update-learn-more = Dysgu rhagor
 zen-about-release-notes = Beth sy'n newydd
 zen-about-donate = Rhoi
 zen-about-report-issue = Rhoi gwybod am wall
-zen-about-community = Mae { -brand-short-name } yn rhad ac am ddim ac yn god agored, wedi'i adeiladu ar { -zen-engine-name } gan <a data-l10n-name="github-link">gymuned o gyfranwyr</a> .
 zen-about-license = Trwydded
 zen-about-rights = Eich hawliau
 zen-about-privacy = Preifatrwydd

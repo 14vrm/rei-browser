@@ -55,7 +55,6 @@ zen-about-update-learn-more = Altre informazioni
 zen-about-release-notes = Cosa c'è di nuovo
 zen-about-donate = Effettua una donazione
 zen-about-report-issue = Segnala un bug
-zen-about-community = { -brand-short-name } è gratuito e open source, costruito su { -zen-engine-name } da una comunità <a data-l10n-name="github-link">di contributori</a>.
 zen-about-license = Licenza
 zen-about-rights = I tuoi diritti
 zen-about-privacy = Privacy

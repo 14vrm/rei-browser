@@ -79,9 +79,9 @@ add_task(async function test_about_links() {
     "About credits Rei's creator"
   );
   is(
-    doc.querySelector("#zen-about-community a").href,
-    "https://github.com/14vrm/rei-browser",
-    "Community link points to Rei's repository"
+    doc.querySelectorAll("#zen-about-footer > p").length,
+    1,
+    "The footer displays a single author credit"
   );
   is(
     doc.getElementById("zen-about-donate").href,

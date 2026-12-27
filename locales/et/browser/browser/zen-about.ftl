@@ -55,7 +55,6 @@ zen-about-update-learn-more = Lisateave
 zen-about-release-notes = Mida on meil uut
 zen-about-donate = Toeta rahaliselt
 zen-about-report-issue = Teavita veast või probleemist
-zen-about-community = { -brand-short-name } on vaba, tasuta ja avatud lähtekoodiga tarkvara, mille aluseks on { -zen-engine-name } ning arendajaks <a data-l10n-name="github-link">kaasautorite kogukond</a>.
 zen-about-license = Litsents
 zen-about-rights = Sinu õigused
 zen-about-privacy = Privaatsus

@@ -55,7 +55,6 @@ zen-about-update-learn-more = Află mai multe
 zen-about-release-notes = Ce este nou
 zen-about-donate = Donează
 zen-about-report-issue = Raportează o problemă
-zen-about-community = { -brand-short-name } este gratuit și cu sursă deschisă, construit pe { -zen-engine-name } de o comunitate <a data-l10n-name="github-link">de contributori</a>.
 zen-about-license = Licență
 zen-about-rights = Drepturile tale
 zen-about-privacy = Confidențialitate
