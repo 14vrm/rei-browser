@@ -7,7 +7,6 @@ import json
 import os
 import platform
 import random
-import statistics
 import subprocess
 import tempfile
 import threading
@@ -79,16 +78,28 @@ def sample(b):
 MEMORY = """
 const done=arguments[arguments.length-1], out={};
 const m=Components.classes["@mozilla.org/memory-reporter-manager;1"].getService(Components.interfaces.nsIMemoryReporterManager);
+const buckets=[["dom","/dom/"],["detached","/detached/"],["jsHeap","/gc-heap/"],
+       ["extensionWindows","moz-extension:"],["history","session-history"],["chromeWindows","chrome://browser/"]];
 m.getReports((proc,path,kind,units,n)=>{
  if(n<0)return;
  const part=path.split('/');
  if(part[0]=='explicit' && units==0){
    out.explicit=(out.explicit||0)+n;
+   if(kind==m.KIND_HEAP)out.classifiedHeap=(out.classifiedHeap||0)+n;
+   for(const [key,pattern] of buckets){
+     if(path.includes(pattern))out[key]=(out[key]||0)+n;
+   }
    const key=['js-non-window','window-objects','images','gfx','heap-unclassified','extensions','session-history'].includes(part[1])?part[1]:'other';
    out[key]=(out[key]||0)+n;
  }
  if(['ghost-windows','heap-allocated','js-main-runtime-gc-heap-committed','window-objects/dom/other'].includes(path))out[path]=(out[path]||0)+n;
-},null,()=>done(out),null,true);
+},null,()=>{
+ if(out.classifiedHeap && out["heap-allocated"]>=out.classifiedHeap){
+   out.unclassifiedEstimate=out["heap-allocated"]-out.classifiedHeap;
+   out.explicitEstimate=out.explicit+out.unclassifiedEstimate;
+ }
+ done(out);
+},null,true);
 """
 TABS = """const g=window.gBrowser, tabs=Array.from(g.tabs).filter(t=>!t.closing && t.linkedBrowser?.currentURI?.spec.startsWith(arguments[0]));"""
 
@@ -104,7 +115,7 @@ def record(b,phase,seconds,extra=None):
         time.sleep(min(2,seconds))
     tabs=b.js(TABS+"""return {loaded:tabs.filter(t=>!t.hasAttribute('pending')).length,
       unloaded:tabs.filter(t=>t.hasAttribute('pending')).length,total:g.tabs.length};""",root)
-    result=dict(identity=b.identity,run=run,phase=phase,mode=mode,headless=args.headless,
+    result=dict(identity=b.identity,run=run,warm=args.warm,series="long" if args.long else "short",phase=phase,mode=mode,headless=args.headless,
                 startup_ms=b.latency,samples=data,tabs=tabs,**(extra or {}))
     if args.internal:
         result["gecko"]=b.js(MEMORY,wait=True)
@@ -146,6 +157,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("exe",type=Path,nargs="+")
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--protection",choices=["normal","hardware","enhanced"],default="normal")
     parser.add_argument("--runs",type=int,default=3)
     parser.add_argument("--tabs",type=int,default=50)
     parser.add_argument("--settle",type=int,default=5)
@@ -154,6 +166,12 @@ if __name__=="__main__":
     args=parser.parse_args()
     mode="matched" if args.matched else "default"
     prefs={"privacy.trackingprotection.enabled":True,"browser.cache.disk.enable":False} if args.matched else {}
+    if args.protection=="hardware":
+        prefs["privacy.fingerprintingProtection.overrides"]="+DiskStorageLimit,+WebGLRendererConstant,+WebGLVendorSanitize,+AudioContext,+NavigatorHWConcurrency"
+        mode="hardware"
+    elif args.protection=="enhanced":
+        prefs["privacy.resistFingerprinting"]=True
+        mode="enhanced"
     IMAGE=('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">'+''.join(
         f'<circle cx="{i*19%800}" cy="{i*17%500}" r="22" fill="rgb(100,{i%256},200)"/>' for i in range(300))+'</svg>').encode()
     import imageio_ffmpeg

@@ -54,7 +54,7 @@ ACTIONS={
  """),
  "restore": (50, """
  const t=add();g.selectedTab=t;await tick(120);
- remove(t);await tick(200);const restored=window.undoCloseTab();
+ remove(t);await tick(200);const restored=ChromeUtils.importESModule("moz-src:///browser/components/sessionstore/SessionStore.sys.mjs").SessionStore.undoCloseTab(window,0);
  if(!restored)throw Error("no restore");await tick(250);remove(restored);
  """),
 }
