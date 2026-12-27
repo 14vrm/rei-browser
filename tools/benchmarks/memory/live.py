@@ -126,7 +126,15 @@ if __name__=="__main__":
     p.add_argument("exe",nargs="+")
     p.add_argument("--runs",type=int,default=3)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--extended",action="store_true")
     args=p.parse_args()
+    if args.extended:
+        SITES.extend([
+            ("Reddit", "https://www.reddit.com/r/firefox/", "firefox"),
+            ("YouTube", "https://www.youtube.com/", "youtube"),
+            ("Excalidraw", "https://excalidraw.com/", "excalidraw"),
+            ("Wikimedia Commons", "https://commons.wikimedia.org/wiki/Mount_Fuji", "fuji"),
+        ])
     for trial in range(args.runs):
         for exe in args.exe[::1 if trial%2==0 else -1]:
             result=run_one(exe,trial)

@@ -112,6 +112,7 @@ def main():
     p.add_argument("--diagnostic",action="store_true")
     p.add_argument("--visible",action="store_true")
     p.add_argument("--delay",type=float,default=0,help="quiet seconds before first checkpoint")
+    p.add_argument("--modes", action="store_true", help="Use b6 mode names as build labels")
     args=p.parse_args()
     server,root=fixture()
     try:
@@ -125,7 +126,14 @@ def main():
                 label,exe=entry.split("=",1)
                 with tempfile.TemporaryDirectory() as profile:
                     from gpu import GPU
-                    b=Browser(exe,profile,headless=not args.visible)
+                    prefs = {}
+                    if args.modes:
+                        if label not in ("disabled", "balanced", "aggressive", "conservative"):
+                            p.error("invalid performance mode")
+                        prefs["rei.performance.memorySaver.enabled"] = label != "disabled"
+                        if label != "disabled":
+                            prefs["rei.performance.memorySaver.mode"] = label
+                    b=Browser(exe,profile,prefs=prefs,headless=not args.visible)
                     gpu=None
                     try:
                         if args.visible:
