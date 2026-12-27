@@ -2,6 +2,10 @@ name: Rei Browser Linux x64
 on:
   workflow_dispatch:
     inputs:
+      upload_test_build:
+        description: Upload unencrypted test files visible to others on this public repository
+        type: boolean
+        default: false
       check_formats:
         description: Build DEB, RPM, AppImage and Flatpak locally on the runner without publishing
         type: boolean
@@ -67,7 +71,7 @@ jobs:
           npm run package
           mv dist/rei-*.tar.xz rei-b5-linux-x64.tar.xz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.ref != 'refs/heads/feature/b5-memory-privacy'
+        if: inputs.upload_test_build
         with:
           name: rei-b5-linux-x64
           path: rei-b5-linux-x64.tar.xz
@@ -100,5 +104,14 @@ jobs:
           flatpak install --user -y --noninteractive --no-related flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.mozilla.firefox.BaseApp//25.08
           work=$(mktemp -d)
           tar -xJf rei-b5-linux-x64.tar.xz -C "$work"
-          bash packaging/linux/package.sh "$work/rei" "$work/packages"
-          sha256sum "$work"/packages/*
+          bash packaging/linux/package.sh "$work/rei" "$RUNNER_TEMP/rei-packages"
+          sha256sum "$RUNNER_TEMP"/rei-packages/*
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.check_formats && inputs.upload_test_build
+        with:
+          name: rei-b5-linux-packages-x64
+          path: ${{ runner.temp }}/rei-packages/*
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

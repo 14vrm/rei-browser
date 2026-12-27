@@ -1,5 +1,11 @@
 name: Rei Browser Windows x64
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      upload_test_build:
+        description: Upload unencrypted test files visible to others on this public repository
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -147,7 +153,7 @@ jobs:
           python3 scripts/verify-rei.py rei-b5-win64.zip
           mv dist/rei.installer.exe rei-b5-setup.exe
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.ref != 'refs/heads/feature/b5-memory-privacy'
+        if: inputs.upload_test_build
         with:
           name: rei-b5-win64
           path: |
@@ -155,17 +161,4 @@ jobs:
             rei-b5-setup.exe
           compression-level: 0
           retention-days: 7
-          if-no-files-found: error
-
-      - name: Seal Windows review package
-        if: github.ref == 'refs/heads/feature/b5-memory-privacy'
-        run: |
-          openssl cms -encrypt -binary -aes-256-gcm -outform DER -in rei-b5-win64.zip -out review.cms .github/b5-review.pem
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: github.ref == 'refs/heads/feature/b5-memory-privacy'
-        with:
-          name: encrypted-review
-          path: review.cms
-          retention-days: 5
-          compression-level: 0
           if-no-files-found: error
