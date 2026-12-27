@@ -3,6 +3,12 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 MOZ_SRC_FILES += [
+  "ReiLibrary.mjs",
+  "ReiLibraryDragAndDrop.mjs",
+  "ReiLibraryMediaPreview.mjs",
+  "ReiLibraryUtils.sys.mjs",
+  "ReiLibraryWidget.sys.mjs",
+
   "sections/ReiLibraryBoostsSection.mjs",
   "sections/ReiLibraryDownloadsSection.mjs",
   "sections/ReiLibraryHistorySection.mjs",
@@ -10,12 +16,6 @@ MOZ_SRC_FILES += [
   "sections/ReiLibrarySearchSection.mjs",
   "sections/ReiLibrarySpaceRoutingSection.mjs",
   "sections/ReiLibrarySpacesSection.mjs",
-
-  "ReiLibrary.mjs",
-  "ReiLibraryDragAndDrop.mjs",
-  "ReiLibraryMediaPreview.mjs",
-  "ReiLibraryUtils.sys.mjs",
-  "ReiLibraryWidget.sys.mjs",
 ]
 
 XPIDL_SOURCES += [

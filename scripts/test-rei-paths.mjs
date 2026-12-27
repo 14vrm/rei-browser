@@ -39,3 +39,16 @@ test("browser JAR resources and module sources resolve with exact case", () => {
     }
   }
 });
+
+test("Gecko file lists stay sorted after source renames", () => {
+  for (const file of files) {
+    if (!file.startsWith("src/rei/") || !file.endsWith("/moz.build")) continue;
+    const lists = readFileSync(file,"utf8").matchAll(
+      /^\s*((?:MOZ_SRC_FILES|EXTRA_JS_MODULES|FINAL_TARGET_FILES|SOURCES|XPIDL_SOURCES|EXPORTS)[.\w]*)\s*\+=\s*\[([^\]]*)\]/gm
+    );
+    for (const [, variable, body] of lists) {
+      const values = Array.from(body.matchAll(/^\s*"([^"]+)"/gm), m => m[1].toLowerCase());
+      assert.deepEqual(values, [...values].sort(), file+" "+variable);
+    }
+  }
+});
