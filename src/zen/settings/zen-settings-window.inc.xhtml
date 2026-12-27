@@ -64,7 +64,6 @@
     <html:link rel="localization" href="toolkit/updates/history.ftl"/>
     <html:link rel="localization" href="toolkit/global/profileSelection.ftl"/>
     <html:link rel="stylesheet" href="chrome://browser/content/preferences/widgets/setting-group.css"/>
-    <html:link rel="stylesheet" href="chrome://browser/content/preferences/widgets/setting-pane.css"/>
     <html:link rel="stylesheet" href="chrome://browser/content/preferences/widgets/setting-control.css"/>
   </linkset>
 
@@ -90,16 +89,14 @@
 #include panes/shortcuts.inc.xhtml
 #include panes/integrations.inc.xhtml
 #include panes/advanced.inc.xhtml
+        <html:div id="categories" hidden="hidden"/>
+        <html:div id="mainPrefPane"/>
         <html:section id="zen-settings-pane-all" class="zen-settings-pane" role="tabpanel" data-pane="all" hidden="hidden">
-          <html:div id="rei-settings-index"/>
-          <html:div id="categories" hidden="hidden"/>
-          <html:div id="mainPrefPane"/>
           <html:div id="rei-mods" hidden="hidden">
 #include ../../browser/components/preferences/zenMarketplace.inc.xhtml
           </html:div>
         </html:section>
         <html:p id="zen-settings-filter-empty" class="zen-settings-note" hidden="hidden" data-l10n-id="zen-settings-window-filter-no-results"/>
-        <html:button id="zen-settings-filter-more" class="zen-settings-button" hidden="hidden" data-l10n-id="zen-settings-window-filter-more"/>
       </html:div>
     </html:main>
 
@@ -144,7 +141,6 @@
   <html:script type="module" src="chrome://browser/content/preferences/widgets/placeholder-message.mjs"></html:script>
   <html:script type="module" src="chrome://browser/content/preferences/widgets/browser-language-restart-message.mjs"></html:script>
   <html:script type="module" src="chrome://browser/content/preferences/widgets/nav-notice.mjs"></html:script>
-  <html:script type="module" src="chrome://browser/content/preferences/widgets/setting-pane.mjs"></html:script>
   <html:script type="module" src="chrome://browser/content/preferences/widgets/setting-group.mjs"></html:script>
   <html:script type="module" src="chrome://browser/content/preferences/widgets/setting-control.mjs"></html:script>
   <html:script type="module" src="chrome://browser/content/preferences/widgets/security-privacy-card.mjs"></html:script>

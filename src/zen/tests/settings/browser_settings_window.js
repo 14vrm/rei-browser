@@ -36,7 +36,7 @@ add_task(async function test_preference_request_opens_native_controls() {
   const win = await openSettingsWindow(() => openPreferences("panePrivacy"));
   await TestUtils.waitForCondition(() => win.document.getElementById("gpcEnabled"));
   is(gBrowser.tabs.length, tabCount, "No tab was opened");
-  ok(isPaneShown(win, "all"), "The native controls are in the settings window");
+  ok(isPaneShown(win, "privacy"), "The native controls are in the settings window");
   await BrowserTestUtils.closeWindow(win);
 });
 
@@ -48,6 +48,9 @@ add_task(async function test_navigation() {
   for (const category of doc.querySelectorAll(
     ".zen-settings-category[data-pane]"
   )) {
+    if (category.hidden) {
+      continue;
+    }
     const name = category.dataset.pane;
     category.click();
     ok(isPaneShown(win, name), `Clicking shows the ${name} pane`);
@@ -107,21 +110,43 @@ add_task(async function test_images_cannot_be_dragged() {
 add_task(async function test_full_settings_in_window() {
   const win = await openSettingsWindow();
   const doc = win.document;
-  ok(!doc.querySelector("#zen-settings-pane-all browser"), "No embedded page");
-  for (const [action, pane] of [
-    ["open-privacy-settings", "panePrivacy"],
-    ["open-passwords-settings", "panePasswordsAutofill"],
-    ["open-permissions-settings", "panePermissionsData"],
-    ["open-accessibility-settings", "paneAccessibility"],
-    ["open-etp", "paneEtp"],
-    ["open-doh", "paneDnsOverHttps"],
+  const tabCount = gBrowser.tabs.length;
+  for (const [pane, id] of [
+    ["privacy", "gpcEnabled"],
+    ["passwordsAutofill", "savePasswords"],
+    ["permissionsData", "warnAddonInstall"],
+    ["accessibility", "useAutoScroll"],
+    ["downloads", "alwaysAsk"],
   ]) {
-    doc.querySelector(`[data-action="${action}"]`).click();
-    await TestUtils.waitForCondition(() => doc.querySelector(
-      `setting-pane[data-category="${pane}"]:not([hidden]) setting-control`
-    ));
-    is(doc.querySelectorAll("setting-pane:not([hidden])").length, 1, pane);
+    const tab = doc.querySelector(`[role="tab"][data-pane="${pane}"]`);
+    tab.click();
+    const panel = doc.getElementById(tab.getAttribute("aria-controls"));
+    await TestUtils.waitForCondition(() =>
+      panel.querySelector(`.zen-settings-card .zen-settings-row moz-toggle#${id}`)
+    );
+    ok(isPaneShown(win, pane), pane);
+    is(tab.getAttribute("aria-selected"), "true", "Native tab selected");
   }
+  ok(!doc.querySelector(".zen-settings-pane :is(browser, iframe, setting-pane, moz-page-header)"),
+     "No embedded preference page or page header");
+  is(gBrowser.tabs.length, tabCount, "No settings tab opened");
   is(countSettingsWindows(), 1, "All categories share one window");
   await BrowserTestUtils.closeWindow(win);
+});
+
+add_task(async function test_native_edit_and_return() {
+  const pref = "privacy.globalprivacycontrol.enabled";
+  await SpecialPowers.pushPrefEnv({ set: [[pref, true]] });
+  const win = await openSettingsWindow(() => ZenSettings.open("panePrivacy"));
+  const doc = win.document;
+  await TestUtils.waitForCondition(() => doc.getElementById("gpcEnabled")?.pressed);
+  await clickToggle(doc.getElementById("gpcEnabled"));
+  await TestUtils.waitForCondition(() => !Services.prefs.getBoolPref(pref));
+  doc.getElementById("dohAdvancedButton").click();
+  await TestUtils.waitForCondition(() => isPaneShown(win, "paneDnsOverHttps"));
+  doc.querySelector("#zen-settings-pane-paneDnsOverHttps .rei-back").click();
+  ok(isPaneShown(win, "privacy"), "Back returns to the parent tab");
+  ok(!doc.getElementById("gpcEnabled").pressed, "Edit survived navigation");
+  await BrowserTestUtils.closeWindow(win);
+  await SpecialPowers.popPrefEnv();
 });

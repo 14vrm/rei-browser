@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { html } from "chrome://global/content/vendor/lit.all.mjs";
 import { ZenSettingsAdvanced } from "./sections/ZenSettingsAdvanced.mjs";
 import { ZenSettingsAppearance } from "./sections/ZenSettingsAppearance.mjs";
 import { ZenSettingsFilter } from "./sections/ZenSettingsFilter.mjs";
@@ -112,6 +113,41 @@ class ZenSettingsPref {
   }
 }
 
+// These controls already have dedicated Rei rows. Keep the rest of each
+// group, including platform-specific controls and dependent private engines.
+const kExistingGroups = new Set([
+  "defaultBrowserHome", "defaultBrowserSync", "performance",
+]);
+const kExistingControls = new Set([
+  "browserRestoreSession", "alwaysCheckDefault", "linkTargeting",
+  "switchToNewTabs", "ctrlTabRecentlyUsedOrder", "tabsClosing",
+  "defaultEngineNormal", "showSearchSuggestionsPrivateWindowsCheckbox",
+  "offerTranslations", "checkSpelling", "downloadDictionaries",
+]);
+
+function remainingControls(items) {
+  return items.flatMap(item => {
+    if (kExistingControls.has(item.id)) {
+      return [];
+    }
+    if (!item.items) {
+      return [item];
+    }
+    const children = remainingControls(item.items);
+    // Rei already binds the parent switch. The remaining suggestion options
+    // still observe its value through their Setting dependencies.
+    return item.id == "suggestionsInSearchFieldsCheckbox"
+      ? children
+      : [{ ...item, items: children }];
+  });
+}
+
+function element(tag, className = "") {
+  const node = document.createElementNS("http://www.w3.org/1999/xhtml", tag);
+  node.className = className;
+  return node;
+}
+
 class nsZenSettingsWindow {
   #prefObservers = new Map();
   #topicObservers = new Map();
@@ -127,6 +163,7 @@ class nsZenSettingsWindow {
 
   constructor() {
     this.#initWindowControls();
+    this.#initNativePanes();
     this.#initNavigation();
     this.#initPrefs();
     this.#initToggleRows();
@@ -249,21 +286,33 @@ class nsZenSettingsWindow {
    * @param {string} [pane] The pane to show, e.g. "links". Without one, or
    *   with an unknown or hidden one, the first pane is shown.
    */
-  showPane(pane, destination = "paneHome", query = "") {
+  showPane(pane, destination = "paneHome") {
     this.#navigation++;
-    if (pane?.startsWith("pane")) {
-      destination = pane;
-      pane = "all";
+    let subcategory;
+    if (pane == "all" || pane?.startsWith("pane")) {
+      const [category, ...parts] = (pane == "all" ? destination : pane).split("-");
+      const resolved = window.reiResolveCategory(category, parts.join("-"));
+      subcategory = resolved.subcategory;
+      if (category == "paneZenMarketplace") {
+        pane = "all";
+      } else if (category == "paneGeneral" && !parts.length) {
+        pane = "general";
+      } else {
+        pane = this.#routes.get(resolved.category)?.key ?? "general";
+      }
     }
+    const route = this.#groups.get(pane);
+    const tab = route?.tab ?? pane;
     this.filter?.clear();
     let selected = null;
     for (const category of this.#categories) {
-      if (category.dataset.pane == pane && !category.hidden) {
+      if (category.dataset.pane == tab && !category.hidden) {
         selected = category;
       }
     }
-    selected ??= this.#categories[0];
-    pane = selected.dataset.pane;
+    if (!selected && pane != "all") {
+      return this.showPane(kDefaultPane);
+    }
     this.ensureSection(pane);
 
     for (const category of this.#categories) {
@@ -273,17 +322,27 @@ class nsZenSettingsWindow {
     for (const section of document.querySelectorAll(".zen-settings-pane")) {
       section.hidden = section.dataset.pane != pane;
     }
-    document.l10n.setAttributes(
-      document.getElementById("zen-settings-title"),
-      selected.querySelector("[data-l10n-id]").dataset.l10nId
-    );
+    const title = document.getElementById("zen-settings-title");
+    const label = selected?.querySelector("[data-l10n-id]");
+    if (pane == "all") {
+      document.l10n.setAttributes(title, "zen-settings-window-link-mods");
+    } else if (label && !route?.config.parent) {
+      document.l10n.setAttributes(title, label.dataset.l10nId);
+    } else {
+      title.removeAttribute("data-l10n-id");
+      title.textContent = "";
+      this.#setLabel(title, route.config);
+    }
     document.documentElement.setAttribute("data-pane", pane);
     document.getElementById("zen-settings-panes").scrollTop = 0;
     for (const section of Object.values(this.sections)) {
       section.onPaneShown?.(pane);
     }
     if (pane == "all") {
-      return this.#showPreferences(destination, query);
+      return this.#showMods();
+    }
+    if (route) {
+      return this.#showGroups(route, subcategory);
     }
   }
 
@@ -429,7 +488,8 @@ class nsZenSettingsWindow {
 
   /* Actions */
 
-  #registered = false;
+  #groups = new Map();
+  #routes = new Map();
   #navigation = 0;
 
   #initNativePanes() {
@@ -456,104 +516,159 @@ class nsZenSettingsWindow {
         module: "chrome://browser/content/preferences/config/browser-icon.mjs",
       };
     }
-    const index = document.getElementById("rei-settings-index");
-    window.SettingPaneManager.registerPanes(configs);
-    const labels = [];
-    for (const pane of document.querySelectorAll("#mainPrefPane setting-pane")) {
-      if (pane.isSubPane || !window.SettingPaneManager.isVisible(pane.paneId)) {
+    const manager = window.SettingPaneManager;
+    // Register module dependencies and visibility rules only. Rei owns the
+    // tab panels, so Gecko must not create or navigate preference pages.
+    for (const [id, config] of Object.entries(configs)) {
+      manager.registerPane(id, { ...config, groupIds: [] });
+    }
+    const aliases = { languages: "language", tabsBrowsing: "tabs" };
+    const main = document.getElementById("mainPrefPane");
+    for (const [id, config] of Object.entries(configs)) {
+      if (!config.groupIds.length || !manager.isVisible(id)) {
         continue;
       }
-      const button = document.createElementNS("http://www.w3.org/1999/xhtml", "button");
-      labels.push({ button, id: pane.config.l10nId, fallback: pane.paneId });
-      button.dataset.destination = pane.paneId;
-      button.addEventListener("click", () => this.showPane("all", pane.name));
-      index.append(button);
-    }
-    document.l10n.formatMessages(labels.map(({ id }) => ({ id }))).then(messages => {
-      if (window.closed) {
-        return;
+      const name = "pane" + id[0].toUpperCase() + id.slice(1);
+      const key = aliases[id] || (config.parent ? name : id);
+      const root = manager.getWithParents(id)[0].id;
+      const tab = aliases[root] || root;
+      let panel = document.getElementById("zen-settings-pane-" + key);
+      if (!panel) {
+        panel = element("section", "zen-settings-pane");
+        panel.dataset.pane = key;
+        panel.id = "zen-settings-pane-" + key;
+        panel.setAttribute("role", "tabpanel");
+        panel.hidden = true;
+        main.append(panel);
       }
-      labels.forEach(({ button, fallback }, i) => {
-        const message = messages[i];
-        button.textContent = message?.value ||
-          message?.attributes?.find(attr => attr.name == "heading" || attr.name == "label")?.value ||
-          message?.attributes?.[0]?.value || fallback;
-      });
-    });
-    this.#registered = true;
+      const route = { id, config, panel, tab, name, key };
+      this.#routes.set(id, route);
+      this.#groups.set(key, route);
+      if (config.parent) {
+        panel.dataset.subpanel = "true";
+        const back = element("button", "zen-settings-button rei-back");
+        back.addEventListener("click", () => window.gotoPref(config.parent));
+        panel.append(back);
+        this.#setLabel(back, configs[config.parent], "← ");
+      } else if (!document.querySelector('.zen-settings-category[data-pane="' + key + '"]')) {
+        const button = element("button", "zen-settings-category");
+        button.id = "category-" + id;
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-controls", panel.id);
+        button.dataset.pane = key;
+        const icon = element("img");
+        icon.src = config.iconSrc || "chrome://browser/skin/zen-icons/settings.svg";
+        icon.alt = "";
+        const label = element("span");
+        button.append(icon, label);
+        document.getElementById("zen-settings-categories").append(button);
+        this.#setLabel(label, config);
+        if (id == "experimental") {
+          // Labs determines availability asynchronously from opt-in recipes.
+          button.hidden = true;
+        }
+      }
+    }
+    this.loadGroups("experimental");
   }
 
-  async #showPreferences(destination, query) {
-    if (!this.#registered) {
-      this.#initNativePanes();
-    }
-    const current = this.#navigation;
-    const mods = document.getElementById("rei-mods");
-    mods.hidden = destination != "paneZenMarketplace";
-    document.getElementById("rei-settings-index").hidden = !mods.hidden;
-    const panes = [...document.querySelectorAll("#mainPrefPane setting-pane")];
-    for (const pane of panes) {
-      pane.hidden = true;
-    }
-    if (!mods.hidden) {
-      const template = mods.querySelector("template");
-      if (template) {
-        template.replaceWith(template.content);
-        for (const item of mods.querySelectorAll("[data-category]")) {
-          item.hidden = false;
-        }
-        await window.gZenMarketplaceManager.init();
-      }
+  async #setLabel(node, config, prefix = "") {
+    const [msg] = await document.l10n.formatMessages([{ id: config.l10nId }]);
+    if (window.closed || (node.id == "zen-settings-title" &&
+        (this.filter?.isActive || this.#groups.get(this.currentPane)?.config !== config))) {
       return;
     }
-    const [category, ...parts] = destination.split("-");
-    const resolved = window.reiResolveCategory(category, parts.join("-"));
-    const available = panes.filter(p => window.SettingPaneManager.isVisible(p.paneId));
-    const target = available.find(p => p.paneId == resolved.category) ??
-      panes.find(p => p.paneId == "home");
-    const parent = window.SettingPaneManager.getWithParents(target.paneId)[0].id;
-    for (const button of document.querySelectorAll("#rei-settings-index button")) {
-      button.setAttribute("aria-current", String(!query && button.dataset.destination == parent));
+    node.textContent = prefix + (msg?.value ||
+      msg?.attributes?.find(attr => ["heading", "label"].includes(attr.name))?.value ||
+      msg?.attributes?.[0]?.value || config.l10nId);
+  }
+
+  loadGroups(key) {
+    const route = this.#groups.get(key);
+    if (!route) {
+      return null;
     }
-    const words = query.toLocaleLowerCase().split(/\s+/);
-    for (const pane of available) {
-      if (query ? pane.isSubPane : pane !== target) {
+    route.ready ??= this.#buildGroups(route);
+    return route.ready;
+  }
+
+  async #buildGroups({ id, config, panel }) {
+    const groups = [];
+    if (id == "experimental") {
+      const labs = element("section", "zen-settings-group");
+      labs.id = "rei-labs";
+      panel.append(labs);
+    }
+    for (const groupId of config.groupIds) {
+      if (kExistingGroups.has(groupId) ||
+          (id == "tabsBrowsing" && groupId == "startupHome")) {
         continue;
       }
-      if (!pane.initialized) {
-        pane.init();
-      }
-      pane.hidden = false;
-      await pane.updateComplete;
-      if (current != this.#navigation || this.currentPane != "all") {
-        return;
-      }
-      window.gLastCategory.category = pane.name;
-      document.dispatchEvent(new CustomEvent("paneshown", {
-        bubbles: true, detail: { category: pane.name, subcategory: resolved.subcategory },
-      }));
-      if (query) {
-        await document.l10n.translateFragment(pane);
-        if (current != this.#navigation) {
-          return;
-        }
-        const labels = [...pane.querySelectorAll("[label], [aria-label], [data-l10n-id]")];
-        const text = [pane.textContent, ...labels.flatMap(el => [
-          el.getAttribute("label"), el.getAttribute("aria-label"), el.dataset.l10nId,
-        ])].join(" ").toLocaleLowerCase();
-        if (!words.every(word => text.includes(word))) {
-          pane.hidden = true;
-        }
+      const group = element("setting-group", "zen-settings-group");
+      group.setAttribute("groupid", groupId);
+      group.containerTemplate = content => html`<div class="zen-settings-card">${content}</div>`;
+      group.itemTemplate = item => {
+        const toggle = !item.control || ["moz-checkbox", "moz-toggle"].includes(item.control);
+        const control = toggle ? {
+          ...item,
+          control: "moz-toggle",
+          controlAttrs: { ...item.controlAttrs, inputlayout: "inline-end" },
+        } : item;
+        return html`<setting-control
+          class="zen-settings-row"
+          .setting=${group.getSetting(item.id)}
+          .config=${control}
+          .getSetting=${group.getSetting}
+        ></setting-control>`;
+      };
+      panel.append(group);
+      groups.push(group);
+    }
+    window.SettingPaneManager.importPane(id);
+    if (window.closed) {
+      return;
+    }
+    Services.obs.notifyObservers(window, id + "-pane-loaded");
+    for (const group of groups) {
+      window.initSettingGroup(group.groupId);
+      if (group.config) {
+        group.config = { ...group.config, items: remainingControls(group.config.items) };
       }
     }
-    if (query) {
-      document.getElementById("zen-settings-filter-empty").hidden = available.some(p => !p.hidden);
+    await Promise.all(groups.map(group => group.updateComplete));
+    await document.l10n.translateFragment(panel);
+  }
+
+  async #showGroups(route, subcategory) {
+    const current = this.#navigation;
+    await this.loadGroups(route.key);
+    if (current != this.#navigation || this.filter.isActive) {
+      return;
     }
-    if (resolved.subcategory) {
-      target.querySelector('[data-subcategory="' + CSS.escape(resolved.subcategory) + '"]')
+    window.gLastCategory.category = route.name;
+    document.dispatchEvent(new CustomEvent("paneshown", {
+      bubbles: true, detail: { category: route.name, subcategory },
+    }));
+    route.panel.querySelector(".rei-back")?.focus({ preventScroll: true });
+    if (subcategory) {
+      route.panel.querySelector('[data-subcategory~="' + CSS.escape(subcategory) + '"]')
         ?.scrollIntoView({ block: "center" });
     }
   }
+
+  async #showMods() {
+    const mods = document.getElementById("rei-mods");
+    mods.hidden = false;
+    const template = mods.querySelector("template");
+    if (template) {
+      template.replaceWith(template.content);
+      for (const item of mods.querySelectorAll("[data-category]")) {
+        item.hidden = false;
+      }
+      await window.gZenMarketplaceManager.init();
+    }
+  }
+
 
   #actions = Object.create(null);
 
@@ -574,11 +689,6 @@ class nsZenSettingsWindow {
       "open-sync-settings": "paneSync",
       "open-etp": "paneEtp",
       "open-doh": "paneDnsOverHttps",
-      "open-privacy-settings": "panePrivacy",
-      "open-search-settings": "paneSearch",
-      "open-passwords-settings": "panePasswordsAutofill",
-      "open-permissions-settings": "panePermissionsData",
-      "open-accessibility-settings": "paneAccessibility",
     };
     const actions = this.#actions;
     Object.assign(actions, {

@@ -1,0 +1,12 @@
+diff --git a/browser/components/preferences/config/firefoxLabs.mjs b/browser/components/preferences/config/firefoxLabs.mjs
+--- a/browser/components/preferences/config/firefoxLabs.mjs
++++ b/browser/components/preferences/config/firefoxLabs.mjs
+@@ -269,7 +269,7 @@
+   let settingPane = document.querySelector(
+     'setting-pane[data-category="paneExperimental"]'
+   );
+-  let section = settingPane?.querySelector("section");
++  let section = document.getElementById("rei-labs") ?? settingPane?.querySelector("section");
+   if (section) {
+     featuresContainer = document.createElement("div");
+     featuresContainer.id = "pane-experimental-featureGates";

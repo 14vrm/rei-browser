@@ -257,16 +257,10 @@
 }
 
 #zen-settings-categories,
-#zen-settings-firefox-links,
 #zen-settings-links {
   display: flex;
   flex-direction: column;
   gap: var(--zen-space-2);
-}
-
-#zen-settings-firefox-links {
-  padding-top: var(--zen-space-10);
-  border-top: 1px solid var(--zen-settings-separator-color);
 }
 
 #zen-settings-links {
@@ -487,10 +481,6 @@
 .zen-settings-note {
   margin: 0;
   padding: 0 var(--zen-space-2);
-}
-
-#zen-settings-filter-more {
-  margin-top: var(--zen-space-16);
 }
 
 .zen-settings-actions {
@@ -1120,12 +1110,6 @@
 
 /* Windows 11 Fluent skin */
 @media (-moz-platform: windows) {
-  #zen-settings-firefox-links {
-    margin-inline: calc(-1 * var(--zen-space-8));
-    padding-block-start: var(--zen-space-12);
-    padding-inline: var(--zen-space-8);
-  }
-
   #zen-settings-header {
     position: relative;
     align-items: flex-end;
@@ -1171,32 +1155,36 @@
   }
 }
 
-#rei-settings-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: var(--zen-space-8);
-  margin-block-end: var(--zen-space-16);
+#mainPrefPane {
+  display: contents;
 }
 
-#rei-settings-index button {
-  text-align: start;
-  padding: var(--zen-space-10);
-  background: var(--zen-settings-win-card-background);
-  border: 1px solid var(--zen-settings-win-card-border);
-  border-radius: 10px;
-  color: inherit;
-  font: inherit;
+.rei-back {
+  align-self: start;
 }
 
-#rei-settings-index button:is(:hover, [aria-current="true"]) {
-  background: color-mix(in srgb, var(--zen-primary-color, #9980cd) 24%, transparent);
+.zen-settings-card > moz-fieldset::part(inputs) {
+  gap: 0;
 }
 
-#mainPrefPane setting-pane[hidden] {
-  display: none;
+.zen-settings-card > moz-fieldset::part(label) {
+  padding: 0;
+  color: var(--zen-settings-subtitle-color);
 }
 
-#mainPrefPane setting-group {
-  --card-background-color: var(--zen-settings-win-card-background);
-  --card-border-color: var(--zen-settings-win-card-border);
+setting-control.zen-settings-row {
+  padding-inline: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+}
+
+setting-group.zen-settings-group > .zen-settings-card {
+  padding: var(--zen-space-12) var(--zen-space-16);
+}
+
+setting-control.zen-settings-row :is(moz-box-button, moz-box-group) {
+  --box-border: none;
+  --box-border-radius: var(--zen-border-radius-8);
 }

@@ -1,0 +1,46 @@
+diff --git a/browser/components/backup/content/turn-on-scheduled-backups.mjs b/browser/components/backup/content/turn-on-scheduled-backups.mjs
+--- a/browser/components/backup/content/turn-on-scheduled-backups.mjs
++++ b/browser/components/backup/content/turn-on-scheduled-backups.mjs
+@@ -2,7 +2,7 @@
+  * License, v. 2.0. If a copy of the MPL was not distributed with this
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+-import { html, nothing } from "chrome://global/content/vendor/lit.all.mjs";
++import { html, nothing, ref } from "chrome://global/content/vendor/lit.all.mjs";
+ import { MozLitElement } from "chrome://global/content/lit-utils.mjs";
+
+ // eslint-disable-next-line import-x/no-unassigned-import
+@@ -333,6 +333,15 @@
+     }
+   }
+
++  // Update only the icon property. Rei settings disallows inline style attributes.
++  folderIcon(iconURL) {
++    return ref(input => {
++      if (input) {
++        input.style.backgroundImage = `url("${CSS.escape(iconURL)}")`;
++      }
++    });
++  }
++
+   defaultFilePathInputTemplate() {
+     let filename = this.defaultLabel;
+     let iconURL = this.defaultIconURL || this.#placeholderIconURL;
+@@ -353,7 +362,7 @@
+           : "turn-on-scheduled-backups-location-choose-folder"}
+         data-l10n-args=${hasFilename ? l10nArgs : nothing}
+         data-l10n-attrs="value"
+-        style=${`background-image: url(${iconURL})`}
++        ${this.folderIcon(iconURL)}
+       />
+     `;
+   }
+@@ -379,7 +388,7 @@
+         type="text"
+         readonly
+         .value=${filename}
+-        style=${`background-image: url(${iconURL})`}
++        ${this.folderIcon(iconURL)}
+       />
+     `;
+   }

@@ -13,7 +13,6 @@ const kMissAttribute = "data-filter-miss";
 
 export class ZenSettingsFilter {
   #input = document.getElementById("zen-settings-filter");
-  #moreButton = document.getElementById("zen-settings-filter-more");
 
   constructor(settings) {
     this.settings = settings;
@@ -24,9 +23,6 @@ export class ZenSettingsFilter {
         this.#input.value = "";
         this.#onInput();
       }
-    });
-    this.#moreButton.addEventListener("click", () => {
-      this.settings.showPane("all", "paneGeneral", this.#input.value.trim());
     });
     window.addEventListener("keydown", event => {
       const accel =
@@ -58,7 +54,6 @@ export class ZenSettingsFilter {
       element.removeAttribute(kMissAttribute);
     }
     document.getElementById("zen-settings-filter-empty").hidden = true;
-    this.#moreButton.hidden = true;
   }
 
   #onInput() {
@@ -71,12 +66,26 @@ export class ZenSettingsFilter {
     }
     if (!this.isActive) {
       document.documentElement.setAttribute("data-filtering", "");
-      this.#moreButton.hidden = false;
       this.settings.sections.shortcuts?.onPaneShown("filter");
+      for (const panel of document.querySelectorAll(".zen-settings-pane[data-subpanel], #zen-settings-pane-all")) {
+        panel.hidden = true;
+      }
+      const loads = [];
       for (const pane of this.#panes) {
         const name = pane.dataset.pane;
         this.settings.ensureSection(name)?.onPaneShown?.(name);
+        loads.push(this.settings.loadGroups(name));
       }
+      Promise.allSettled(loads).then(results => {
+        for (const result of results) {
+          if (result.status == "rejected") {
+            console.error(result.reason);
+          }
+        }
+        if (this.isActive) {
+          this.#filter(this.#words);
+        }
+      });
       document.l10n.setAttributes(
         document.getElementById("zen-settings-title"),
         "zen-settings-window-filter-results"
@@ -87,7 +96,7 @@ export class ZenSettingsFilter {
 
   get #panes() {
     return [...document.querySelectorAll(".zen-settings-pane")].filter(
-      pane => !kUnfilteredPanes.has(pane.dataset.pane)
+      pane => !pane.dataset.subpanel && !kUnfilteredPanes.has(pane.dataset.pane)
     );
   }
 
@@ -137,9 +146,9 @@ export class ZenSettingsFilter {
 
   #filterGroup(group, words) {
     const rows = group.querySelectorAll(".zen-settings-row");
-    const heading = group.querySelector("h2");
+    const heading = group.querySelector("h2, moz-fieldset");
     const showAll =
-      !rows.length || (heading && matches(textOf(heading), words));
+      !rows.length || (heading && matches((heading.label || heading.textContent).toLowerCase(), words));
     let groupMatches = showAll && matches(textOf(group), words);
     for (const row of rows) {
       const rowMatches =
@@ -157,6 +166,9 @@ function matches(text, words) {
 
 function textOf(element) {
   let text = element.textContent;
+  for (const item of element.querySelectorAll("[data-l10n-id]")) {
+    text += " " + [item.label, item.description, item.heading].join(" ");
+  }
   for (const item of element.querySelectorAll("[label]")) {
     text += " " + item.getAttribute("label");
   }
@@ -165,7 +177,7 @@ function textOf(element) {
 
 function isHiddenWithin(element, ancestor) {
   for (let node = element; node && node != ancestor; node = node.parentNode) {
-    if (node.hidden) {
+    if (node.hidden || node.hasAttribute("data-hidden-by-setting-group")) {
       return true;
     }
   }
