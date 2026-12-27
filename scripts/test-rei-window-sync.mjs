@@ -66,3 +66,29 @@ for (const failure of ["capture","encode","decode","deselect","none"]) {
     assert.equal(events.includes("insert"),failure==="none");
   });
 }
+
+test("only generated blank homepages in normal synced windows are placeholders", () => {
+  const tracker = readFileSync(new URL("../src/browser/modules/BrowserWindowTracker-sys-mjs.patch", import.meta.url), "utf8");
+  const spaces = readFileSync(new URL("../src/zen/spaces/ZenSpaceManager.mjs", import.meta.url), "utf8");
+  const added = tracker.split("\n").filter(line => line.startsWith("+")).map(line => line.slice(1)).join("\n");
+  const guard = added.slice(added.indexOf("// Only a synthesized"), added.indexOf("if (win._zenStartupSyncFlag"));
+  const handler = spaces.slice(spaces.indexOf("  handleInitialTab("), spaces.indexOf("  changeWorkspaceIcon("));
+  for (const [args, expected] of [
+    [{}, true], [{loadURIString:undefined}, false], [{loadURIString:"https://example.org/"}, false],
+    [{loadURIString:"about:blank|https://example.org/"}, false], [{isPrivate:true}, false],
+    [{permanent:true}, false], [{openerWindow:null}, false], [{sync:"unsynced"}, false],
+  ]) {
+    const win = {_zenStartupSyncFlag:args.sync ?? "synced"};
+    const result = vm.runInNewContext(guard + `
+      const spaces = {workspaceEnabled:true, ${handler}};
+      const tab = {};
+      spaces.handleInitialTab(tab, false);
+      [tab._markedForReplacement === true, spaces._initialTab === tab];
+    `, {win, window:win, gZenUIManager:{testingEnabled:false}, isPrivate:false,
+        openerWindow:{gZenWindowSync:{}}, loadURIString:"about:blank",
+        lazy:{PrivateBrowsingUtils:{permanentPrivateBrowsing:args.permanent}}, ...args});
+    assert.equal(result[0], expected);
+    assert.equal(result[1], !expected);
+    assert.equal("_reiBlankStartup" in win, false);
+  }
+});

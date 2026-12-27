@@ -1173,10 +1173,14 @@ class nsZenWorkspaces {
   #hasSelectedStartPage = false;
 
   handleInitialTab(tab, isEmpty) {
+    // A blank homepage may run in a web process. Treat it like the other
+    // startup placeholders before the initial tab is shared across windows.
+    const blankStartup = window._reiBlankStartup === true;
+    delete window._reiBlankStartup;
     if (gZenUIManager.testingEnabled || !this.workspaceEnabled) {
       return;
     }
-    if (isEmpty) {
+    if (isEmpty || blankStartup) {
       tab._markedForReplacement = true;
       this._tabToRemoveForEmpty = tab;
     } else {
