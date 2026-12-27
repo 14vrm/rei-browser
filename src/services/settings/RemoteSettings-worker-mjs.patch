@@ -1,0 +1,49 @@
+diff --git a/services/settings/RemoteSettings.worker.mjs b/services/settings/RemoteSettings.worker.mjs
+--- a/services/settings/RemoteSettings.worker.mjs
++++ b/services/settings/RemoteSettings.worker.mjs
+@@ -18,6 +18,16 @@
+ const IDB_RECORDS_STORE = "records";
+ const IDB_TIMESTAMPS_STORE = "timestamps";
+
++// The canonical serializer requests lowercase hexadecimal JSON escapes.
++// Printable ASCII has no hex escapes. Use Gecko's native JSON writer for
++// these strings instead of building a rope one character at a time.
++function escapeRecordValue(value, options) {
++  if (typeof value == "string" && !/[^\x20-\x7e]/.test(value)) {
++    return JSON.stringify(value);
++  }
++  return jsesc(value, options);
++}
++
+ const Agent = {
+   /**
+    * Return the canonical JSON serialization of the specified records.
+@@ -37,20 +47,22 @@
+     });
+     // All existing records are replaced by the version from the server
+     // and deleted records are removed.
+-    for (let i = 0; i < allRecords.length /* no increment! */; ) {
++    // The worker owns this structured clone. Compact it in place, preserving
++    // the last record of each stable ID run unless it is a deletion.
++    let kept = 0;
++    for (let i = 0; i < allRecords.length; i++) {
+       const rec = allRecords[i];
+       const next = allRecords[i + 1];
+-      if ((next && rec.id === next.id) || rec.deleted) {
+-        allRecords.splice(i, 1); // remove local record
+-      } else {
+-        i++;
++      if ((!next || rec.id !== next.id) && !rec.deleted) {
++        allRecords[kept++] = rec;
+       }
+     }
++    allRecords.length = kept;
+     const toSerialize = {
+       last_modified: "" + timestamp,
+       data: allRecords,
+     };
+-    return CanonicalJSON.stringify(toSerialize, jsesc);
++    return CanonicalJSON.stringify(toSerialize, escapeRecordValue);
+   },
+
+   /**

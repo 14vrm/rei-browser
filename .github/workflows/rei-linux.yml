@@ -60,6 +60,7 @@ jobs:
           npm run import -- --verbose
           node scripts/check-tracking-lists.mjs
           node scripts/check-gecko-memory.mjs
+          node scripts/check-settings-worker.mjs
           npm run bootstrap
           bash scripts/download-language-packs.sh
       - name: Compile and package Rei b5
