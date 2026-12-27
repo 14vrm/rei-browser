@@ -55,7 +55,6 @@ zen-about-update-learn-more = さらに詳しく
 zen-about-release-notes = 更新情報
 zen-about-donate = 寄付
 zen-about-report-issue = 問題を報告
-zen-about-community = { -brand-short-name } は　{ -zen-engine-name } に基づく無料かつオープンソースのブラウザで、<a data-l10n-name="github-link">community of contributors</a> によって開発・維持されています。
 zen-about-license = ライセンス
 zen-about-rights = ユーザーの権利
 zen-about-privacy = プライバシー

@@ -1,0 +1,44 @@
+name: Linux package smoke tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/b5-memory-privacy]
+    paths:
+      - .github/workflows/rei-linux-packages.yml
+      - packaging/linux/**
+      - build/AppDir/**
+permissions:
+  contents: read
+jobs:
+  formats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Prepare format tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm squashfs-tools desktop-file-utils flatpak flatpak-builder
+      - name: Exercise DEB, RPM and AppImage using a fixture
+        run: bash packaging/linux/smoke.sh deb rpm appimage
+      - name: Prepare isolated Flatpak environment
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive --no-related flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.mozilla.firefox.BaseApp//25.08
+      - name: Exercise Flatpak using a fixture
+        run: bash packaging/linux/smoke.sh flatpak
+  arch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container: archlinux:base-devel@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check both recipes and build a dummy binary package as an unprivileged user
+        run: |
+          pacman -Syu --noconfirm --needed python
+          useradd -m builder
+          runuser -u builder -- bash packaging/linux/smoke.sh aur

@@ -16,6 +16,16 @@ export function torProfilePreferences(port) {
     "browser.privatebrowsing.autostart": true,
     "browser.shell.checkDefaultBrowser": false,
     "browser.startup.page": 0,
+    "browser.sessionstore.resume_from_crash": false,
+    "browser.sessionstore.resume_session_once": false,
+    "browser.sessionstore.privacy_level": 2,
+    "extensions.autoDisableScopes": 15,
+    "extensions.enabledScopes": 1,
+    "network.protocol-handler.external-default": false,
+    "network.protocol-handler.warn-external-default": true,
+    "network.proxy.socks5_remote_dns": true,
+    "network.dns.disablePrefetchFromHTTPS": true,
+    "browser.urlbar.speculativeConnect.enabled": false,
     "browser.startup.homepage": "about:blank",
     "startup.homepage_welcome_url": "",
     "startup.homepage_welcome_url.additional": "",
@@ -60,14 +70,18 @@ export async function runIsolatedSession(supervisor, signal) {
     const preferences = torProfilePreferences(circuit.port);
     await session.restrictNetworkToListener(circuit.host, circuit.port);
     signal.throwIfAborted();
-    if (!session.isConfined() || !session.isConnected()) {
+    if (session.isConfined() !== true || session.isConnected() !== true) {
       throw new Error("Tor isolation not ready");
     }
     const profile = await session.createPrivateProfile();
     try {
+      signal.throwIfAborted();
+      if (typeof profile.path !== "string" || !profile.path.trim()) {
+        throw new Error("Missing disposable profile");
+      }
       await profile.writePreferences(preferences);
       signal.throwIfAborted();
-      if (!session.isConnected() || !session.isConfined()) {
+      if (session.isConnected() !== true || session.isConfined() !== true) {
         throw new Error("Tor connection changed before startup");
       }
       await session.runUntilExitOrDisconnect({

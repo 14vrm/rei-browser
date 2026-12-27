@@ -55,7 +55,6 @@ zen-about-update-learn-more = Kanna nánar
 zen-about-release-notes = Nýtt á döfinni
 zen-about-donate = Styrkja
 zen-about-report-issue = Tilkynna vandamál
-zen-about-community = { -brand-short-name } er gjaldfrjáls og opinn hugbúnaður, reistur á grunni { -zen-engine-name } af <a data-l10n-name="github-link">hópi samstarfsfólks</a>.
 zen-about-license = Notkunarleyfi
 zen-about-rights = Réttindi þín
 zen-about-privacy = Persónuvernd

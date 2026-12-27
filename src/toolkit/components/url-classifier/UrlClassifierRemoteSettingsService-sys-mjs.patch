@@ -1,7 +1,7 @@
 diff --git a/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs b/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
 --- a/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
 +++ b/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs
-@@ -78,25 +78,23 @@
+@@ -78,30 +78,24 @@
      let rs = lazy.RemoteSettings(COLLECTION_NAME);
      let payload = "n:" + SBRS_UPDATE_MINIMUM_DELAY + "\n";
 
@@ -32,13 +32,34 @@ diff --git a/toolkit/components/url-classifier/UrlClassifierRemoteSettingsServic
 -        // SafeBrowsing maintains its own files, so we can remove the downloaded
 -        // files after SafeBrowsing processes the data.
 -        let buffer = await rs.attachments.downloadAsBytes(entry);
+-        let bytes = new Uint8Array(buffer);
+-        let strData = "";
+-        for (let i = 0; i < bytes.length; i++) {
+-          strData += String.fromCharCode(bytes[i]);
 +        if (index % batchSize == 0) {
 +          const batch = requests.slice(index, index + batchSize);
 +          buffers = await Promise.all(
 +            batch.map(([, , entry]) => rs.attachments.downloadAsBytes(entry))
 +          );
-+        }
+         }
 +        const buffer = buffers[index % batchSize];
-         let bytes = new Uint8Array(buffer);
-         let strData = "";
-         for (let i = 0; i < bytes.length; i++) {
++        const bytes = new Uint8Array(buffer);
+
+         // Construct the payload
+         payload += "i:" + reqTableName + "\n";
+@@ -109,7 +103,14 @@
+         if (reqChunkNum) {
+           payload += "ad:" + reqChunkNum.toString() + "\n";
+         }
+-        payload += strData;
++        // This protocol uses byte strings, including NUL and 0x80–0x9f.
++        // Keep argument counts bounded and avoid a rope node per byte.
++        const chunkSize = 8192;
++        for (let offset = 0; offset < bytes.length; offset += chunkSize) {
++          const chunk = bytes.subarray(offset, offset + chunkSize);
++          payload += String.fromCharCode.apply(null, chunk);
++        }
++        buffers[index % batchSize] = null;
+       } catch (e) {
+         downloadError = true;
+       }

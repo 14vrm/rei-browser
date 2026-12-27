@@ -121,12 +121,36 @@ export class ZenSettingsSearch {
     engine.alias = keyword;
   }
 
+  #refreshing = false;
+  #pendingRefresh = false;
+
+  // Engine installation and restore can send many notifications. Keep at
+  // most one icon batch in flight and render only the newest result.
   async #updateSearchEngines() {
+    this.#pendingRefresh = true;
+    if (this.#refreshing) {
+      return;
+    }
+    this.#refreshing = true;
+    try {
+      while (this.#pendingRefresh && !window.closed) {
+        this.#pendingRefresh = false;
+        await this.#renderEngines();
+      }
+    } finally {
+      this.#refreshing = false;
+    }
+  }
+
+  async #renderEngines() {
     const list = document.getElementById("zen-settings-search-engine");
     const rows = document.getElementById("zen-settings-search-engines");
     let engines, current, icons;
     try {
       engines = await lazy.SearchService.getEngines();
+      if (window.closed || this.#pendingRefresh) {
+        return;
+      }
       current = await lazy.SearchService.getDefault();
       icons = await Promise.all(
         engines.map(engine => engine.getIconURL(32).catch(() => null))
@@ -135,7 +159,7 @@ export class ZenSettingsSearch {
       console.error("Failed to list the search engines", ex);
       return;
     }
-    if (window.closed) {
+    if (window.closed || this.#pendingRefresh) {
       return;
     }
 

@@ -1,0 +1,86 @@
+[
+  {
+    "build": "b4",
+    "mode": "default",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  },
+  {
+    "build": "b4",
+    "mode": "hardware",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  },
+  {
+    "build": "b4",
+    "mode": "enhanced",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  },
+  {
+    "build": "b5",
+    "mode": "default",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  },
+  {
+    "build": "b5",
+    "mode": "hardware",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  },
+  {
+    "build": "b5",
+    "mode": "enhanced",
+    "results": {
+      "offlineMix": true,
+      "video": true,
+      "rtcOffer": true,
+      "mediaDevices": true,
+      "screenShareAPI": true,
+      "quota": true,
+      "webgl": true,
+      "canvasFrames": true
+    }
+  }
+]

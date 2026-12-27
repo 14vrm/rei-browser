@@ -55,7 +55,6 @@ zen-about-update-learn-more = 了解更多
 zen-about-release-notes = 更新内容
 zen-about-donate = 捐赠
 zen-about-report-issue = 报告问题
-zen-about-community = { -brand-short-name } 是免费且开源的，由<a data-l10n-name="github-link">贡献者社区</a>基于 { -zen-engine-name } 构建。
 zen-about-license = 许可证
 zen-about-rights = 您的权利
 zen-about-privacy = 隐私

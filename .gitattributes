@@ -8,3 +8,7 @@
 src/zen/tests/** linguist-language=C++
 
 *.patch text eol=lf
+
+packaging/linux/** text eol=lf
+build/AppDir/AppRun text eol=lf
+build/AppDir/rei.desktop text eol=lf

@@ -9,29 +9,34 @@
 <img src="configs/branding/release/logo128.png" width="80" alt="Rei">
 
 Rei is a desktop browser with vertical tabs, workspaces, a Fuji sunrise
-theme and a dedicated settings window. **b4** is a development build.
+theme and a dedicated settings window. **b5** is a development build.
 Enhanced Tracking Protection starts in Strict mode. Use the shield in
 the address bar to add a site exception if a page stops working.
 
 ## Builds
 
-Run a platform workflow manually and download its artifact from the
-completed run. Artifacts expire after seven days.
+Run a platform workflow manually. Uploads are off by default. If approved
+for public testing, select **Upload unencrypted test files** and download
+the artifact from the completed run. Uploaded files expire after seven days.
 
 | Platform | Workflow | Package |
 | --- | --- | --- |
 | Windows x64 | [Windows](https://github.com/14vrm/rei-browser/actions/workflows/rei-windows.yml) | Installer and portable ZIP |
-| Linux x64 | [Linux](https://github.com/14vrm/rei-browser/actions/workflows/rei-linux.yml) | tar.xz |
+| Linux x64 | [Linux](https://github.com/14vrm/rei-browser/actions/workflows/rei-linux.yml) | tar.xz and optional DEB, RPM, AppImage and Flatpak |
 | macOS Apple Silicon | [macOS](https://github.com/14vrm/rei-browser/actions/workflows/rei-macos.yml) | DMG |
 
 Builds are unsigned development artifacts. [Release verification](docs/rei-releases.md)
 covers Windows installer metadata. Ordinary private windows do not route
 through Tor. The [Tor experiment](docs/tor-window.md) remains disabled.
 
+See the [b5 test report](docs/b5-report.md) and
+[Linux packaging and AUR guide](docs/linux-packaging.md).
+
 ## Development
 
 Read the [contribution guide](CONTRIBUTING.md) for local checks.
-Rei builds on [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
+Rei Browser is made by [14vrm](https://github.com/14vrm).
+It builds on the Zen OSS Team's [Zen Browser 1.28b](https://github.com/zen-browser/desktop/releases/tag/1.28b)
 at `05e2b84a651c98e16c7e5d574d32bd69c0efd009` and Firefox 162.0.2.
 See [upstream credits](docs/upstream-README.md) and the source license
 notices. Upstream DRM authorization and signing credentials do not transfer to Rei.

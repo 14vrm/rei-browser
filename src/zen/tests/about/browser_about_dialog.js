@@ -74,6 +74,16 @@ add_task(async function test_about_links() {
   const doc = win.document;
 
   is(
+    doc.getElementById("rei-about-author").textContent,
+    "Made by 14vrm",
+    "About credits Rei's creator"
+  );
+  is(
+    doc.querySelectorAll("#zen-about-footer > p").length,
+    1,
+    "The footer displays a single author credit"
+  );
+  is(
     doc.getElementById("zen-about-donate").href,
     "https://www.zen-browser.app/donate",
     "Donate link points at the donation page"

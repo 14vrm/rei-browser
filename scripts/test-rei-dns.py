@@ -14,12 +14,16 @@ PROVIDERS = {"Cloudflare": "1.1.1.1", "Google": "8.8.8.8",
              "Quad9": "9.9.9.9", "Comodo": "8.26.56.26"}
 
 
-def probe(exe, region=None, control=False):
+def probe(exe, region=None, control=False, strict_port=None):
     with tempfile.TemporaryDirectory() as tmp:
         p = Path(tmp)
         host = secrets.token_hex(16) + ".privacytests3.org"
         prefs = {"zen.welcome-screen.seen": True, "browser.shell.checkDefaultBrowser": False,
                  "startup.homepage_welcome_url": "about:blank", "startup.homepage_welcome_url.additional": ""}
+        if strict_port:
+            prefs.update({"network.trr.mode": 3,
+                          "network.trr.uri": f"https://127.0.0.1:{strict_port}/dns-query",
+                          "network.trr.request_timeout_mode_trronly_ms": 3000})
         if region:
             prefs["doh-rollout.home-region"] = region.upper()
         if control:
@@ -51,6 +55,9 @@ def probe(exe, region=None, control=False):
             return "native lookup observed"
         if any(re.search(r"::CompleteLookup .* 0 resolver=1 ", line) for line in lines):
             return "encrypted resolver"
+        if strict_port and any(re.search(r"::CompleteLookup .* [89A-F][0-9A-F]+ resolver=1 ", line)
+                               for line in lines):
+            return "failed without native lookup"
         return "inconclusive"
 
 

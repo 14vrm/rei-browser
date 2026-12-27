@@ -55,7 +55,6 @@ zen-about-update-learn-more = Докладніше
 zen-about-release-notes = Що нового
 zen-about-donate = Пожертвувати
 zen-about-report-issue = Повідомити про проблему
-zen-about-community = { -brand-short-name } — безплатний продукт із відкритим кодом, створений на основі { -zen-engine-name } <a data-l10n-name="github-link">спільнотою вкладників</a>.
 zen-about-license = Ліцензія
 zen-about-rights = Ваші права
 zen-about-privacy = Приватність

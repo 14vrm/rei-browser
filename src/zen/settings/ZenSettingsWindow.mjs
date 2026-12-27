@@ -20,6 +20,14 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const kDefaultPane = "general";
+const kDeferredSections = new Map([
+  ["search", ZenSettingsSearch],
+  ["language", ZenSettingsLanguage],
+  ["shortcuts", ZenSettingsShortcuts],
+  ["links", ZenSettingsLinks],
+  ["appearance", ZenSettingsAppearance],
+  ["advanced", ZenSettingsAdvanced],
+]);
 const kDonateURL = "https://www.zen-browser.app/donate";
 const kSubDialogStyleSheets = [
   "chrome://browser/skin/preferences/dialog.css",
@@ -108,6 +116,7 @@ class nsZenSettingsWindow {
   #prefObservers = new Map();
   #topicObservers = new Map();
   #subDialogs = null;
+  #labelObserver = null;
   #observer = {
     QueryInterface: ChromeUtils.generateQI([
       "nsIObserver",
@@ -124,15 +133,10 @@ class nsZenSettingsWindow {
     this.#initSharedLabels();
     this.#initDependencies();
 
+    // General owns Sync actions and Containers controls sidebar visibility.
     this.sections = {
       general: new ZenSettingsGeneral(this),
-      appearance: new ZenSettingsAppearance(this),
       containers: new ZenSettingsContainers(this),
-      links: new ZenSettingsLinks(this),
-      search: new ZenSettingsSearch(this),
-      language: new ZenSettingsLanguage(this),
-      shortcuts: new ZenSettingsShortcuts(this),
-      advanced: new ZenSettingsAdvanced(this),
     };
     this.#initActions();
     this.filter = new ZenSettingsFilter(this);
@@ -145,6 +149,9 @@ class nsZenSettingsWindow {
   }
 
   destroy() {
+    this.#navigation++;
+    this.#labelObserver?.disconnect();
+    this.#labelObserver = null;
     for (const pref of this.#prefObservers.keys()) {
       Services.prefs.removeObserver(pref, this.#observer);
     }
@@ -257,6 +264,7 @@ class nsZenSettingsWindow {
     }
     selected ??= this.#categories[0];
     pane = selected.dataset.pane;
+    this.ensureSection(pane);
 
     for (const category of this.#categories) {
       const isSelected = category == selected;
@@ -293,19 +301,30 @@ class nsZenSettingsWindow {
 
   #initToggleRows() {
     const root = document.getElementById("zen-settings-root");
-    const nameToggles = () => {
-      for (const row of root.querySelectorAll(".zen-settings-toggle-row")) {
-        const text = row.querySelector(".zen-settings-row-text");
-        const label = text.firstElementChild ?? text;
-        row.querySelector("moz-toggle").ariaLabel = label.textContent.trim();
+    // Observe only label text. Search results, dialogs and native panes
+    // can otherwise trigger a full rescan for every unrelated mutation.
+    const update = text => {
+      const label = text.firstElementChild ?? text;
+      const toggle = text.closest(".zen-settings-toggle-row")?.querySelector("moz-toggle");
+      if (toggle) {
+        toggle.ariaLabel = label.textContent.trim();
       }
     };
-    new MutationObserver(nameToggles).observe(root, {
-      childList: true,
-      characterData: true,
-      subtree: true,
+    this.#labelObserver = new MutationObserver(records => {
+      const labels = new Set();
+      for (const { target } of records) {
+        const element = target.nodeType == Node.TEXT_NODE ? target.parentElement : target;
+        const text = element?.closest(".zen-settings-row-text");
+        if (text?.isConnected) {
+          labels.add(text);
+        }
+      }
+      labels.forEach(update);
     });
-    nameToggles();
+    for (const text of root.querySelectorAll(".zen-settings-toggle-row .zen-settings-row-text")) {
+      this.#labelObserver.observe(text, { childList: true, characterData: true, subtree: true });
+      update(text);
+    }
 
     root.addEventListener("click", event => {
       const text = event.target.closest(
@@ -439,20 +458,28 @@ class nsZenSettingsWindow {
     }
     const index = document.getElementById("rei-settings-index");
     window.SettingPaneManager.registerPanes(configs);
+    const labels = [];
     for (const pane of document.querySelectorAll("#mainPrefPane setting-pane")) {
       if (pane.isSubPane || !window.SettingPaneManager.isVisible(pane.paneId)) {
         continue;
       }
       const button = document.createElementNS("http://www.w3.org/1999/xhtml", "button");
-      document.l10n.formatMessages([{ id: pane.config.l10nId }]).then(([message]) => {
-        button.textContent = message?.value ||
-          message?.attributes?.find(attr => attr.name == "heading" || attr.name == "label")?.value ||
-          message?.attributes?.[0]?.value || pane.paneId;
-      });
+      labels.push({ button, id: pane.config.l10nId, fallback: pane.paneId });
       button.dataset.destination = pane.paneId;
       button.addEventListener("click", () => this.showPane("all", pane.name));
       index.append(button);
     }
+    document.l10n.formatMessages(labels.map(({ id }) => ({ id }))).then(messages => {
+      if (window.closed) {
+        return;
+      }
+      labels.forEach(({ button, fallback }, i) => {
+        const message = messages[i];
+        button.textContent = message?.value ||
+          message?.attributes?.find(attr => attr.name == "heading" || attr.name == "label")?.value ||
+          message?.attributes?.[0]?.value || fallback;
+      });
+    });
     this.#registered = true;
   }
 
@@ -528,6 +555,19 @@ class nsZenSettingsWindow {
     }
   }
 
+  #actions = Object.create(null);
+
+  // Opening a panel and including it in search use the same one-time setup.
+  ensureSection(pane) {
+    const Section = kDeferredSections.get(pane);
+    if (Section && !this.sections[pane]) {
+      const section = new Section(this);
+      this.sections[pane] = section;
+      Object.assign(this.#actions, section.actions);
+    }
+    return this.sections[pane];
+  }
+
   #initActions() {
     const preferencesPanes = {
       "open-mods": "paneZenMarketplace",
@@ -540,10 +580,11 @@ class nsZenSettingsWindow {
       "open-permissions-settings": "panePermissionsData",
       "open-accessibility-settings": "paneAccessibility",
     };
-    const actions = {
+    const actions = this.#actions;
+    Object.assign(actions, {
       "open-about": () => this.#openAboutAsChild(),
       "open-donate": () => window.openTrustedLinkIn(kDonateURL, "tab"),
-    };
+    });
     for (const [action, pane] of Object.entries(preferencesPanes)) {
       actions[action] = () => {
         document.getElementById("zen-settings-sync-dialog")?.close();

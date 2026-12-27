@@ -1,5 +1,15 @@
 name: Rei Browser Linux x64
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      upload_test_build:
+        description: Upload unencrypted test files visible to others on this public repository
+        type: boolean
+        default: false
+      check_formats:
+        description: Build DEB, RPM, AppImage and Flatpak locally on the runner without publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -38,7 +48,7 @@ jobs:
 
       - run: npm ci
       - name: Load Surfer CI setup
-        run: npm run surfer -- ci --brand release --display-version b4
+        run: npm run surfer -- ci --brand release --display-version b5
 
       - name: Download Firefox and dependencies
         run: npm run download
@@ -49,20 +59,22 @@ jobs:
           sh scripts/fetch-site-search-dump.sh
           npm run import -- --verbose
           node scripts/check-tracking-lists.mjs
+          node scripts/check-gecko-memory.mjs
           npm run bootstrap
           bash scripts/download-language-packs.sh
-      - name: Compile and package Rei b4
+      - name: Compile and package Rei b5
         env:
           ZEN_RELEASE: "1"
         run: |
           df -h .
           npm run build
           npm run package
-          mv dist/rei-*.tar.xz rei-b4-linux-x64.tar.xz
+          mv dist/rei-*.tar.xz rei-b5-linux-x64.tar.xz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.upload_test_build
         with:
-          name: rei-b4-linux-x64
-          path: rei-b4-linux-x64.tar.xz
+          name: rei-b5-linux-x64
+          path: rei-b5-linux-x64.tar.xz
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
@@ -71,7 +83,7 @@ jobs:
         run: |
           set -euo pipefail
           work=$(mktemp -d)
-          tar -xJf rei-b4-linux-x64.tar.xz -C "$work"
+          tar -xJf rei-b5-linux-x64.tar.xz -C "$work"
           exe="$work/rei/rei"
           test -x "$exe"
           git init -q "$work/pto"
@@ -82,3 +94,24 @@ jobs:
           python3 scripts/test-rei-dns.py "$exe" --regions || status=1
           bash scripts/check-dns-providers.sh "$exe" || status=1
           exit "$status"
+      - name: Validate additional Linux packages without uploading
+        if: inputs.check_formats
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y rpm squashfs-tools desktop-file-utils flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive --no-related flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.mozilla.firefox.BaseApp//25.08
+          work=$(mktemp -d)
+          tar -xJf rei-b5-linux-x64.tar.xz -C "$work"
+          bash packaging/linux/package.sh "$work/rei" "$RUNNER_TEMP/rei-packages"
+          sha256sum "$RUNNER_TEMP"/rei-packages/*
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.check_formats && inputs.upload_test_build
+        with:
+          name: rei-b5-linux-packages-x64
+          path: ${{ runner.temp }}/rei-packages/*
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

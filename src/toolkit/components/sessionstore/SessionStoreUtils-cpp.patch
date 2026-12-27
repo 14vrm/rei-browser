@@ -1,0 +1,19 @@
+diff --git a/toolkit/components/sessionstore/SessionStoreUtils.cpp b/toolkit/components/sessionstore/SessionStoreUtils.cpp
+--- a/toolkit/components/sessionstore/SessionStoreUtils.cpp
++++ b/toolkit/components/sessionstore/SessionStoreUtils.cpp
+@@ -1618,6 +1618,7 @@
+     const GlobalObject& aGlobal, const CanonicalBrowsingContext& aContext,
+     const Record<nsCString, Record<nsString, nsString>>& aSessionStorage) {
+   nsTArray<SSCacheCopy> cacheInitList;
++  cacheInitList.SetCapacity(aSessionStorage.Entries().Length());
+   for (const auto& originEntry : aSessionStorage.Entries()) {
+     RefPtr<nsIPrincipal> storagePrincipal =
+         BasePrincipal::CreateContentPrincipal(originEntry.mKey);
+@@ -1629,6 +1630,7 @@
+     }
+
+     nsTArray<SSSetItemInfo> data;
++    data.SetCapacity(originEntry.mValue.Entries().Length());
+     for (const auto& entry : originEntry.mValue.Entries()) {
+       SSSetItemInfo& setItemInfo = *data.AppendElement();
+       setItemInfo.key() = entry.mKey;
