@@ -738,7 +738,9 @@ class nsZenWorkspaces {
     if (value === this.#activeWorkspace) {
       return;
     }
+    const previous = this.#activeWorkspace;
     this.#activeWorkspace = value;
+    window.dispatchEvent(new CustomEvent("rei-workspace-changed", { detail: previous }));
     if (this.privateWindowOrDisabled) {
       return;
     }
@@ -1836,40 +1838,16 @@ class nsZenWorkspaces {
     });
   }
 
-  async unloadWorkspace() {
-    const workspaceId =
-      this.#contextMenuData?.workspaceId || this.activeWorkspace;
-
-    const tabsToUnload = this.allStoredTabs.filter(
-      tab =>
-        tab.getAttribute("zen-workspace-id") === workspaceId &&
-        !tab.hasAttribute("zen-empty-tab") &&
-        !tab.hasAttribute("zen-essential") &&
-        !tab.hasAttribute("pending")
+  async unloadWorkspace(others = false) {
+    const space = this.#contextMenuData?.workspaceId || this.activeWorkspace;
+    const { ReiMemoryManager } = ChromeUtils.importESModule(
+      "resource:///modules/ReiMemoryManager.sys.mjs"
     );
-
-    if (tabsToUnload.length === 0) {
-      return;
-    }
-
-    this.log("Unloading workspace", workspaceId);
-
-    await gBrowser.explicitUnloadTabs(tabsToUnload); // TODO: unit test this
+    return ReiMemoryManager.run({ manual: true, immediate: true, win: window, space, others });
   }
 
   async unloadAllOtherWorkspaces() {
-    const workspaceId =
-      this.#contextMenuData?.workspaceId || this.activeWorkspace;
-
-    const tabsToUnload = this.allStoredTabs.filter(
-      tab =>
-        tab.getAttribute("zen-workspace-id") !== workspaceId &&
-        !tab.hasAttribute("zen-empty-tab") &&
-        !tab.hasAttribute("zen-essential") &&
-        !tab.hasAttribute("pending")
-    );
-
-    await gBrowser.explicitUnloadTabs(tabsToUnload);
+    return this.unloadWorkspace(true);
   }
 
   /**

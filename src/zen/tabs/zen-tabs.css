@@ -128,3 +128,13 @@
 }
 
 %include zen-essentials-promo.css
+
+/* The outline sits outside the favicon and respects both Fuji palettes. */
+:root[rei-unloaded-indicators] .tabbrowser-tab[pending]:not([selected]) .tab-background {
+  outline: 1px dashed color-mix(in srgb, currentColor 34%, transparent);
+  outline-offset: -2px;
+}
+
+:root[rei-unloaded-indicators] .tabbrowser-tab[pending]:not([selected]) .tab-label {
+  font-style: italic;
+}

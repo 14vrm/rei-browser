@@ -33,10 +33,10 @@ zen-workspaces-panel-context-default-profile =
     .label = Set Profile
 
 zen-workspaces-panel-unload =
-    .label = Unload Space
+    .label = Hibernate Workspace
 
 zen-workspaces-panel-unload-others =
-    .label = Unload All Other Spaces
+    .label = Hibernate Other Workspaces
 
 zen-workspaces-change-theme =
     .label = Theme…
