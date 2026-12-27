@@ -2,7 +2,21 @@
 
 Rei b5 is based on Zen 1.28b and Firefox 162.0.2. The comparison starts at [b4](https://github.com/14vrm/rei-browser/commit/fbff8c97f323cbd12e869b1f9248c6f62fe5c337). The principal result is a fix to cross-window blank tab accumulation. Overall RAM and responsiveness goals remain open.
 
-## Results and evidence
+## Memory refinement on main
+
+**The historical 50-tab increase did not reproduce consistently.** Under the five-run protocol, median private commit was 1,124 MiB for Firefox, 1,225 for Zen, 1,265 for b4, 1,224 for the original b5 and 1,241 for the first patch. A separate five-run repeat using the original instrumented harness measured 1,300 on b4 and 1,277 on b5. A delayed parent allocation also occurs with zero fixture tabs. It coincides with Remote Settings activity and moved to 25 tabs under a different cadence. This is a timing-sensitive comparison, with no confirmed 50-tab threshold or unique historical cause.
+
+The initial full diagnostic on the final resource change measured 668 MiB at idle, 834 at 10, 945 at 20, 1,155 at 50 and 1,384 at 75 before a system commit guard stopped the run. All sampled numbered documents remained loaded. These are individual endpoints, not medians. No claim of meeting the RAM targets, beating Firefox or improving video decoding is justified. The original b5 endurance median was 1,013 MiB after 30 minutes in the background and 561 MiB after five minutes of recovery. The final resource comparison requires separate measurements.
+
+* [Measurements, charts, ranges and data](../tools/benchmarks/memory/results/measurements.md#b5-refinement) and [controlled HTML replay and historical video curves](../tools/benchmarks/memory/results/live/comparison.md#controlled-document-replay)
+* [Profiler findings, startup, rejected experiments and limits](b5-memory-benchmarks.md#b5-follow-up-methodology-and-attribution), [window ownership](b5-memory-leaks.md#follow-up-on-restored-windows) and [external source review](b5-optimization-research.md#follow-up-source-review)
+* [Privacy checks](b5-privacy-hardening.md#verification-on-the-b5-memory-changes)
+
+The merge baseline is 81b7ad8505e09e18feec8bf137b0877a8dea3bd3. Local main began at 50fbf84de6a0e7a93f58eaf7114354c6dfd39c31 including the later native settings and branding changes. The original Windows package came from 6be30080d34751219cb4b4f367552d4ebb599736. The final product code here is a02dbf67b2f3fed69b3be1b945c1f8b50533a736. Local testing used isolated copies of the archived executable with rebuilt resource archives, including patched Gecko JavaScript compiled at runtime and English UI changes. It did not rebuild native binaries, locales or C++ branding locally. The checkout lacked the Gecko build tree and native Mozilla toolchain. All product versions remain b5. No release artifacts were requested.
+
+The new window lifecycle test verifies immediate listener detachment and the worker tests verify canonical output. The final worker run measured text, delta and mixed medians of 16, 95 and 20 ms versus 89, 202 and 123 ms on the original worker. This gain is specific to the worker. Window recovery still depends on collection and process lifetimes. No tab suspension, new cache restrictions, compiler heuristics, tracking exceptions or experimental Tor activation were introduced.
+
+## Original results and evidence
 
 | Area | Result | Evidence |
 |---|---|---|
@@ -28,9 +42,9 @@ The [Windows](https://github.com/14vrm/rei-browser/actions/runs/52091637953), [L
 
 The [real Linux package validation](https://github.com/14vrm/rei-browser/actions/runs/52104931283) built DEB, RPM, AppImage and Flatpak without upload. [Arch CI](https://github.com/14vrm/rei-browser/actions/runs/52104827742) validated the two generated recipes and built a fixture binary package. The actual Arch source build, distribution-level runtime testing and signing remain outstanding. Read [Linux packaging](linux-packaging.md).
 
-## b6 priorities
+## Continuing b5 priorities
 
-1. Reproduce 50-tab commit, CPU, startup and undo costs under alternating controlled trials. Profile parent-process JS, restoration and allocator behavior before changing JIT thresholds.
+1. Repeat the 50-tab experiment on a dedicated PC using fully rebuilt binaries. Profile allocator ownership before changing JIT thresholds.
 2. Trace residual normal and private window growth over longer repeated workloads. Separate caches and delayed process shutdown from reachable closed UI objects.
 3. Test hardware privacy on diverse machines, real media calls and accessibility configurations. Add independent network evidence for DoH fallback under VPN and network changes.
 4. Validate Linux installation and upgrades in clean environments and test a complete Arch source build. Keep Tor unavailable until independent containment tests pass.

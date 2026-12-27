@@ -51,3 +51,41 @@ At 50 tabs, hardware normalization increased median commit by 1.3% and enhanced 
 The [stress series](b5-memory-leaks.md) includes 50 undo operations and 50 windows. The separate three-window, workspace and tab-restore tests measure simultaneous state. Undo is not full session restoration. Linux and macOS compiled but did not undergo the Windows benchmark suite. Browser GUI validation used disposable profiles. No controlled Speedometer result, driver-level shared GPU accounting, real-user extension set or multi-day soak was obtained. Early baseline heap classification was unavailable before the reporter constant correction. Some Gecko paths are aggregated. Timing starts from automation and does not measure physical display presentation.
 
 The first endurance attempt on b5 was interrupted to isolate the requested live-site test. Do not include it as a completed 30-minute result. Additional interleaved and endurance comparisons are pending.
+
+## b5 follow-up methodology and attribution
+
+[Repetition ranges, per-tab increments, lifecycle curves, code memory and endurance](../tools/benchmarks/memory/results/measurements.md#b5-refinement) are reported separately from the initial short series. [Document replay](../tools/benchmarks/memory/results/live/comparison.md#controlled-document-replay) preserves response bytes within the experiment. Cross-build differences below a few percent are difficult to interpret on this shared 8 GB PC. RSS, private working set, private committed bytes, allocator counters and shared GPU bytes answer different questions.
+
+### Why the original 50-tab reading moved
+
+The historical last-sample parent medians were about 496 MiB on b4 and 618 MiB on b5. Both had ten tab processes, whose combined medians were about 680 and 668 MiB. Images and graphics were similar. Two original b5 samples grew from roughly 503 to 626 and 508 to 618 MiB within a single settling window. A b4 sample also ended at 605 MiB. The excess was in the browser parent. More content processes and a constant extra charge per loaded tab do not fit these samples.
+
+A slower diagnostic cadence moved the crest to around 25 tabs, roughly 33 seconds after launch. With no fixture tabs at all, a Gecko Profiler run on original b5 recorded the following parent values. Reporter buckets overlap.
+
+| Seconds | Commit MiB | Explicit workers | Latin-1 | Array buffers |
+|---|---:|---:|---:|---:|
+| 30 | 405 | 3.4 | 5.5 | 23.0 |
+| 34 | 528 | 86.4 | 66.7 | 23.8 |
+| 37 | 463 | 9.7 | 7.1 | 24.1 |
+
+Stacks included RemoteSettingsExperimentLoader, RemoteSecuritySettings, JSON validation and IndexedDB. A separate instrumented worker recorded canonical outputs of 1,123,159, 1,179,120 and 1,862,482 characters at approximately 30–32 seconds alongside certificate and intermediate imports. No payloads were collected. This explains a reproducible timing confounder of the right scale. It cannot retroactively assign all historical bytes to one function. A repeated five-run control changed the sign of the original b4 to b5 difference. No stable failing endpoint was available for commit bisection.
+
+### Worker experiment
+
+[RemoteSettings.worker.mjs](../src/services/settings/RemoteSettings-worker-mjs.patch) owns a structured clone already sorted by ID. Repeated splice shifted the tail for every replacement and tombstone. Compact the last live record per ID in a single forward pass instead. The canonical writer separately built character ropes for printable ASCII. Use native JSON string escaping only for that subset and preserve jsesc for other values. The serializer, ordering, timestamp, Unicode handling and verification checks stay in place.
+
+The second batch cut the median delta workload from 298.9 to 146.8 ms with compaction alone. ASCII alone reduced the text case from 132.4 to 25.2 ms but slowed the delta case to 321.7 ms. Combined results were 25.2 ms text, 139.1 ms delta and 27.6 ms mixed. In the first batch the combined delta gain was smaller, 352.6 to 283.3 ms. This measures serialization work, not an equivalent whole-browser memory decrease. [Differential tests](../scripts/check-settings-worker.mjs) cover every UTF-16 unit, mixed strings, ordering, updates, and deletions. The [browser benchmark](../tools/benchmarks/memory/records.py) checks output equality on every invocation.
+
+### Startup, graphics and process ownership
+
+An independent headless graphics breakdown found explicit parent WebRender SWGL at 144.43 MiB on b5 and 85.43 on Firefox idle. With one selected fixture it was 236.25 and 105.43. After closing 20 it was 161.43 and 102.43. The idle difference exceeds the observed total gap because other categories offset it. These software surfaces are not an Intel VRAM reading. No compositor, transparency, image quality, acceleration or global cache change follows from this experiment.
+
+The startup module inventory included the integration manager, calendar, Gmail, Notion, Figma, live folders, library utilities, boost manager, toolbar, progress, keyboard, workspace routing, window sync and Rei privacy. UI chrome also owns vertical tabs, split view, Glance, mods and theme nodes. The test profile bypasses onboarding. Its cost is excluded. Session reporters track window state and hidden browser counts. Module presence cannot assign unique bytes to shared code. Deferring provider registration reduced matching initial modules from 13 to 4 with all seven types available, but median first lookup went from 0.15 to 12.06 ms and median commit from 627.25 to 642.49 MiB across five starts each. This variant was rejected.
+
+Process counts show creation and reuse without a demonstrated new threshold at 50. Process role is inferred from child command-line type. It cannot identify every preallocated or empty process. No cache was disabled or process limit changed. The browser already has Gecko pressure, image discard and runtime code-release policies. Native surface ownership and fragmentation remain open. A reliable frontend/backend split needs explicit native allocation stacks.
+
+### Engine and compatibility limits
+
+The previous blank-window fix has a direct tab-count regression test. Preview cleanup and tracking-list concurrency have functional tests. Existing SessionStore, TabUnloader, workspace, settings, privacy and other UI changes were delivered together. The older aggregate improvements cannot be assigned to each one. The separate worker and restore experiments avoid that inference.
+
+The dashboard checked arithmetic, DOM updates, frame intervals and navigation with all JIT tiers. Both variants had median 3 ms steady calculations and 13 ms frames. Populated code fell from about 2.9 to 0.8 MiB after navigation. The sweep also records Baseline, Ion, nursery and GC heap reporters where available. They do not represent compilation counts, GC pause distributions, tenuring rates or isolated compiler allocations. No evidence justified C++ container, compiler, GC or process-policy changes. No Speedometer or JetStream result is implied.

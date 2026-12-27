@@ -53,3 +53,18 @@ python tools/benchmarks/memory/media.py EXE
 ```
 
 See [Tor validation](b5-tor-verification.md) and [measured overhead](../tools/benchmarks/memory/results/measurements.md). Tor remains disabled.
+
+## Verification on the b5 memory changes
+
+Tested in separate temporary Windows profiles with resource changes from a02dbf67b2f3fed69b3be1b945c1f8b50533a736 on the archived b5 executable. The first PrivacyTests invocation used an incomplete directory and failed before the assertions. The complete rerun used the pinned PrivacyTests checkout and checked dependency.
+
+| Test | Result |
+|---|---|
+| sessions.py and test-rei-privacy.py | Passed persistence, exception and unrelated-site assertions |
+| test-privacytests.py | 23 of 23 test parameters removed. No third-party marker reuse observed. CacheStorage and directory access reported errors, so those two APIs were unavailable in that context |
+| test-rei-probes.py | 19 of 19 tracker aliases isolated in each of default, hardware and enhanced. Worker, iframe and header checks passed |
+| Context controls | Standardized CPU in hardware and enhanced profiles only. UTC in enhanced only. The AudioContext value was stable here. One PC cannot prove cross-device uniformity |
+| test-rei-strict-dns.py | Reset, timeout and certificate failure produced no native lookup |
+| test-rei-dns.py --regions | Native positive control followed by encrypted resolver selection for BR, CN, DE, IN, NG, RU and US configuration inputs |
+
+These are the repository probes, not a complete public PrivacyTests score. The regional inputs do not indicate seven physical locations. Experimental Tor remains disabled. The changes do not change signature verification, blocklists, the private profile boundary, the sandbox, site isolation or fingerprinting preferences.

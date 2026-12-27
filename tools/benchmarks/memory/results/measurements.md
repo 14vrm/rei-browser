@@ -279,3 +279,176 @@ Endpoints before reclamation. A rise is not proof of a leak. Bars show commit ac
 | windows | b5 | 50 | 663.4 | 1222.0 | 1222.0 | ▁▁▃▅▆█ |
 | workspaces | b4 | 50 | 674.5 | 548.4 | 674.5 | █▄▃▁▁▁ |
 | workspaces | b5 | 50 | 674.9 | 567.1 | 674.9 | █▅▃▁▁▂ |
+
+## b5 refinement
+
+This section reports binary MiB, with a negative percentage meaning lower. The tables above are historical. Each synthetic launch uses a fresh temporary profile, one original blank tab and a single local site. Headless outer size was requested at 1280 × 840. The full sweep requests memory reports and session state after the OS sample. The primary sweep does neither. No benchmark forces collection, discards a tab or changes process limits. Some sessions shared the PC with an older minimized endurance run or follow-up jobs. Treat small differences as uncertain.
+
+Builds in the [underlying samples](refinement/sweep.jsonl) use ff, zen, b4, b5, updated and final. Here b5 is the original 6be30080d34751219cb4b4f367552d4ebb599736 Windows package. The updated label is the intermediate weak-target experiment at a3f75b14707b79c9ad399d98040f1c0d6439e346. The final label is a02dbf67b2f3fed69b3be1b945c1f8b50533a736 with explicit unload. Both use the same native executable and isolated updated JS resources. Its SHA alone cannot identify the overlay. First-patch and control runs used counterbalanced order. Final resource tests came later. Only completed normal sweeps enter summary statistics. Incomplete diagnostic runs contribute only verified checkpoints. Release flags of third-party binaries were not independently matched.
+
+### Normal runs
+
+Private commit, median and observed range. Closed is four seconds after closure, recovered is about twelve. Peak is the largest sampled value within a checkpoint, not a continuous high-water mark.
+
+| Private commit (MiB) | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 640.3 (620.9–675.3) | 674.6 (667.4–679.4) | 660.0 (653.6–676.1) | 672.3 (662.5–677.8) | — | — |
+| 1 | 613.4 (600.1–620.4) | 720.7 (698.5–725.1) | 720.5 (704.4–723.7) | 731.6 (727.4–784.1) | — | — |
+| 5 | 685.6 (679.5–688.3) | 800.5 (796.1–804.2) | 801.8 (799.1–804.4) | 810.6 (807.9–814.4) | — | — |
+| 10 | 718.5 (716.7–724.1) | 836.4 (825.5–869.5) | 831.0 (828.1–831.9) | 834.1 (831.2–834.7) | — | — |
+| 20 | 822.1 (792.9–835.8) | 933.3 (909.3–953.0) | 908.6 (902.9–935.8) | 918.7 (912.0–954.0) | — | — |
+| 50 | 1123.9 (1106.0–1174.6) | 1225.1 (1200.3–1310.9) | 1264.6 (1232.0–1324.4) | 1224.2 (1208.1–1269.3) | — | — |
+| closed | 671.5 (594.6–728.1) | 728.5 (648.7–758.7) | 667.4 (642.3–766.1) | 715.9 (661.4–766.2) | — | — |
+| recovered | 601.3 (566.5–635.9) | 636.2 (618.6–667.2) | 649.0 (642.2–704.2) | 660.2 (640.7–702.1) | — | — |
+
+| Private working set (MiB) | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 414.7 (391.8–450.4) | 426.2 (419.3–430.1) | 412.4 (203.1–426.8) | 413.1 (411.3–418.0) | — | — |
+| 1 | 372.5 (370.4–377.0) | 396.5 (150.9–396.9) | 392.7 (258.9–398.6) | 408.1 (404.6–451.7) | — | — |
+| 5 | 429.4 (425.8–430.9) | 450.2 (32.1–453.9) | 446.3 (37.3–452.7) | 460.3 (457.3–462.1) | — | — |
+| 10 | 444.1 (1.4–444.4) | 456.1 (182.1–464.7) | 453.3 (27.8–457.5) | 458.9 (458.0–460.7) | — | — |
+| 20 | 506.4 (211.7–522.2) | 512.7 (257.6–548.2) | 251.6 (78.3–531.2) | 510.7 (137.0–514.2) | — | — |
+| 50 | 659.4 (68.1–723.8) | 659.5 (425.2–684.7) | 493.6 (204.1–682.8) | 272.3 (12.2–689.5) | — | — |
+| closed | 403.3 (283.2–517.2) | 478.4 (302.4–500.8) | 224.7 (211.5–492.2) | 288.6 (224.6–530.6) | — | — |
+| recovered | 385.6 (221.3–434.1) | 405.1 (278.6–444.4) | 222.1 (209.5–468.9) | 239.0 (214.4–469.8) | — | — |
+
+| Sampled peak commit (MiB) | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 697.9 (680.3–712.2) | 713.5 (688.8–729.1) | 703.8 (677.5–710.9) | 698.7 (671.8–713.8) | — | — |
+| 1 | 679.5 (652.4–705.4) | 796.2 (788.0–801.2) | 787.3 (784.3–788.8) | 803.5 (779.0–807.5) | — | — |
+| 5 | 707.7 (701.3–721.2) | 831.1 (800.5–833.4) | 827.9 (804.4–834.7) | 842.3 (814.4–849.8) | — | — |
+| 10 | 739.8 (733.8–743.9) | 854.5 (847.5–887.3) | 851.9 (844.0–853.2) | 860.8 (858.5–863.1) | — | — |
+| 20 | 835.8 (826.0–836.8) | 949.2 (937.4–1027.4) | 939.9 (937.1–950.4) | 944.7 (941.9–954.0) | — | — |
+| 50 | 1171.7 (1152.8–1184.3) | 1286.6 (1263.9–1312.3) | 1307.5 (1290.9–1324.4) | 1291.7 (1273.4–1304.9) | — | — |
+| closed | 671.5 (635.5–728.1) | 734.1 (700.6–758.7) | 710.8 (681.9–766.1) | 715.9 (690.1–766.2) | — | — |
+| recovered | 671.8 (630.7–728.6) | 739.6 (657.5–758.5) | 694.0 (669.6–766.2) | 721.6 (668.9–765.8) | — | — |
+
+| Two animation frames after switching (ms) | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 25.1 (18.7–26.9) | 22.8 (19.8–33.1) | 22.0 (18.0–28.3) | 21.9 (18.5–27.3) | — | — |
+| 5 | 30.7 (19.4–35.5) | 20.6 (20.0–26.9) | 21.2 (16.7–28.7) | 22.1 (17.4–32.8) | — | — |
+| 10 | 23.9 (16.9–34.9) | 23.8 (20.3–29.8) | 21.5 (19.3–28.3) | 21.9 (19.3–31.6) | — | — |
+| 20 | 29.3 (18.2–31.8) | 21.0 (10.7–28.9) | 12.6 (2.6–27.5) | 11.6 (1.3–15.7) | — | — |
+| 50 | 25.4 (16.8–33.9) | 14.7 (0.9–32.4) | 7.0 (0.9–8.4) | 4.8 (3.4–11.0) | — | — |
+
+| Build | 50-tab repetitions | 50-tab commit | Browser | Content | Content processes | Startup to automation (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Firefox | 5 | 1123.9 (1106.0–1174.6) | 377.8 (371.1–448.6) | 714.4 (702.9–727.1) | 10.0 (10.0–10.0) | 2368.0 (1888.0–4024.0) |
+| Zen | 5 | 1225.1 (1200.3–1310.9) | 517.8 (493.0–630.2) | 686.6 (659.8–693.1) | 10.0 (10.0–10.0) | 2722.0 (2186.0–6048.0) |
+| Rei b4 | 5 | 1264.6 (1232.0–1324.4) | 619.5 (527.5–635.9) | 667.3 (620.5–685.2) | 10.0 (10.0–10.0) | 3722.0 (2697.0–6315.0) |
+| Original b5 | 5 | 1224.2 (1208.1–1269.3) | 519.4 (509.9–616.3) | 680.9 (632.0–685.4) | 10.0 (10.0–10.0) | 3177.0 (2633.0–6005.0) |
+| First patch | 5 | 1241.3 (1196.0–1316.6) | 537.3 (493.3–609.9) | 684.4 (681.8–686.5) | 10.0 (10.0–10.0) | 3536.0 (2659.0–5778.0) |
+| Updated b5 | 0 | — | — | — | — | — |
+
+### Incremental diagnostics
+
+![Commit by loaded tab count](refinement/tabs.svg)
+
+Each recorded numbered document passed its URI, ready title, current window global and pending-state check. No pending tabs count as loaded. Session bytes measure serialized state, not retained heap. Gecko reporters overlap each other and process accounting. Missing counters are unavailable. No GPU process is expected in headless SWGL mode. Each process group in the JSON lines has count, private commit and private working set in bytes.
+
+| Commit (MiB) | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 642.1 | 672.2 | 671.3 | 672.6 | 668.2 | -0.7% |
+| 1 | 603.1 | 727.2 | 731.5 | 731.4 | 734.6 | +0.4% |
+| 5 | 691.0 | 803.3 | 805.7 | 809.8 | 807.0 | -0.3% |
+| 10 | 738.8 | 834.3 | 837.8 | 837.6 | 834.4 | -0.4% |
+| 15 | 765.3 | 887.4 | 898.3 | 894.1 | 883.9 | -1.1% |
+| 20 | 860.1 | 911.7 | 913.0 | 916.4 | 945.3 | +3.2% |
+| 25 | 860.4 | 1051.7 | 1082.1 | 1073.6 | 1054.0 | -1.8% |
+| 30 | 923.9 | 1039.9 | 1055.8 | 1037.7 | 1046.5 | +0.8% |
+| 35 | 943.1 | 1045.4 | 1107.8 | 1059.1 | 1056.5 | -0.2% |
+| 40 | 983.6 | 1068.9 | 1100.0 | 1090.2 | 1085.4 | -0.4% |
+| 45 | 1028.7 | 1108.6 | 1130.6 | 1118.0 | 1111.8 | -0.5% |
+| 50 | 1093.0 | 1141.5 | 1169.3 | 1152.2 | 1155.4 | +0.3% |
+| 75 | 1346.0 | 1397.3 | 1421.6 | 1375.4 | 1384.3 | +0.6% |
+| 100 | 1559.2 | 1585.8 | 1599.9 | 1600.9 | — | — |
+| closed | 590.9 | 628.4 | 654.9 | 647.9 | — | — |
+| recovered | 576.0 | 608.6 | 642.8 | 638.9 | — | — |
+
+| Marginal MiB/tab since preceding point | Firefox | Zen | Rei b4 | Original b5 | Updated b5 | vs original b5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | -38.9 | 55.0 | 60.2 | 58.8 | 66.5 | +13.0% |
+| 5 | 22.0 | 19.0 | 18.5 | 19.6 | 18.1 | -7.8% |
+| 10 | 9.6 | 6.2 | 6.4 | 5.5 | 5.5 | -1.2% |
+| 15 | 5.3 | 10.6 | 12.1 | 11.3 | 9.9 | -12.5% |
+| 20 | 18.9 | 4.9 | 2.9 | 4.5 | 12.3 | +175.4% |
+| 25 | 0.1 | 28.0 | 33.8 | 31.4 | 21.7 | -30.9% |
+| 30 | 12.7 | -2.3 | -5.3 | -7.2 | -1.5 | -79.1% |
+| 35 | 3.8 | 1.1 | 10.4 | 4.3 | 2.0 | -53.0% |
+| 40 | 8.1 | 4.7 | -1.5 | 6.2 | 5.8 | -7.4% |
+| 45 | 9.0 | 7.9 | 6.1 | 5.6 | 5.3 | -4.6% |
+| 50 | 12.9 | 6.6 | 7.8 | 6.9 | 8.7 | +27.1% |
+| 75 | 10.1 | 10.2 | 10.1 | 8.9 | 9.2 | +2.6% |
+| 100 | 8.5 | 7.5 | 7.1 | 9.0 | — | — |
+
+Negative marginal values reflect concurrent cleanup. An interval delta is not a document allocation measurement.
+
+![Process types](refinement/process.svg)
+
+### Visible windows
+
+GPU counters sum adapter-reported shared bytes across the browser process tree. They may include shared surfaces. Never add this figure to process commit.
+
+| Build | Tabs | Private MiB | GPU process MiB | GPU shared MiB | Images MiB | Graphics MiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Original b5 | 0 | 810 | 261 | 211 | 2 | 5 |
+| Original b5 | 1 | 849 | 374 | 325 | 3 | 8 |
+| Original b5 | 5 | 951 | 374 | 328 | 17 | 9 |
+| Original b5 | 10 | 994 | 375 | 332 | 17 | 9 |
+| Original b5 | 20 | 1097 | 379 | 338 | 31 | 9 |
+
+### Repeated lifecycle diagnostics
+
+[Cycle rows](refinement/cycles.jsonl) use the same three-second settling time. The driver stopped tracking new windows. Values are private commit / detached reporter MiB. A dash indicates an unreported bucket or an incomplete batch. The retention label isolates the first startup patch on the original binary. These are single trajectories.
+
+![Window lifecycle](refinement/windows.svg)
+
+| Build | Action | 0 | 10 | 25 | 50 | 100 | 200 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Original b5 | splits | 671 / 1 | 636 / — | 685 / 1 | 781 / 0 | 1022 / 1 | 837 / — |
+| Original b5 | windows | 655 / 1 | 686 / 72 | 956 / 176 | 1277 / 352 | 1838 / 700 | 3213 / 1415 |
+| Original b5 | private | 635 / 0 | 729 / 15 | 824 / 15 | 980 / 23 | 1293 / 369 | — |
+| retention | windows | 681 / 1 | 693 / 72 | 903 / 22 | 968 / 205 | 1584 / 548 | 2851 / 1244 |
+| First patch | splits | 673 / 1 | 643 / — | 628 / — | 673 / — | 822 / — | 746 / — |
+| First patch | switches | 673 / 1 | 576 / — | 537 / — | 602 / — | 607 / — | 587 / — |
+| First patch | settings | 675 / 1 | 653 / — | 637 / 14 | 821 / 57 | 837 / 39 | 869 / 4 |
+| First patch | restore | 674 / 1 | 684 / — | 702 / — | 708 / — | 774 / 1 | 682 / — |
+| First patch | private | 699 / 1 | 730 / 71 | 958 / 176 | 1589 / 37 | 1591 / 37 | 2186 / 15 |
+| First patch | windows | 668 / 1 | 676 / 74 | 1010 / 22 | 1037 / 199 | 1585 / 548 | — |
+| Updated b5 | windows | 669 / 1 | 679 / 37 | 929 / 142 | 1192 / 323 | — | — |
+
+### Endurance
+
+The older run.py protocol minimizes the test window for 30 minutes. These background values do not represent foreground RAM. Only runs with a completed five-minute recovery are included. Each background endpoint is checked for non-pending tabs by the original harness. [Per-run checkpoints](refinement/endurance.jsonl) include the recovery samples. The plot shows the first completed run per available build.
+
+![Recovery by time](refinement/recovery.svg)
+
+| Build | Runs | 50 tabs | Background peak | After 30 min | Closed | After 5 min |
+| --- | --- | --- | --- | --- | --- | --- |
+| b4 | 3 | 1239.2 (1219.5–1306.4) | 1155.5 (1127.5–1166.6) | 1008.8 (987.9–1012.8) | 559.8 (539.0–562.7) | 556.9 (538.4–560.6) |
+| 162.0.2 | 1 | 1132.5 (1132.5–1132.5) | 1106.2 (1106.2–1106.2) | 925.1 (925.1–925.1) | 540.0 (540.0–540.0) | 539.5 (539.5–539.5) |
+| b5 | 3 | 1250.0 (1230.9–1327.5) | 1168.6 (1120.9–1250.5) | 1012.7 (1008.9–1013.0) | 561.9 (561.2–562.4) | 560.8 (560.0–561.4) |
+
+### Remote Settings worker
+
+Each [batch](refinement/records.jsonl) uses five timed calls after a warmup. The first two batches test isolated variants. Every call required identical text. Units are milliseconds, including worker messaging. Batches ran under different machine load.
+
+| Batch | Patch | ASCII | Delta | Mixed |
+| --- | --- | --- | --- | --- |
+| micro | original | 184.1 (174.7–238.9) | 352.6 (262.1–606.3) | 178.8 (126.9–265.4) |
+| micro | ascii | 47.8 (35.6–57.1) | 525.9 (409.6–779.9) | 43.0 (27.1–142.4) |
+| micro | compact | 216.9 (157.7–346.0) | 327.8 (309.3–380.2) | 241.7 (166.2–288.7) |
+| micro | both | 52.1 (46.8–61.7) | 283.3 (258.1–376.5) | 47.3 (43.9–62.4) |
+| micro2 | original | 132.4 (127.9–158.7) | 298.9 (203.0–389.0) | 114.2 (106.1–146.8) |
+| micro2 | ascii | 25.2 (24.2–27.6) | 321.7 (309.8–336.3) | 25.2 (20.2–81.9) |
+| micro2 | compact | 118.5 (106.2–180.3) | 146.8 (139.1–187.1) | 110.9 (60.9–150.3) |
+| micro2 | both | 25.2 (22.7–27.2) | 139.1 (131.6–168.8) | 27.6 (25.1–91.6) |
+
+### Dashboard during worker A/B
+
+Five [runs per variant](refinement/dashboard.jsonl). Active and post-navigation are all-process code, five seconds after leaving the page for the latter. The idle/active/post totals sum populated code categories and exclude unused pages.
+
+| Build | First (ms) | Steady (ms) | Frame (ms) | Idle MiB | Active MiB | Navigated MiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| Original b5 | 5.0 (4.0–6.0) | 3.0 (2.0–3.0) | 13.0 (13.0–13.0) | 2.9 (2.9–3.0) | 2.9 (2.9–2.9) | 0.8 (0.8–0.8) |
+| First patch | 5.0 (5.0–6.0) | 3.0 (2.0–3.0) | 13.0 (13.0–13.0) | 2.9 (2.9–2.9) | 2.9 (2.9–2.9) | 0.8 (0.8–0.8) |
