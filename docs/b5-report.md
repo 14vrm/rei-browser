@@ -54,7 +54,7 @@ All 32 Node regression tests, two imported Gecko memory checks and three classif
 
 ## Change history
 
-The following commits cover the implementation through the live test tooling. For all report-only commits as well, run `git log --oneline --reverse fbff8c9..feature/b5-memory-privacy` on the merged repository.
+The following commits cover the implementation through the live test tooling. For all report-only commits as well, run `git log --oneline --reverse fbff8c9..81b7ad8^2` on the merged repository.
 
 - [a4397ae](https://github.com/14vrm/rei-browser/commit/a4397ae2783efdc4385f1f54241cbedf4ac4daed) docs: evaluate engine lifetimes, browser memory and privacy tradeoffs
 - [44bb874](https://github.com/14vrm/rei-browser/commit/44bb8748dbf068d436395dd6b01022bc383f3afb) test: collect disposable process-tree, Gecko and lifecycle baselines
