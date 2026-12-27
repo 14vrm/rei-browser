@@ -68,3 +68,5 @@ Tested in separate temporary Windows profiles with resource changes from a02dbf6
 | test-rei-dns.py --regions | Native positive control followed by encrypted resolver selection for BR, CN, DE, IN, NG, RU and US configuration inputs |
 
 These are the repository probes, not a complete public PrivacyTests score. The regional inputs do not indicate seven physical locations. Experimental Tor remains disabled. The changes do not change signature verification, blocklists, the private profile boundary, the sandbox, site isolation or fingerprinting preferences.
+
+The final resource overlay passed all eight local media smoke assertions in each of default, hardware and enhanced modes. They cover offline mixing, local video, RTC offer generation, media devices API availability, screen sharing API availability, quota, WebGL and canvas frames. The suite does not request device access or verify an actual call.

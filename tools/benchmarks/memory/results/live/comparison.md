@@ -98,9 +98,64 @@ Each trial replays the same captured public HTML for that site from loopback wit
 
 The large live BBC difference was absent under HTML replay. MDN shows a smaller absolute difference with overlapping ranges. Navigation order and cold initialization are visible in the spread. This cannot separate live network effects, content changes, privacy decisions, third-party scripts and layout. No protection was bypassed.
 
+### Final resource replay
+
+This second capture has its own original-build controls. All 60 navigations returned the expected document title and body. Compare only within a capture. This strips the remote network and page scripts, including most third-party work. It does not hold OS load constant or reproduce an authenticated application.
+
+| Page | Build | Navigation (ms) | FCP (ms) | vs b4 |
+| --- | --- | --- | --- | --- |
+| GitHub | Rei b4 | 178.4 (38.6–278.4) | 151.0 (37.0–263.0) | +0.0% |
+| GitHub | Original b5 | 158.7 (67.3–298.3) | 164.0 (56.0–279.0) | -11.1% |
+| GitHub | Updated b5 | 143.5 (39.0–266.9) | 144.0 (46.0–273.0) | -19.6% |
+| MDN | Rei b4 | 90.1 (40.5–130.1) | 98.0 (40.0–119.0) | +0.0% |
+| MDN | Original b5 | 123.8 (69.0–220.1) | 113.0 (36.0–193.0) | +37.4% |
+| MDN | Updated b5 | 95.3 (56.3–115.8) | 86.0 (57.0–116.0) | +5.7% |
+| Python | Rei b4 | 71.9 (54.5–155.4) | 71.0 (63.0–135.0) | +0.0% |
+| Python | Original b5 | 81.7 (48.3–126.1) | 79.0 (52.0–94.0) | +13.7% |
+| Python | Updated b5 | 84.2 (36.5–101.1) | 68.0 (47.0–97.0) | +17.2% |
+| BBC-News | Rei b4 | 304.8 (244.9–789.2) | 312.0 (238.0–741.0) | +0.0% |
+| BBC-News | Original b5 | 502.8 (204.0–606.9) | 491.0 (199.0–580.0) | +65.0% |
+| BBC-News | Updated b5 | 264.8 (190.2–492.9) | 256.0 (179.0–468.0) | -13.1% |
+
+Final Python and MDN medians were higher than b4 in this batch. The direction and size of changes differed by capture and build. Replaying the full dependencies and recording layout traces would be necessary to attribute these differences to a browser change.
+
 ### Historical playback traces
 
 These plot pointwise medians of successful automatic-quality splashdown intervals in the existing data. CPU is computed from differences between process-tree totals, so child exits can bias a point. The old tests do not establish codec efficiency.
 
 ![Video CPU](../refinement/video-cpu.svg)
 ![Video memory](../refinement/video-commit.svg)
+
+## Two-minute playback attempts
+
+All attempts used fresh, signed-out, muted profiles with four local background documents. The [splashdown source](https://www.youtube.com/watch?v=PLc3_vxTNmM) lasted 116.2 seconds. [Apollo](https://www.youtube.com/watch?v=XSLRMdYSA9M) switched to 1280 × 594 with the player paused at time zero on all three builds. This is a concrete failure of a fixed-height test, not proof of decoder failure. The harness now explicitly starts a replacement element once before timing.
+
+Additional sources were [Earth extended](https://www.youtube.com/watch?v=7fYKMCCPh28) and [Earth zoom](https://www.youtube.com/watch?v=U3rPVlsmiqI). The first 1080p run encountered missing metadata in the harness, fixed before the three-build repeat. Some 720p and 1440p streams initially advanced with frames. No 120-second attempt succeeded. In the 1080p comparison all three builds showed the player error UI, then no active source and no HTML media error code in the sampled element. That does not distinguish a service or network failure from a shared client problem. The 1080p zoom rendition was not selectable in its run.
+
+[Attempt traces](../refinement/video-attempts.jsonl) preserve failure states and process/GPU counters. A sampled player reset can erase earlier frame counts. Do not interpret these as successful playback statistics. Format identifiers alone did not establish matched codec, 30/60 FPS, hardware decode or AV sync. No video decoding gain was established.
+
+| Build | Clip | Requested height | Last sample (s) | Outcome |
+| --- | --- | --- | --- | --- |
+| Updated b5 | splashdown | 720 | — | source too short |
+| Original b5 | splashdown | 720 | — | source too short |
+| Rei b4 | splashdown | 720 | — | source too short |
+| Updated b5 | apollo | 720 | — | rendition never stabilized |
+| Original b5 | apollo | 720 | — | rendition never stabilized |
+| Rei b4 | apollo | 720 | — | rendition never stabilized |
+| Updated b5 | earth | 720 | — | rendition never stabilized |
+| Updated b5 | zoom | 720 | 40.2 | player error |
+| Updated b5 | earth | 720 | 42.2 | player error |
+| Updated b5 | earth | 1440 | 40.7 | player error |
+| Updated b5 | zoom | 720 | 42.6 | player error |
+| Updated b5 | zoom | 1080 | — | no requested quality in player menu |
+| Updated b5 | zoom | 1440 | 62.1 | player error |
+| Updated b5 | earth | 1080 | 44.1 | player error |
+| Original b5 | earth | 1080 | 44.1 | player error |
+| Rei b4 | earth | 1080 | 58.1 | player error |
+| Original b5 | zoom | 720 | 46.1 | player error |
+| Rei b4 | zoom | 720 | 44.1 | player error |
+
+![Partial CPU trace](../refinement/attempt-cpu.svg)
+![Partial memory trace](../refinement/attempt-commit.svg)
+
+CPU omits negative deltas from process exits. Other process churn may bias individual points.

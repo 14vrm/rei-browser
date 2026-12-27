@@ -4,9 +4,25 @@ Rei b5 is based on Zen 1.28b and Firefox 162.0.2. The comparison starts at [b4](
 
 ## Memory refinement on main
 
-**The historical 50-tab increase did not reproduce consistently.** Under the five-run protocol, median private commit was 1,124 MiB for Firefox, 1,225 for Zen, 1,265 for b4, 1,224 for the original b5 and 1,241 for the first patch. A separate five-run repeat using the original instrumented harness measured 1,300 on b4 and 1,277 on b5. A delayed parent allocation also occurs with zero fixture tabs. It coincides with Remote Settings activity and moved to 25 tabs under a different cadence. This is a timing-sensitive comparison, with no confirmed 50-tab threshold or unique historical cause.
+**The repeatable gain is lower memory after closing windows during startup, alongside faster Remote Settings serialization.** The [five new alternating pairs](../tools/benchmarks/memory/results/measurements.md#validation-of-window-recovery) compare the original and updated b5 resources on one Windows PC. Private commit is measured in MiB. Changes below compare medians except for the single 100-tab pair.
 
-The initial full diagnostic on the final resource change measured 668 MiB at idle, 834 at 10, 945 at 20, 1,155 at 50 and 1,384 at 75 before a system commit guard stopped the run. All sampled numbered documents remained loaded. These are individual endpoints, not medians. No claim of meeting the RAM targets, beating Firefox or improving video decoding is justified. The original b5 endurance median was 1,013 MiB after 30 minutes in the background and 561 MiB after five minutes of recovery. The final resource comparison requires separate measurements.
+| Workload | Original b5 | Updated b5 | Change |
+|---|---:|---:|---:|
+| 50 window cycles, three seconds later | 1,281.9 | 1,174.7 | −8.4% |
+| Same run, another minute later | 878.3 | 843.1 | −4.0% |
+| Idle in paired tab runs | 673.7 | 676.2 | +0.4% |
+| 10 loaded tabs | 837.0 | 836.1 | −0.1% |
+| 20 loaded tabs | 942.6 | 942.5 | About even |
+| 50 loaded tabs | 1,236.3 | 1,236.3 | About even |
+| Four seconds after tab closure | 724.9 | 711.9 | −1.8% |
+| Twelve seconds after tab closure | 661.0 | 647.4 | −2.1% |
+| 100 loaded tabs, one consecutive pair | 1,729.1 | 1,683.8 | −2.6% |
+
+All five window pairs showed lower commit after three seconds. Median total time for the 50 operations rose from 27.4 to 34.1 seconds. The two-frame headless switch probe at 50 tabs rose from 3.2 to 14.6 ms. Neither the timing differences nor the single 100-tab improvement can be attributed to an individual patch. These results do not demonstrate general speed gains or attainment of the active-memory targets.
+
+The original 8.3% increase at 50 tabs was not stable. A short sweep produced 1,124 MiB for Firefox, 1,225 for Zen, 1,265 for b4, 1,224 for original b5 and 1,241 for the first patch. A later separate batch reached 1,293 for updated b5. In contrast, the five alternating original and final b5 trials tied. Delaying the workload by 45 seconds gave 1,240 and 1,251 for original b5 versus 1,231 and 1,240 for updated b5. The historical excess was in the browser parent. Remote Settings imports and serialization coincided with a comparable parent spike without any fixture tabs. Its position moved to 25 tabs with slower checkpoints. There is no evidence of a fixed threshold at 50. Retrospective attribution of all bytes to a single cause is unavailable.
+
+The final 100-tab sweep passed document checks with no discards. The early and follow-up 100-tab attempts had different outcomes under system pressure. Incomplete attempts were kept out of the paired medians. The final endurance run retained 50 tabs, used 1,006 MiB at 30 minutes in the background and 556 MiB after recovery. Three original runs had medians of 1,013 and 561. Visible 50-tab GPU shared memory was 337 MiB versus 354 on original b5 and 172 on Firefox, separate from private commit. No controlled YouTube run reached two minutes, so no decoding gain is claimed.
 
 * [Measurements, charts, ranges and data](../tools/benchmarks/memory/results/measurements.md#b5-refinement) and [controlled HTML replay and historical video curves](../tools/benchmarks/memory/results/live/comparison.md#controlled-document-replay)
 * [Profiler findings, startup, rejected experiments and limits](b5-memory-benchmarks.md#b5-follow-up-methodology-and-attribution), [window ownership](b5-memory-leaks.md#follow-up-on-restored-windows) and [external source review](b5-optimization-research.md#follow-up-source-review)
@@ -15,6 +31,25 @@ The initial full diagnostic on the final resource change measured 668 MiB at idl
 The merge baseline is 81b7ad8505e09e18feec8bf137b0877a8dea3bd3. Local main began at 50fbf84de6a0e7a93f58eaf7114354c6dfd39c31 including the later native settings and branding changes. The original Windows package came from 6be30080d34751219cb4b4f367552d4ebb599736. The final product code here is a02dbf67b2f3fed69b3be1b945c1f8b50533a736. Local testing used isolated copies of the archived executable with rebuilt resource archives, including patched Gecko JavaScript compiled at runtime and English UI changes. It did not rebuild native binaries, locales or C++ branding locally. The checkout lacked the Gecko build tree and native Mozilla toolchain. All product versions remain b5. No release artifacts were requested.
 
 The new window lifecycle test verifies immediate listener detachment and the worker tests verify canonical output. The final worker run measured text, delta and mixed medians of 16, 95 and 20 ms versus 89, 202 and 123 ms on the original worker. This gain is specific to the worker. Window recovery still depends on collection and process lifetimes. No tab suspension, new cache restrictions, compiler heuristics, tracking exceptions or experimental Tor activation were introduced.
+
+### Final build verification and history
+
+The three compile and package jobs for [f7145ae](https://github.com/14vrm/rei-browser/commit/f7145ae207ca7f2c931b2c74be58fdb246cbed7d) succeeded on [Windows x64](https://github.com/14vrm/rei-browser/actions/runs/52153053031), [Linux x64](https://github.com/14vrm/rei-browser/actions/runs/52153056398) and [macOS ARM64](https://github.com/14vrm/rei-browser/actions/runs/52153060638). The first two Apple runner attempts and a fallback dispatch had no runner assigned. The third xcode-27 attempt succeeded. No SDK relaxation was needed. Uploads were disabled. Later changes cover only benchmark instrumentation and reporting. CI results verify packaging and the workflow checks, not native performance parity across operating systems.
+
+The local checks passed 32 repository tests, three Gecko memory tests, two Remote Settings tests, three tracking-list tests and three benchmark checks. The [privacy results](b5-privacy-hardening.md#verification-on-the-b5-memory-changes) distinguish unavailable APIs from successful isolation checks. Full instrumented Gecko suites were not available locally.
+
+Commits in chronological order since the starting main. The final evidence commit is the commit adding this section.
+
+- [1ed16ba](https://github.com/14vrm/rei-browser/commit/1ed16ba3e65c34d04d41311f5435ef285d45a951) verify loaded documents and trace incremental and lifecycle memory on b5
+- [4c7b641](https://github.com/14vrm/rei-browser/commit/4c7b64167eb91b25c91e28b3d0bee4a3c5d47b74) release closed tab containers during extended startup measurement
+- [a3f75b1](https://github.com/14vrm/rei-browser/commit/a3f75b14707b79c9ad399d98040f1c0d6439e346) compact remote records in place and avoid per-character ASCII ropes
+- [5a657b3](https://github.com/14vrm/rei-browser/commit/5a657b3ac3d1646961e0f67e55054d8b489475e7) guard lifecycle batches against system commit pressure
+- [a02dbf6](https://github.com/14vrm/rei-browser/commit/a02dbf67b2f3fed69b3be1b945c1f8b50533a736) unlink restore listeners immediately on browser unload
+- [e3e4b89](https://github.com/14vrm/rei-browser/commit/e3e4b89a11820a8674a6f9e4fb64b03952dd2e8b) measure record serialization, startup timing and visible GPU workloads
+- [e6cdd32](https://github.com/14vrm/rei-browser/commit/e6cdd327e4e522bb64d57f8c0aea9cff9ca11dc3) trace natural recovery separately from window lifecycle endpoints
+- [d14db3b](https://github.com/14vrm/rei-browser/commit/d14db3b7a262fc7b4b1c4100c3b0ce219cb035cb) apply the same system headroom checks to endurance runs
+- [f7145ae](https://github.com/14vrm/rei-browser/commit/f7145ae207ca7f2c931b2c74be58fdb246cbed7d) report b5 memory profiles, controls, privacy checks and remaining limits
+- [501e186](https://github.com/14vrm/rei-browser/commit/501e1865b36a0dd11d092305e2646dc327feb56a) handle replaced YouTube players and classify failed playback separately
 
 ## Original results and evidence
 
