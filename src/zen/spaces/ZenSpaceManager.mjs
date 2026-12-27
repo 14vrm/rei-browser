@@ -790,7 +790,7 @@ class nsZenWorkspaces {
 
   getWorkspaceFromId(id) {
     try {
-      return this.getWorkspaces().find(workspace => workspace.uuid === id);
+      return this._workspaceCache.find(workspace => workspace.uuid === id);
     } catch {
       return null;
     }
@@ -1622,11 +1622,12 @@ class nsZenWorkspaces {
     const previousWorkspaces = this._workspaceCache || [];
     let promises = [];
     let hasChanged = false;
+    const incomingIds = new Set(aWorkspaces.map(workspace => workspace.uuid));
     // Remove any workspace elements here that no longer exist
     for (const previousWorkspace of previousWorkspaces) {
       if (
-        this.workspaceElement(previousWorkspace.uuid) &&
-        !aWorkspaces.find(w => w.uuid === previousWorkspace.uuid)
+        !incomingIds.has(previousWorkspace.uuid) &&
+        this.workspaceElement(previousWorkspace.uuid)
       ) {
         let promise = Promise.resolve();
         if (this.isWorkspaceActive(previousWorkspace)) {
@@ -3165,75 +3166,68 @@ class nsZenWorkspaces {
     if (typeof forAnimation !== "boolean") {
       forAnimation = false;
     }
-    for (const entry of entries) {
-      let originalWorkspaceId = entry.target.getAttribute("zen-workspace-id");
-      if (!originalWorkspaceId) {
-        originalWorkspaceId =
-          entry.target.closest("zen-workspace")?.id || this.activeWorkspace;
+    // A single observer delivery may include a tab, its pinned container
+    // and the shared essentials strip. Lay out each affected space once.
+    const affected = new Set();
+    for (const { target } of entries) {
+      if (!target.closest("#zen-essentials")) {
+        affected.add(target.getAttribute("zen-workspace-id") ||
+          target.closest("zen-workspace")?.id || this.activeWorkspace);
+        continue;
       }
-      const workspacesIds = [];
-      if (entry.target.closest("#zen-essentials")) {
-        const workspaces = this.getWorkspaces().filter(w => {
-          if (!this.containerSpecificEssentials) {
-            return true;
-          }
-          // Only the essentials container declares "container"; a tab inside
-          // it carries the same number on "usercontextid".
-          const section = entry.target.closest(".zen-essentials-container");
-          const userContextId = parseInt(
-            section?.getAttribute("container") ||
-              entry.target.getAttribute("usercontextid") ||
-              "0"
-          );
-          return this.#spaceContainerId(w) === userContextId;
-        });
-        workspacesIds.push(...workspaces.map(w => w.uuid));
-      } else {
-        workspacesIds.push(originalWorkspaceId);
+      const separate = this.containerSpecificEssentials;
+      const userContextId = separate ? parseInt(
+        target.closest(".zen-essentials-container")?.getAttribute("container") ||
+        target.getAttribute("usercontextid") || "0", 10
+      ) : 0;
+      for (const workspace of this._workspaceCache) {
+        if (!separate || this.#spaceContainerId(workspace) === userContextId) {
+          affected.add(workspace.uuid);
+        }
       }
-      for (const workspaceId of workspacesIds) {
-        if (workspaceId === this.creatingWorkspaceId) {
-          // The space being created shows the creation form instead of its
-          // essentials, so it doesn't reserve any room for them.
-          continue;
-        }
-        const workspaceElement = this.workspaceElement(workspaceId);
-        const workspaceObject = this.getWorkspaceFromId(workspaceId);
-        if (!workspaceElement || !workspaceObject) {
-          console.warn(
-            "Workspace element or object not found for id",
-            workspaceId
-          );
-          continue;
-        }
-        const arrowScrollbox = workspaceElement.tabsContainer;
-        const pinnedContainer = workspaceElement.pinnedTabsContainer;
-        const essentialContainer = this.getEssentialsSection(
-          workspaceObject.containerTabId
+    }
+    for (const workspaceId of affected) {
+      if (workspaceId === this.creatingWorkspaceId) {
+        // The space being created shows the creation form instead of its
+        // essentials, so it doesn't reserve any room for them.
+        continue;
+      }
+      const workspaceElement = this.workspaceElement(workspaceId);
+      const workspaceObject = this.getWorkspaceFromId(workspaceId);
+      if (!workspaceElement || !workspaceObject) {
+        console.warn(
+          "Workspace element or object not found for id",
+          workspaceId
         );
-        const essentialNumChildren = [...essentialContainer.children].filter(
-          child => child !== essentialContainer.essentialsPromo
-        ).length;
-        let essentialHackType = 0;
-        if (essentialNumChildren === 6 || essentialNumChildren === 9) {
-          essentialHackType = 1;
-        } else if (essentialNumChildren % 2 === 0 && essentialNumChildren < 8) {
-          essentialHackType = 2;
-        } else if (essentialNumChildren === 5) {
-          essentialHackType = 3;
-        }
-        if (essentialHackType > 0) {
-          essentialContainer.setAttribute("data-hack-type", essentialHackType);
-        } else {
-          essentialContainer.removeAttribute("data-hack-type");
-        }
-        this.#updatePaddingTopOnTabs(
-          workspaceElement,
-          essentialContainer,
-          forAnimation
-        );
-        this.updateShouldHideSeparator(arrowScrollbox, pinnedContainer);
+        continue;
       }
+      const arrowScrollbox = workspaceElement.tabsContainer;
+      const pinnedContainer = workspaceElement.pinnedTabsContainer;
+      const essentialContainer = this.getEssentialsSection(
+        workspaceObject.containerTabId
+      );
+      const essentialNumChildren = essentialContainer.childElementCount -
+        (essentialContainer.essentialsPromo?.parentElement === essentialContainer ? 1 : 0);
+      let essentialHackType = 0;
+      if (essentialNumChildren === 6 || essentialNumChildren === 9) {
+        essentialHackType = 1;
+      } else if (essentialNumChildren % 2 === 0 && essentialNumChildren < 8) {
+        essentialHackType = 2;
+      } else if (essentialNumChildren === 5) {
+        essentialHackType = 3;
+      }
+      const layout = essentialContainer.getAttribute("data-hack-type");
+      if (essentialHackType && layout !== String(essentialHackType)) {
+        essentialContainer.setAttribute("data-hack-type", essentialHackType);
+      } else if (!essentialHackType && layout !== null) {
+        essentialContainer.removeAttribute("data-hack-type");
+      }
+      this.#updatePaddingTopOnTabs(
+        workspaceElement,
+        essentialContainer,
+        forAnimation
+      );
+      this.updateShouldHideSeparator(arrowScrollbox, pinnedContainer);
     }
   }
 

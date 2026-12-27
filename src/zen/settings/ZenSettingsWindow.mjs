@@ -20,6 +20,14 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 
 const kDefaultPane = "general";
+const kDeferredSections = new Map([
+  ["search", ZenSettingsSearch],
+  ["language", ZenSettingsLanguage],
+  ["shortcuts", ZenSettingsShortcuts],
+  ["links", ZenSettingsLinks],
+  ["appearance", ZenSettingsAppearance],
+  ["advanced", ZenSettingsAdvanced],
+]);
 const kDonateURL = "https://www.zen-browser.app/donate";
 const kSubDialogStyleSheets = [
   "chrome://browser/skin/preferences/dialog.css",
@@ -125,15 +133,10 @@ class nsZenSettingsWindow {
     this.#initSharedLabels();
     this.#initDependencies();
 
+    // General owns Sync actions and Containers controls sidebar visibility.
     this.sections = {
       general: new ZenSettingsGeneral(this),
-      appearance: new ZenSettingsAppearance(this),
       containers: new ZenSettingsContainers(this),
-      links: new ZenSettingsLinks(this),
-      search: new ZenSettingsSearch(this),
-      language: new ZenSettingsLanguage(this),
-      shortcuts: new ZenSettingsShortcuts(this),
-      advanced: new ZenSettingsAdvanced(this),
     };
     this.#initActions();
     this.filter = new ZenSettingsFilter(this);
@@ -261,6 +264,7 @@ class nsZenSettingsWindow {
     }
     selected ??= this.#categories[0];
     pane = selected.dataset.pane;
+    this.ensureSection(pane);
 
     for (const category of this.#categories) {
       const isSelected = category == selected;
@@ -551,6 +555,19 @@ class nsZenSettingsWindow {
     }
   }
 
+  #actions = Object.create(null);
+
+  // Opening a panel and including it in search use the same one-time setup.
+  ensureSection(pane) {
+    const Section = kDeferredSections.get(pane);
+    if (Section && !this.sections[pane]) {
+      const section = new Section(this);
+      this.sections[pane] = section;
+      Object.assign(this.#actions, section.actions);
+    }
+    return this.sections[pane];
+  }
+
   #initActions() {
     const preferencesPanes = {
       "open-mods": "paneZenMarketplace",
@@ -563,10 +580,11 @@ class nsZenSettingsWindow {
       "open-permissions-settings": "panePermissionsData",
       "open-accessibility-settings": "paneAccessibility",
     };
-    const actions = {
+    const actions = this.#actions;
+    Object.assign(actions, {
       "open-about": () => this.#openAboutAsChild(),
       "open-donate": () => window.openTrustedLinkIn(kDonateURL, "tab"),
-    };
+    });
     for (const [action, pane] of Object.entries(preferencesPanes)) {
       actions[action] = () => {
         document.getElementById("zen-settings-sync-dialog")?.close();

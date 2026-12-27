@@ -72,10 +72,10 @@ export class ZenSettingsFilter {
     if (!this.isActive) {
       document.documentElement.setAttribute("data-filtering", "");
       this.#moreButton.hidden = false;
-      for (const section of Object.values(this.settings.sections)) {
-        for (const pane of this.#panes) {
-          section.onPaneShown?.(pane.dataset.pane);
-        }
+      this.settings.sections.shortcuts?.onPaneShown("filter");
+      for (const pane of this.#panes) {
+        const name = pane.dataset.pane;
+        this.settings.ensureSection(name)?.onPaneShown?.(name);
       }
       document.l10n.setAttributes(
         document.getElementById("zen-settings-title"),
@@ -105,7 +105,9 @@ export class ZenSettingsFilter {
       if (category.hidden || kUnfilteredPanes.has(name)) {
         pane.hidden = true;
       } else {
-        pane.dataset.filterTitle = label;
+        if (pane.dataset.filterTitle !== label) {
+          pane.dataset.filterTitle = label;
+        }
         paneMatches = this.#filterPane(pane, labelMatches ? [] : words);
         pane.hidden = !paneMatches;
       }
@@ -117,7 +119,7 @@ export class ZenSettingsFilter {
   }
 
   #filterPane(pane, words) {
-    const groups = new Set(pane.querySelectorAll(".zen-settings-group"));
+    const groups = pane.querySelectorAll(".zen-settings-group");
     let paneMatches = false;
     for (const group of groups) {
       const groupMatches =
@@ -126,7 +128,7 @@ export class ZenSettingsFilter {
       paneMatches ||= groupMatches;
     }
     for (const child of pane.children) {
-      if (!groups.has(child) && !child.querySelector(".zen-settings-group")) {
+      if (!child.classList.contains("zen-settings-group") && !child.querySelector(".zen-settings-group")) {
         child.toggleAttribute(kMissAttribute, !!words.length);
       }
     }
@@ -134,7 +136,7 @@ export class ZenSettingsFilter {
   }
 
   #filterGroup(group, words) {
-    const rows = [...group.querySelectorAll(".zen-settings-row")];
+    const rows = group.querySelectorAll(".zen-settings-row");
     const heading = group.querySelector("h2");
     const showAll =
       !rows.length || (heading && matches(textOf(heading), words));
@@ -154,10 +156,11 @@ function matches(text, words) {
 }
 
 function textOf(element) {
-  const labels = [...element.querySelectorAll("[label]")].map(labelled =>
-    labelled.getAttribute("label")
-  );
-  return [element.textContent, ...labels].join(" ").toLowerCase();
+  let text = element.textContent;
+  for (const item of element.querySelectorAll("[label]")) {
+    text += " " + item.getAttribute("label");
+  }
+  return text.toLowerCase();
 }
 
 function isHiddenWithin(element, ancestor) {
