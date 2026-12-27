@@ -3573,21 +3573,24 @@ class nsZenWorkspaces {
       pinnedContainers = [document.getElementById("pinned-tabs-container")];
       normalContainers = [this.activeWorkspaceStrip];
     } else {
-      let workspaces = Array.from(this._workspaceCache || []);
-      // Make the active workspace first
-      workspaces = workspaces.sort((a, b) =>
-        /* eslint-disable no-nested-ternary */
-        a.uuid === this.activeWorkspace
-          ? -1
-          : b.uuid === this.activeWorkspace
-            ? 1
-            : 0
-      );
-      for (const workspace of workspaces) {
+      // Keep the active space first without copying and sorting every
+      // workspace on a tab cache miss. Preserve the order of the others.
+      const workspaces = this._workspaceCache ?? [];
+      const active = this.activeWorkspace;
+      const append = workspace => {
         const container = this.workspaceElement(workspace.uuid);
         if (container) {
           pinnedContainers.push(container.pinnedTabsContainer);
           normalContainers.push(container.tabsContainer);
+        }
+      };
+      const first = workspaces.find(workspace => workspace.uuid === active);
+      if (first) {
+        append(first);
+      }
+      for (const workspace of workspaces) {
+        if (workspace !== first) {
+          append(workspace);
         }
       }
     }
