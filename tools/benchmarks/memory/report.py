@@ -24,6 +24,7 @@ def metric(x,key):
             return 100*(last["cpu"]-first["cpu"])/elapsed
         return None
     if key=="startup_ms" and x["phase"]!="startup":return None
+    if key=="privateWS" and not last.get("rss"):return None
     return last[key]/MB if key in ("privateWS","commit") else x.get(key)
 
 

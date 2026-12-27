@@ -70,8 +70,8 @@ python media.py B5 > media.jsonl
 python diagnose.py B5 --count 15 --pause-tracking > paused.jsonl
 ```
 
-Keep the separate JIT, media and multi-window results outside the data
-directory used by report.py. JIT captures anonymized memory paths, elapsed
+Place JIT and multi-window results beside the other JSONL files. Keep
+media checks separate from the performance data. JIT captures anonymized memory paths, elapsed
 times in ms and a synthetic checksum. Multi opens two additional windows,
 creates three empty workspaces when supported and times five undo operations
 to SSTabRestored. These are independent profiles. Media exercises a local

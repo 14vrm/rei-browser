@@ -66,7 +66,11 @@ def sample(b):
                     cpu=cpu.user+cpu.system,faults=getattr(m,"num_page_faults",0),count=1)
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
-    row = dict(sum(groups.values(),collections.Counter()))
+    # Counter addition drops zeros, including empty resident sets after trimming.
+    totals = collections.Counter()
+    for counters in groups.values():
+        totals.update(counters)
+    row = dict(totals)
     row.update(groups=dict(groups),available=psutil.virtual_memory().available)
     if os.name=="nt":
         info = (ctypes.c_size_t*16)()
