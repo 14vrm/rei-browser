@@ -85,7 +85,8 @@ m.getReports((proc,path,kind,units,n)=>{
  const part=path.split('/');
  if(part[0]=='explicit' && units==0){
    out.explicit=(out.explicit||0)+n;
-   if(kind==m.KIND_HEAP)out.classifiedHeap=(out.classifiedHeap||0)+n;
+   if(kind===Components.interfaces.nsIMemoryReporter.KIND_HEAP)
+     out.classifiedHeap=(out.classifiedHeap||0)+n;
    for(const [key,pattern] of buckets){
      if(path.includes(pattern))out[key]=(out[key]||0)+n;
    }

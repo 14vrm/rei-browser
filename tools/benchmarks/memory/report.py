@@ -74,6 +74,9 @@ if __name__=="__main__":
         output.append(f'<text x="{x}" y="{y}" font-size="15">{html.escape(text)}</text>')
     y=90
     for key in ("privateWS","commit","peak","cpu"):
+        maximum=max([1]+[n for r in data if r.get("mode")=="default" and
+                     r.get("series","short")=="short" and r["phase"] in ("idle","10","50","closed")
+                     and (n:=metric(r,key)) is not None])
         label(32,y,names[metrics.index(key)]+" · median by phase")
         y+=30
         for j,phase in enumerate(("idle","10","50","closed")):
@@ -87,7 +90,7 @@ if __name__=="__main__":
                 yy=y+21+i*49
                 label(x,yy,labels[i]+f"   {n:.1f}")
                 color=["#b28263","#577d99","#b69ccd","#674ba2"][i]
-                output.append(f'<rect x="{x}" y="{yy+6}" rx="4" width="{min(202,n/(1 if key=="cpu" else 8)):.2f}" height="10" fill="{color}"/>')
+                output.append(f'<rect x="{x}" y="{yy+6}" rx="4" width="{202*n/maximum:.2f}" height="10" fill="{color}"/>')
         y+=244
     output.append("</g></svg>")
     a.out.mkdir(exist_ok=True,parents=True)
@@ -112,6 +115,40 @@ if __name__=="__main__":
     long=[d for d in data if d.get("series")=="long"]
     if long:
         lines+=section("Background and recovery",long)
+    def comparison(title, entries):
+        lines.extend(["## "+title,"","| Metric | "+" | ".join(labels)+" |","|---|---:|---:|---:|---:|"])
+        for name,values in entries.items():
+            lines.append("| "+name+" | "+" | ".join(display(values[v]) for v in order)+" |")
+        lines.append("")
+
+    counts=collections.defaultdict(lambda:collections.defaultdict(list))
+    gecko=collections.defaultdict(lambda:collections.defaultdict(list))
+    jit=collections.defaultdict(lambda:collections.defaultdict(list))
+    multi=collections.defaultdict(lambda:collections.defaultdict(list))
+    for d in data:
+        if d.get("mode")=="default" and d.get("series","short")=="short":
+            build=d["identity"]["display"]
+            for key in ("loaded","unloaded"):
+                counts[d["phase"]+" · "+key][build].append(d["tabs"][key])
+            if d["phase"]=="50":
+                for key in ("explicit","heap-allocated","unclassifiedEstimate","window-objects","js-non-window","gfx","images"):
+                    if key in d.get("gecko",{}):
+                        gecko[key][build].append(d["gecko"][key]/MB)
+        if "stats" in d and "steady" in d:
+            for key in ("first","steady","frame"):
+                jit[key+" (ms)"][d["build"]].append(d[key])
+            for stage in d["stats"]:
+                for key in ("code/baseline","code/ion","jit-scripts","runtime/jit-lazylink"):
+                    if key in stage["bytes"]:
+                        jit[stage["phase"]+" · "+key+" (KiB)"][d["build"]].append(stage["bytes"][key]/1024)
+        if d.get("task") and "error" not in d["result"] and d["result"].get("supported",True):
+            multi[d["task"]+" · commit (MiB)"][d["build"]].append(d["after"]["commit"]/MB)
+            if d["task"]=="undo":
+                multi["Undo · ms to SSTabRestored"][d["build"]].append(st.median(d["result"]["times"]))
+    comparison("Default workload tab counts",counts)
+    comparison("Gecko reports at 50 tabs (MiB, overlapping categories)",gecko)
+    if multi:comparison("Windows, workspaces and undo",multi)
+    if jit:comparison("Dashboard and JIT memory reports",jit)
     lines+=["## Process distribution at 50 tabs","",
         "Groups use the executable arguments available to the operating system. Other includes unrecognized roles and launchers. Content can include extensions.","",
         "| Group · private commit (MiB) | "+" | ".join(labels)+" |","|---|---:|---:|---:|---:|"]
