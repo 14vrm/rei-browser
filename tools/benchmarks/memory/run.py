@@ -158,6 +158,19 @@ def workload(b):
     if args.long:record(b,"recovery",300)
 
 
+def fixture():
+    global IMAGE, VIDEO
+    IMAGE=('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">'+''.join(
+        f'<circle cx="{i*19%800}" cy="{i*17%500}" r="22" fill="rgb(100,{i%256},200)"/>' for i in range(300))+'</svg>').encode()
+    import imageio_ffmpeg
+    VIDEO=subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),"-loglevel","error","-f","lavfi","-i",
+        "testsrc2=size=480x270:rate=24","-t","2","-c:v","libvpx","-f","webm","pipe:1"])
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    root=f"http://127.0.0.1:{server.server_port}/"
+    return server, root
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("exe",type=Path,nargs="+")
@@ -177,14 +190,7 @@ if __name__=="__main__":
     elif args.protection=="enhanced":
         prefs["privacy.resistFingerprinting"]=True
         mode="enhanced"
-    IMAGE=('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">'+''.join(
-        f'<circle cx="{i*19%800}" cy="{i*17%500}" r="22" fill="rgb(100,{i%256},200)"/>' for i in range(300))+'</svg>').encode()
-    import imageio_ffmpeg
-    VIDEO=subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(),"-loglevel","error","-f","lavfi","-i",
-        "testsrc2=size=480x270:rate=24","-t","2","-c:v","libvpx","-f","webm","pipe:1"])
-    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture)
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    root=f"http://127.0.0.1:{server.server_port}/"
+    server,root=fixture()
     print(platform.system(),platform.release(),psutil.virtual_memory().total,flush=True)
     for run in range(args.runs):
         random.Random(run).shuffle(args.exe)

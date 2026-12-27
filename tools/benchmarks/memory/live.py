@@ -22,13 +22,22 @@ SITES = [
 
 CHECK = """
 const nav=performance.getEntriesByType("navigation")[0];
+const resources=performance.getEntriesByType("resource");
+const paints=performance.getEntriesByType("largest-contentful-paint");
+const longTasks=performance.getEntriesByType("longtask");
 return {
   expectedHost:location.hostname===arguments[0] && location.protocol==="https:",
   expectedTitle:document.title.toLowerCase().includes(arguments[1]),
   complete:document.readyState==="complete",
   status:nav?.responseStatus??null,
   body:document.body.innerText.trim().length>400,
-  resources:performance.getEntriesByType("resource").length,
+  resources:resources.length,
+  dns:nav.domainLookupEnd-nav.domainLookupStart,
+  connect:nav.connectEnd-nav.connectStart,
+  ttfb:nav.responseStart-nav.requestStart,
+  transfer:[nav,...resources].reduce((total,e)=>total+e.transferSize,0),
+  lcp:paints.at(-1)?.startTime??null,
+  blocking:longTasks.length?longTasks.reduce((total,e)=>total+Math.max(0,e.duration-50),0):null,
   images:[...document.images].filter(i=>i.naturalWidth>0).length,
   height:document.documentElement.scrollHeight,
   width:window.innerWidth,

@@ -105,3 +105,35 @@ is retained. The development runs that targeted the wrong URL and incomplete
 driver trials were excluded. Automatic video quality changed during the tests.
 These scripts leave system volume unchanged. They only measure video playback,
 without judging audio quality or DRM compatibility.
+
+## Incremental memory and lifecycle checks
+
+Run these separately on an otherwise idle machine. Labels identify binaries
+or resource overlays even when their display versions match. Keep each output
+path unique because the runners append completed checkpoints.
+
+```sh
+python test_sweep.py
+python sweep.py ff=FIREFOX zen=ZEN b4=B4 original=B5 revised=NEW --full --diagnostic --out full.jsonl
+python sweep.py ff=FIREFOX zen=ZEN b4=B4 original=B5 revised=NEW --runs 5 --out short.jsonl
+python lifecycle.py original=B5 revised=NEW --only windows private settings splits switches restore tabs pins --no-tracking --diagnostic --out cycles.jsonl
+python replay.py b4=B4 original=B5 revised=NEW --runs 5 --out replay.jsonl
+```
+
+The sweep verifies every numbered fixture document, live window global, title
+and pending state, both before and after settling. The initial blank tab is
+outside the workload. Marginal commit is the change between adjacent endpoints
+divided by the number of added tabs. Peak is sampled during settling. The
+full run adds intermediate milestones and changes time since startup, so
+compare at equal cadence. Diagnostic rows add anonymized memory reporters
+and session-state byte counts after the OS samples. Serialized length is a
+proxy, not the heap cost of session history. Reporter paths overlap, including
+JIT code, DOM and window objects. Do not add these to private commit.
+The lifecycle runner uses a single pair of workspaces for switch tests.
+Stopping driver tracking is a diagnostic control for retained windows.
+No runner forces collection, minimizes a window or trims a working set.
+
+Replay captures the public HTML once per invocation and serves it locally
+without site scripts, images, external styles or credentials. Only timings
+and digests are recorded. A replay helps isolate document loading and
+layout, but cannot explain third-party execution or regional live responses.
