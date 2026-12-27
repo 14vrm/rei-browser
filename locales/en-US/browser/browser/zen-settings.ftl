@@ -286,7 +286,10 @@ rei-privacy-https = Try HTTPS first in regular windows
 rei-privacy-clean = Remove known trackers when copying links
 rei-privacy-notifications = Require interaction before a site can request notifications
 rei-privacy-expire = Expire new saved camera, microphone and location permissions after 30 days
-rei-privacy-rfp = Resist fingerprinting (may affect site layout, time zones and media)
+rei-privacy-hardware = Limit audio and CPU details exposed to websites
+rei-privacy-hardware-note = Hardware protection can limit surround sound. Enhanced protection also reports UTC and may change calendar times, languages and layouts. Reload open tabs after changes.
+rei-privacy-rfp = Enhanced fingerprinting protection with UTC time
+rei-privacy-dns-note = Default protection follows network conditions. Increased protection tries encrypted DNS first and allows fallback. Max protection requires encrypted DNS for public sites. If a site fails, check your provider or review DNS exceptions.
 rei-privacy-etp = Tracking protection and cookies
 rei-privacy-doh = DNS over HTTPS
 
