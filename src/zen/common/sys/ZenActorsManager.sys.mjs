@@ -19,6 +19,20 @@ let JSPROCESSACTORS = {};
  * available at https://firefox-source-docs.mozilla.org/dom/ipc/jsactors.html
  */
 let JSWINDOWACTORS = {
+  ReiTabSafety: {
+    child: {
+      esModuleURI: "resource:///actors/ReiTabSafetyChild.sys.mjs",
+      events: {
+        input: { capture: true, mozSystemGroup: true },
+        change: { capture: true, mozSystemGroup: true },
+        beforeprint: { capture: true },
+        afterprint: { capture: true },
+      },
+    },
+    allFrames: true,
+    remoteTypes: ["web"],
+    safeForUntrustedWebProcess: true,
+  },
   ZenModsMarketplace: {
     parent: {
       esModuleURI: "resource:///actors/ZenModsMarketplaceParent.sys.mjs",
