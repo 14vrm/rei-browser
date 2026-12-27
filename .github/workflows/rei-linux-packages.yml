@@ -1,5 +1,12 @@
 name: Linux package smoke tests
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/b5-memory-privacy]
+    paths:
+      - .github/workflows/rei-linux-packages.yml
+      - packaging/linux/**
+      - build/AppDir/**
 permissions:
   contents: read
 jobs:
