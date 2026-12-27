@@ -6,7 +6,7 @@ import test from "node:test";
 const source = readFileSync(process.argv[2] ??
   "engine/toolkit/components/url-classifier/UrlClassifierRemoteSettingsService.sys.mjs", "utf8");
 
-async function exercise(fail) {
+async function exercise(fail, binary) {
   let active = 0, peak = 0;
   const events = [], downloaded = [];
   const records = Array.from("abcdefg", Name => ({ Name, Version: 2, attachment: {} }));
@@ -20,6 +20,7 @@ async function exercise(fail) {
         await new Promise(resolve => setTimeout(resolve, 110 - Name.charCodeAt(0)));
         active--;
         if (Name === fail) throw new Error("invalid attachment");
+        if (Name === "b" && binary) return binary;
         return new TextEncoder().encode(Name + "\n");
       },
     },
@@ -54,5 +55,14 @@ test("tracker list downloads stay bounded and preserve order, versions and delet
 test("a failed attachment never delivers partial tracking tables", async () => {
   for (const failed of ["b", "f"]) {
     assert.deepEqual((await exercise(failed)).events, ["start", 1]);
+  }
+});
+
+test("binary updates preserve every octet across chunk boundaries", async () => {
+  for (const length of [8191, 8192, 8193, 65539]) {
+    const bytes = Uint8Array.from({ length }, (_, i) => i % 256);
+    const { events } = await exercise(null, bytes.buffer);
+    assert.equal(events[1], "n:21600\ni:a\nad:1\na\ni:b\n" +
+      Buffer.from(bytes).toString("latin1") + "i:c\nc\ni:d\nd\ni:e\ne\ni:f\nf\n");
   }
 });

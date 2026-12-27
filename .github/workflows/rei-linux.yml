@@ -49,6 +49,7 @@ jobs:
           sh scripts/fetch-site-search-dump.sh
           npm run import -- --verbose
           node scripts/check-tracking-lists.mjs
+          node scripts/check-gecko-memory.mjs
           npm run bootstrap
           bash scripts/download-language-packs.sh
       - name: Compile and package Rei b5

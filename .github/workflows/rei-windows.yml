@@ -102,6 +102,7 @@ jobs:
           . "$HOME/.cargo/env"
           npm run import -- --verbose
           node scripts/check-tracking-lists.mjs
+          node scripts/check-gecko-memory.mjs
 
       - name: Bootstrap
         run: |
