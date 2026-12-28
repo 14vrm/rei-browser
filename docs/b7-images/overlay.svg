@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 590">
+<title>Workspace trials. Bars show medians and dots show each observation.</title>
+<rect width="100%" height="100%" fill="#faf8ff"/>
+<g font-family="Segoe UI, sans-serif" fill="#292239" font-size="14">
+<text x="28" y="35" font-size="22" font-weight="600">Workspace trials on Windows</text>
+<text x="28" y="60">Five pairs per workload. Bars show medians. Dots show all trials. Each chart starts at zero.</text>
+<rect x="28" y="80" width="14" height="14" rx="3" fill="#355575"/>
+<text x="50" y="92">b6 ThinLTO</text>
+<rect x="368" y="80" width="14" height="14" rx="3" fill="#8052be"/>
+<text x="390" y="92">b7 resource overlay on b6</text>
+<text x="28" y="133" font-size="17" font-weight="600">Fresh profile to automation ready (ms)</text>
+<text x="28" y="163">idle</text>
+<rect x="109" y="153" height="12" width="234.7" fill="#355575" rx="3"/>
+<text x="377" y="164">6050.0</text>
+<circle cx="343.7" cy="159" r="3" fill="#355575" stroke="#fff"><title>6050.0 ms</title></circle>
+<circle cx="353.9" cy="159" r="3" fill="#355575" stroke="#fff"><title>6313.0 ms</title></circle>
+<circle cx="364.0" cy="159" r="3" fill="#355575" stroke="#fff"><title>6573.0 ms</title></circle>
+<circle cx="341.5" cy="159" r="3" fill="#355575" stroke="#fff"><title>5993.0 ms</title></circle>
+<circle cx="332.1" cy="159" r="3" fill="#355575" stroke="#fff"><title>5750.0 ms</title></circle>
+<rect x="109" y="175" height="12" width="236.8" fill="#8052be" rx="3"/>
+<text x="377" y="186">6104.0</text>
+<circle cx="347.4" cy="181" r="3" fill="#8052be" stroke="#fff"><title>6144.0 ms</title></circle>
+<circle cx="345.8" cy="181" r="3" fill="#8052be" stroke="#fff"><title>6104.0 ms</title></circle>
+<circle cx="353.9" cy="181" r="3" fill="#8052be" stroke="#fff"><title>6312.0 ms</title></circle>
+<circle cx="343.3" cy="181" r="3" fill="#8052be" stroke="#fff"><title>6039.0 ms</title></circle>
+<circle cx="342.7" cy="181" r="3" fill="#8052be" stroke="#fff"><title>6024.0 ms</title></circle>
+<text x="468" y="133" font-size="17" font-weight="600">Fresh profile private memory (MiB)</text>
+<text x="468" y="163">idle</text>
+<rect x="549" y="153" height="12" width="239.5" fill="#355575" rx="3"/>
+<text x="817" y="164">565.7</text>
+<circle cx="787.0" cy="159" r="3" fill="#355575" stroke="#fff"><title>562.16 MiB</title></circle>
+<circle cx="790.7" cy="159" r="3" fill="#355575" stroke="#fff"><title>570.97 MiB</title></circle>
+<circle cx="804.0" cy="159" r="3" fill="#355575" stroke="#fff"><title>602.4 MiB</title></circle>
+<circle cx="788.5" cy="159" r="3" fill="#355575" stroke="#fff"><title>565.73 MiB</title></circle>
+<circle cx="787.5" cy="159" r="3" fill="#355575" stroke="#fff"><title>563.36 MiB</title></circle>
+<rect x="549" y="175" height="12" width="239.8" fill="#8052be" rx="3"/>
+<text x="817" y="186">566.6</text>
+<circle cx="788.8" cy="181" r="3" fill="#8052be" stroke="#fff"><title>566.58 MiB</title></circle>
+<circle cx="789.6" cy="181" r="3" fill="#8052be" stroke="#fff"><title>568.46 MiB</title></circle>
+<circle cx="796.4" cy="181" r="3" fill="#8052be" stroke="#fff"><title>584.45 MiB</title></circle>
+<circle cx="788.3" cy="181" r="3" fill="#8052be" stroke="#fff"><title>565.39 MiB</title></circle>
+<circle cx="788.5" cy="181" r="3" fill="#8052be" stroke="#fff"><title>565.84 MiB</title></circle>
+<text x="28" y="288" font-size="17" font-weight="600">Background CPU (% of a core)</text>
+<text x="28" y="318">idle</text>
+<rect x="109" y="308" height="12" width="222.0" fill="#355575" rx="3"/>
+<text x="377" y="319">12.6</text>
+<circle cx="318.1" cy="314" r="3" fill="#355575" stroke="#fff"><title>11.849 % of a core</title></circle>
+<circle cx="362.1" cy="314" r="3" fill="#355575" stroke="#fff"><title>14.34 % of a core</title></circle>
+<circle cx="364.0" cy="314" r="3" fill="#355575" stroke="#fff"><title>14.447 % of a core</title></circle>
+<circle cx="294.3" cy="314" r="3" fill="#355575" stroke="#fff"><title>10.5 % of a core</title></circle>
+<circle cx="331.0" cy="314" r="3" fill="#355575" stroke="#fff"><title>12.578 % of a core</title></circle>
+<rect x="109" y="330" height="12" width="221.9" fill="#8052be" rx="3"/>
+<text x="377" y="341">12.6</text>
+<circle cx="336.5" cy="336" r="3" fill="#8052be" stroke="#fff"><title>12.89 % of a core</title></circle>
+<circle cx="318.1" cy="336" r="3" fill="#8052be" stroke="#fff"><title>11.85 % of a core</title></circle>
+<circle cx="364.0" cy="336" r="3" fill="#8052be" stroke="#fff"><title>14.449 % of a core</title></circle>
+<circle cx="296.1" cy="336" r="3" fill="#8052be" stroke="#fff"><title>10.603 % of a core</title></circle>
+<circle cx="330.9" cy="336" r="3" fill="#8052be" stroke="#fff"><title>12.575 % of a core</title></circle>
+<text x="468" y="288" font-size="17" font-weight="600">Cross-workspace document ready (ms)</text>
+<text x="468" y="318">2 spaces</text>
+<rect x="549" y="308" height="12" width="187.1" fill="#355575" rx="3"/>
+<text x="817" y="319">854.9</text>
+<circle cx="768.0" cy="314" r="3" fill="#355575" stroke="#fff"><title>1000.59 ms</title></circle>
+<circle cx="804.0" cy="314" r="3" fill="#355575" stroke="#fff"><title>1164.95 ms</title></circle>
+<circle cx="736.1" cy="314" r="3" fill="#355575" stroke="#fff"><title>854.92 ms</title></circle>
+<circle cx="705.7" cy="314" r="3" fill="#355575" stroke="#fff"><title>715.65 ms</title></circle>
+<circle cx="675.5" cy="314" r="3" fill="#355575" stroke="#fff"><title>578.13 ms</title></circle>
+<rect x="549" y="330" height="12" width="183.6" fill="#8052be" rx="3"/>
+<text x="817" y="341">838.7</text>
+<circle cx="725.1" cy="336" r="3" fill="#8052be" stroke="#fff"><title>804.66 ms</title></circle>
+<circle cx="747.7" cy="336" r="3" fill="#8052be" stroke="#fff"><title>907.75 ms</title></circle>
+<circle cx="732.6" cy="336" r="3" fill="#8052be" stroke="#fff"><title>838.69 ms</title></circle>
+<circle cx="749.4" cy="336" r="3" fill="#8052be" stroke="#fff"><title>915.64 ms</title></circle>
+<circle cx="731.8" cy="336" r="3" fill="#8052be" stroke="#fff"><title>835.19 ms</title></circle>
+<text x="28" y="443" font-size="17" font-weight="600">Workspace switch (ms)</text>
+<text x="28" y="473">2 spaces</text>
+<rect x="109" y="463" height="12" width="234.5" fill="#355575" rx="3"/>
+<text x="377" y="474">347.9</text>
+<circle cx="360.1" cy="469" r="3" fill="#355575" stroke="#fff"><title>372.499 ms</title></circle>
+<circle cx="343.5" cy="469" r="3" fill="#355575" stroke="#fff"><title>347.877 ms</title></circle>
+<circle cx="363.7" cy="469" r="3" fill="#355575" stroke="#fff"><title>377.702 ms</title></circle>
+<circle cx="332.3" cy="469" r="3" fill="#355575" stroke="#fff"><title>331.255 ms</title></circle>
+<circle cx="323.5" cy="469" r="3" fill="#355575" stroke="#fff"><title>318.084 ms</title></circle>
+<rect x="109" y="485" height="12" width="250.8" fill="#8052be" rx="3"/>
+<text x="377" y="496">371.9</text>
+<circle cx="348.5" cy="491" r="3" fill="#8052be" stroke="#fff"><title>355.221 ms</title></circle>
+<circle cx="338.8" cy="491" r="3" fill="#8052be" stroke="#fff"><title>340.814 ms</title></circle>
+<circle cx="362.2" cy="491" r="3" fill="#8052be" stroke="#fff"><title>375.523 ms</title></circle>
+<circle cx="359.8" cy="491" r="3" fill="#8052be" stroke="#fff"><title>371.909 ms</title></circle>
+<circle cx="364.0" cy="491" r="3" fill="#8052be" stroke="#fff"><title>378.212 ms</title></circle>
+<text x="468" y="443" font-size="17" font-weight="600">Tab selection (ms)</text>
+<text x="468" y="473">2 spaces</text>
+<rect x="549" y="463" height="12" width="205.2" fill="#355575" rx="3"/>
+<text x="817" y="474">42.4</text>
+<circle cx="782.2" cy="469" r="3" fill="#355575" stroke="#fff"><title>48.196 ms</title></circle>
+<circle cx="796.4" cy="469" r="3" fill="#355575" stroke="#fff"><title>51.13 ms</title></circle>
+<circle cx="736.1" cy="469" r="3" fill="#355575" stroke="#fff"><title>38.677 ms</title></circle>
+<circle cx="754.2" cy="469" r="3" fill="#355575" stroke="#fff"><title>42.425 ms</title></circle>
+<circle cx="657.6" cy="469" r="3" fill="#355575" stroke="#fff"><title>22.458 ms</title></circle>
+<rect x="549" y="485" height="12" width="240.2" fill="#8052be" rx="3"/>
+<text x="817" y="496">49.7</text>
+<circle cx="789.2" cy="491" r="3" fill="#8052be" stroke="#fff"><title>49.649 ms</title></circle>
+<circle cx="789.2" cy="491" r="3" fill="#8052be" stroke="#fff"><title>49.661 ms</title></circle>
+<circle cx="758.1" cy="491" r="3" fill="#8052be" stroke="#fff"><title>43.224 ms</title></circle>
+<circle cx="793.8" cy="491" r="3" fill="#8052be" stroke="#fff"><title>50.608 ms</title></circle>
+<circle cx="804.0" cy="491" r="3" fill="#8052be" stroke="#fff"><title>52.711 ms</title></circle>
+</g></svg>

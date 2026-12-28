@@ -1,0 +1,11 @@
+pair,build,display,ready_ms,private_MiB,processes,cpu_percent_core
+1,control,b6,6050,562.16,10,11.849
+1,candidate,b6,6144,566.58,10,12.89
+2,candidate,b6,6104,568.46,10,11.85
+2,control,b6,6313,570.97,10,14.34
+3,control,b6,6573,602.4,10,14.447
+3,candidate,b6,6312,584.45,10,14.449
+4,candidate,b6,6039,565.39,10,10.603
+4,control,b6,5993,565.73,10,10.5
+5,control,b6,5750,563.36,10,12.578
+5,candidate,b6,6024,565.84,10,12.575

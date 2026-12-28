@@ -27,7 +27,32 @@ def draw(source, output, names):
         ("Loaded parent", "loaded_parent_MiB", "MiB"),
         ("Loaded content", "loaded_content_MiB", "MiB"),
     ]
-    height = 80 + len(data)*75
+    render(data, metrics, output, names)
+
+
+def diagnostics(source, output, names, suffix):
+    data = {}
+    for prefix in ("idle", "cross"):
+        with (source/f"{prefix}-{suffix}.csv").open() as stream:
+            rows = list(csv.DictReader(stream))
+        for build in COLORS:
+            if sorted(int(r["pair"]) for r in rows if r["build"] == build) != list(range(1, 6)):
+                raise ValueError(f"Incomplete {prefix} trials for {build}")
+        data[prefix] = rows
+    # The two fixtures have different startup states. Do not join them by pair.
+    metrics = [
+        ("Fresh profile to automation ready", "ready_ms", "ms"),
+        ("Fresh profile private memory", "private_MiB", "MiB"),
+        ("Background CPU", "cpu_percent_core", "% of a core"),
+        ("Cross-workspace document ready", "restore_ms", "ms"),
+        ("Workspace switch", "switch_ms", "ms"),
+        ("Tab selection", "select_ms", "ms"),
+    ]
+    render([("idle", data["idle"]), ("2 spaces", data["cross"])], metrics, output, names)
+
+
+def render(data, metrics, output, names):
+    height = 80 + max(sum(key in rows[0] for _, rows in data) for _, key, _ in metrics)*75
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 {125+3*height}">',
            '<title>Workspace trials. Bars show medians and dots show each observation.</title>',
            '<rect width="100%" height="100%" fill="#faf8ff"/>',
@@ -41,14 +66,17 @@ def draw(source, output, names):
     for index, (label, key, unit) in enumerate(metrics):
         x = 28 + (index % 2)*440
         y = 133 + (index // 2)*height
-        maximum = max(float(r[key]) for _, rows in data for r in rows)
-        scale = 255/maximum
+        maximum = max((float(r[key]) for _, rows in data for r in rows if r.get(key)), default=0)
+        scale = 255/(maximum or 1)
         svg.append(f'<text x="{x}" y="{y}" font-size="17" font-weight="600">{label} ({unit})</text>')
-        for j, (count, rows) in enumerate(data):
+        for j, (count, rows) in enumerate((c, r) for c, r in data if key in r[0]):
             ypos = y + 30 + j*75
-            svg.append(f'<text x="{x}" y="{ypos}">{count} spaces</text>')
+            caption = f"{count} spaces" if isinstance(count, int) else count
+            svg.append(f'<text x="{x}" y="{ypos}">{caption}</text>')
             for k, (build, color) in enumerate(COLORS.items()):
-                values = [float(r[key]) for r in rows if r["build"] == build]
+                values = [float(r[key]) for r in rows if r["build"] == build and r[key]]
+                if not values:
+                    continue
                 median = statistics.median(values)
                 h = ypos + k*22
                 svg.append(f'<rect x="{x+81}" y="{h-10}" height="12" width="{scale*median:.1f}" fill="{color}" rx="3"/>')
@@ -61,3 +89,7 @@ def draw(source, output, names):
 if __name__ == "__main__":
     draw(HERE/"results/b7", HERE.parents[2]/"docs/b7-images/workspaces.svg",
          ["b6 ThinLTO", "b7 resource overlay on b6"])
+    for suffix, label in [("overlay", "b7 resource overlay on b6"), ("compiled", "b7 ThinLTO")]:
+        if (HERE/f"results/b7/idle-{suffix}.csv").exists():
+            diagnostics(HERE/"results/b7", HERE.parents[2]/f"docs/b7-images/{suffix}.svg",
+                        ["b6 ThinLTO", label], suffix)
