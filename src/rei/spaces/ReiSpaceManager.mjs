@@ -60,6 +60,7 @@ class nsZenWorkspaces {
   _workspaceCache = [];
 
   #lastScrollTime = 0;
+  #switchTicket = 0;
   #currentSpaceSwitchContext = {
     promise: null,
     animations: [],
@@ -2024,8 +2025,24 @@ class nsZenWorkspaces {
     if (!this.workspaceEnabled) {
       return workspace;
     }
-    this.finishSwitchAnimations();
-    await this.#currentSpaceSwitchContext.promise;
+    // Several callers can await the same animation. Only the latest
+    // ordinary request may commit after it settles.
+    const ticket = ++this.#switchTicket;
+    const required = args[0]?.onInit || args[0]?.alwaysChange;
+    do {
+      const context = this.#currentSpaceSwitchContext;
+      this.finishSwitchAnimations();
+      await context.promise;
+      if (window.closed || (!required && ticket !== this.#switchTicket)) {
+        return null;
+      }
+      if (context === this.#currentSpaceSwitchContext) {
+        break;
+      }
+    } while (true);
+    if (!workspace || (!required && !this.getWorkspaceFromId(workspace.uuid))) {
+      return null;
+    }
     let { resolve, promise } = Promise.withResolvers();
     this.#currentSpaceSwitchContext = {
       promise,
@@ -2233,9 +2250,9 @@ class nsZenWorkspaces {
     const workspaceContextId = workspace.containerTabId;
     const nextWorkspaceContextId = workspaces[nextSpaceIdx]?.containerTabId;
     const isCreatingWorkspace = workspace.uuid === this.creatingWorkspaceId;
-    for (const otherWorkspace of workspaces) {
+    for (const [index, otherWorkspace] of workspaces.entries()) {
       const element = this.workspaceElement(otherWorkspace.uuid);
-      let diff = workspaces.indexOf(otherWorkspace) - workspaceIndex;
+      let diff = index - workspaceIndex;
       if (diff > Math.floor(spaceLen / 2)) {
         diff -= spaceLen;
       } else if (diff < -Math.floor(spaceLen / 2)) {
@@ -2357,15 +2374,24 @@ class nsZenWorkspaces {
       ".zen-current-workspace-indicator-stack"
     );
 
-    if (this.workspaceHasIcon(currentWorkspace)) {
+    const icon = this.getWorkspaceIcon(currentWorkspace);
+    const hasIcon = this.workspaceHasIcon(currentWorkspace);
+    if (indicatorName.textContent !== currentWorkspace.name) {
+      indicatorName.textContent = currentWorkspace.name;
+    }
+    if (indicatorIcon.getAttribute("data-rei-icon") === (icon || "") &&
+        indicatorIcon.hasAttribute("no-icon") === !hasIcon) {
+      return;
+    }
+    indicatorIcon.setAttribute("data-rei-icon", icon || "");
+    if (hasIcon) {
       indicatorIcon.removeAttribute("no-icon");
       iconStack.removeAttribute("no-icon");
     } else {
       indicatorIcon.setAttribute("no-icon", "true");
       iconStack.setAttribute("no-icon", "true");
     }
-    const icon = this.getWorkspaceIcon(currentWorkspace);
-    indicatorIcon.innerHTML = "";
+    indicatorIcon.replaceChildren();
     if (icon?.endsWith(".svg")) {
       const img = document.createElement("img");
       img.src = icon;
@@ -2373,7 +2399,6 @@ class nsZenWorkspaces {
     } else {
       indicatorIcon.textContent = icon;
     }
-    indicatorName.textContent = currentWorkspace.name;
   }
 
   _fixIndicatorsNames(workspaces) {
@@ -2454,9 +2479,8 @@ class nsZenWorkspaces {
     const animations = [];
     const workspaces = this.getWorkspaces();
     const spaceLen = workspaces.length;
-    const newWorkspaceIndex = workspaces.findIndex(
-      w => w.uuid === newWorkspace.uuid
-    );
+    const positions = new Map(workspaces.map((space, i) => [space.uuid, i]));
+    const newWorkspaceIndex = positions.get(newWorkspace.uuid) ?? -1;
     let diff = newWorkspaceIndex - previousWorkspaceIndex;
     if (diff > Math.floor(spaceLen / 2)) {
       diff -= spaceLen;
@@ -2495,9 +2519,7 @@ class nsZenWorkspaces {
       }
       const existingTransform = element.style.transform;
       const elementWorkspaceId = element.id;
-      const elementWorkspaceIndex = workspaces.findIndex(
-        w => w.uuid === elementWorkspaceId
-      );
+      const elementWorkspaceIndex = positions.get(elementWorkspaceId) ?? -1;
       let offset = elementWorkspaceIndex - newWorkspaceIndex;
       if (offset > Math.floor(spaceLen / 2)) {
         offset -= spaceLen;
@@ -2825,7 +2847,9 @@ class nsZenWorkspaces {
 
     // Update workspace UI
     requestAnimationFrame(() => {
-      gZenThemePicker.onWorkspaceChange(workspace);
+      if (!window.closed && workspace.uuid === this.activeWorkspace) {
+        gZenThemePicker.onWorkspaceChange(workspace);
+      }
     });
 
     this.workspaceIcons.activeIndex = workspace.uuid;

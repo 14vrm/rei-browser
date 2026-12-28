@@ -357,6 +357,12 @@ export class nsZenWorkspace extends MozXULElement {
       this.removeAttribute("active");
     }
     this.inert = !value;
+    if (value) {
+      this.#setupScrollToSelectedTab();
+    } else {
+      this.#hideScrollToTab();
+      this.#stopWatchingSelection();
+    }
     this.#updateOverflow();
   }
 
@@ -457,6 +463,10 @@ export class nsZenWorkspace extends MozXULElement {
   }
 
   #setupScrollToSelectedTab() {
+    if (!this.active || !this.isConnected || !this.#scrollToTabButton ||
+        this.#scrollToTabListeners) {
+      return;
+    }
     this.#scrollToTabListeners = new AbortController();
     const { signal } = this.#scrollToTabListeners;
 
@@ -494,7 +504,11 @@ export class nsZenWorkspace extends MozXULElement {
     );
 
     this.#tabVisibilityObserver = new IntersectionObserver(
-      entries => this.#onSelectedTabVisibility(entries.at(-1)),
+      entries => {
+        if (!signal.aborted && entries.at(-1)?.target === this.#watchedTab) {
+          this.#onSelectedTabVisibility(entries.at(-1));
+        }
+      },
       { root: this.scrollbox, threshold: 0 }
     );
 
@@ -514,6 +528,10 @@ export class nsZenWorkspace extends MozXULElement {
   }
 
   disconnectedCallback() {
+    this.#stopWatchingSelection();
+  }
+
+  #stopWatchingSelection() {
     this.#scrollToTabListeners?.abort();
     this.#scrollToTabListeners = null;
     if (this.#scrollToTabHoverTimer) {
