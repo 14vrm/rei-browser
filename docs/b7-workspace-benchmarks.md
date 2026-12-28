@@ -20,3 +20,15 @@ Each cell gives b6 followed by b7. Memory is median total private commit across 
 ![Memory by phase, process distribution and restore times](b7-images/workspaces.svg)
 
 [Sanitized trial data](../tools/benchmarks/memory/results/b7/) includes each pair. Regenerate the graph with python tools/benchmarks/memory/b7_results.py. Loaded memory rose 0.35% to 1.00% across these scenarios. No demonstrated memory improvement. The fifth 50-tab comparison includes a candidate parent spike to 569.42 MiB against 478.23 MiB in the control. Process counts matched at 14 for that checkpoint. At 20 workspaces the time ranges were 126.91 to 404.07 ms and 132.95 to 517.04 ms. Do not discard slow runs or attribute the difference solely to observers. System load varied. Compare within each matched workload only. In particular, ten and twenty workspaces have different numbers of tabs per workspace and different pending counts.
+
+## Follow-up trials
+
+The [observer comparison](../tools/benchmarks/memory/results/b7/observer-refinement.csv) alternated the previous overlay and 1ba0b69 for five additional pairs. Both use the same native b6 binary and ten fixtures in two spaces. Median loaded commit changed from 830.18 to 826.13 MiB, after aging from 653.21 to 650.61 MiB and after one restoration from 649.80 to 645.10 MiB. Median latency changed from 354.19 to 392.12 ms. Three individual pairs were faster, two slower. Both sides ran substantially slower than the first series. No reliable performance win has been established. The refinement avoids observers on strips that fit, verified separately by a 100-cycle unit test.
+
+Two retries of 100 tabs and 20 workspaces could not satisfy the 3200 MiB available RAM and 4800 MiB commit reserve together. The [diagnostic sample](../tools/benchmarks/memory/results/b7/switch-traces.csv) uses **20 tabs in 20 workspaces**, alternating b6 and the 1ba0b69 overlay for five pairs. Reproduce each run with a fresh output path using
+
+    python tools/benchmarks/memory/adaptive.py EXE --tabs 20 --spaces 20 --trace-restore --out trial.jsonl
+
+Both sides unloaded 17 tabs. Median total restoration was 451.55 and 462.86 ms. Within the command, changing workspace took 339.18 and 350.21 ms. Setting selectedTab took 0.04 and 0.015 ms. The switch includes a configured 250 ms animation and can overlap page loading. The command also covers finding the target, IPC and driver scheduling. Treat these timings as overlapping measurements. The switch dominates the smaller workload. The original 100-tab slowdown remains unresolved.
+
+5bb1cbd subsequently cancels expired animation guards when an animation finishes and avoids timers on paths without animations. It preserves the 300 ms fallback. The updated overlay passed selective and full restoration. The timeout change has unit coverage, with no speed attribution. Remaining comparisons include a newly linked b7, Firefox and Zen controls, longer endurance, CPU, startup and repeated multi-window and recovery tests.
