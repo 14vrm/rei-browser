@@ -22,9 +22,10 @@ Read [how Memory Saver works](docs/b6-memory-management.md) for safety limits.
 
 ## Builds
 
-Run a platform workflow manually. Uploads are off by default. If approved
-for public testing, select **Upload unencrypted test files** and download
-the artifact from the completed run. Uploaded files expire after seven days.
+Run a platform workflow manually. Beta builds upload unencrypted test
+artifacts by default. Anyone can download them from the public workflow run
+for seven days. Clear **Upload unencrypted test files** for a verification-only
+build. Test artifacts are unsigned and are not releases.
 
 | Platform | Workflow | Package |
 | --- | --- | --- |
