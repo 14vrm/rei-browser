@@ -22,6 +22,13 @@ reject() {
 }
 for platform in windows linux macos; do
   for SURFER_COMPAT in x86_64 aarch64; do
+    for default in "" auto; do
+      profile development "$default" "" > "$tmp/default-dev"
+      grep -qx -- '--disable-lto' "$tmp/default-dev"
+      profile release "$default" "" > "$tmp/default-release"
+      grep -qx -- '--enable-lto=cross,thin' "$tmp/default-release"
+      if grep -q -- '--enable-profile-' "$tmp/default-release"; then exit 1; fi
+    done
     profile development off off > "$tmp/dev"
     grep -qx -- '--enable-optimize' "$tmp/dev"
     grep -qx -- '--disable-lto' "$tmp/dev"

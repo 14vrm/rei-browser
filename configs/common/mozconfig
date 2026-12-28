@@ -32,7 +32,10 @@ if test -z "$REI_BUILD_PROFILE"; then
   REI_BUILD_PROFILE=development
   if test "$ZEN_RELEASE"; then REI_BUILD_PROFILE=release; fi
 fi
-test -n "$REI_LTO" || REI_LTO=off
+if test -z "$REI_LTO" || test "$REI_LTO" = auto; then
+  REI_LTO=off
+  if test "$REI_BUILD_PROFILE" = release; then REI_LTO=thin; fi
+fi
 test -n "$REI_PGO" || REI_PGO=off
 
 case "$REI_BUILD_PROFILE" in

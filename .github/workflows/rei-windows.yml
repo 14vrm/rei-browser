@@ -8,10 +8,10 @@ on:
         options: [development, release]
         default: development
       lto:
-        description: Release benchmark only (choose off for development)
+        description: Auto selects ThinLTO for release and disables LTO for development
         type: choice
-        options: ['off', thin, full]
-        default: 'off'
+        options: [auto, 'off', thin, full]
+        default: auto
       upload_test_build:
         description: Upload unencrypted test files visible to others on this public repository
         type: boolean
@@ -26,13 +26,13 @@ jobs:
       SURFER_COMPAT: x86_64
       CARGO_INCREMENTAL: "0"
       REI_BUILD_PROFILE: ${{ inputs.build_profile }}
-      REI_LTO: ${{ inputs.lto }}
+      REI_LTO: ${{ inputs.lto == 'auto' && (inputs.build_profile == 'release' && 'thin' || 'off') || inputs.lto }}
       REI_CACHE: required
       SCCACHE_GHA_ENABLED: "true"
       ZEN_RELEASE_BRANCH: release
     steps:
       - name: Validate compiler options
-        if: inputs.build_profile == 'development' && inputs.lto != 'off'
+        if: inputs.build_profile == 'development' && inputs.lto != 'off' && inputs.lto != 'auto'
         run: |
           echo "::error::Choose release for ThinLTO or full LTO benchmarks"
           exit 1
