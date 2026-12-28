@@ -215,3 +215,41 @@ test("workspace statistics use metadata only, including mixed inactive spaces", 
   h.win.gZenWorkspaces.isSpaceLocked=id=>id==="b";
   assert.equal(h.m.workspaceStats(h.win).has("b"),false);
 });
+
+test("restoration checks workspace ownership again after a switch and browser insertion", async () => {
+  for (const mode of ["ok", "locked", "switched", "moved", "detached", "deleted"]) {
+    const { m, win, tab } = harness();
+    const spaces = win.gZenWorkspaces;
+    let locked = false, exists = true, inserts = 0, dispatches = 0;
+    Object.assign(spaces, {
+      getWorkspaceFromId: id => id === "b" && exists,
+      isSpaceLocked: () => locked,
+      lastSelectedWorkspaceTabs: { b: tab },
+      async changeWorkspaceWithID(id) {
+        assert.equal(await m.restoreWorkspace(win, id, true), 0);
+        spaces.activeWorkspace = mode === "switched" ? "a" : id;
+        locked = mode === "locked";
+        exists = mode !== "deleted";
+      },
+    });
+    const other = { ...tab, hasAttribute: name => name === "pending" };
+    win.gBrowser.tabs.push(other);
+    win.CustomEvent = class {
+      constructor(type, { detail }) {
+        assert.equal(type, "TabSplitViewActivate");
+        assert.equal(detail.tabs[0], other);
+      }
+    };
+    win.gBrowser.tabContainer = { dispatchEvent() { dispatches++; } };
+    win.gBrowser.insertBrowser = target => {
+      inserts++;
+      assert.equal(target, other);
+      if (mode === "moved") other.getAttribute = () => "a";
+      if (mode === "detached") m.detach(win);
+    };
+    assert.equal(await m.restoreWorkspace(win, "b", true), mode === "ok" ? 1 : 0);
+    assert.equal(inserts, ["ok", "moved", "detached"].includes(mode) ? 1 : 0);
+    assert.equal(dispatches, mode === "ok" ? 1 : 0);
+    if (mode !== "detached") assert.equal(m.windows.get(win.document).restoring, null);
+  }
+});
