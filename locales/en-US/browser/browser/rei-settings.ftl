@@ -349,3 +349,14 @@ rei-perf-remove = Remove
 rei-perf-invalid = Enter a hostname without a path, port or login details.
 rei-perf-reset = Restore Memory Saver defaults
 rei-perf-confirm = Reset Memory Saver and remove all website exceptions?
+
+rei-perf-spaces = Workspace exceptions
+rei-perf-choice = Workspace
+rei-perf-space-policy = Inactivity policy
+rei-perf-default = Use global settings
+rei-perf-keep = Keep active
+rei-perf-space-active = Active · { $loaded } loaded · { $pending } unloaded
+rei-perf-space-inactive = Inactive · { $loaded } loaded · { $pending } unloaded
+rei-perf-space-hibernating = Hibernating · { $loaded } loaded · { $pending } unloaded
+rei-perf-space-hibernated = Hibernated · { $pending } unloaded
+rei-perf-space-restoring = Restoring · { $loaded } loaded · { $pending } unloaded

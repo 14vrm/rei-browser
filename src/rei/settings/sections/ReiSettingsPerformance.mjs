@@ -47,6 +47,24 @@ export class ZenSettingsPerformance {
         }
       });
     }
+    const choice = el("space-choice");
+    const rule = el("space-policy");
+    const minutes = el("space-minutes");
+    choice.addEventListener("change", () => this.refreshSpaces());
+    rule.addEventListener("change", () => {
+      manager.setWorkspaceRule(choice.value, rule.value === "keep" ? 0 :
+        rule.value === "custom" ? manager.policy.workspaceTimeout : null);
+      this.refreshSpaces();
+    });
+    minutes.addEventListener("change", () => {
+      if (minutes.value && minutes.checkValidity()) {
+        manager.setWorkspaceRule(choice.value, minutes.valueAsNumber);
+      }
+      this.refreshSpaces();
+    });
+    settings.watchPrefs([space + "overrides"], () => {
+      if (this.visible) this.refreshSpaces();
+    });
     const add = () => {
       const ok = manager.site(el("host").value);
       el("site-error").hidden = ok;
@@ -111,12 +129,45 @@ export class ZenSettingsPerformance {
     this.refresh();
   }
 
+  refreshSpaces() {
+    const el = id => document.getElementById("rei-space-" + id);
+    const choice = el("choice");
+    const rule = el("policy");
+    const minutes = el("minutes");
+    const win = Services.wm.getMostRecentWindow("navigator:browser");
+    const spaces = win ? manager.workspaceStats(win) : new Map();
+    const id = spaces.has(choice.value) ? choice.value : win?.gZenWorkspaces?.activeWorkspace;
+    choice.replaceChildren();
+    for (const space of spaces.values()) {
+      const option = document.createElementNS("http://www.w3.org/1999/xhtml", "option");
+      option.value = space.uuid;
+      option.textContent = space.name;
+      choice.append(option);
+    }
+    choice.value = id || "";
+    const info = spaces.get(id);
+    choice.disabled = !info;
+    const value = manager.workspaceRules().get(id);
+    rule.value = value === 0 ? "keep" : value ? "custom" : "default";
+    minutes.value = value || manager.policy.workspaceTimeout;
+    el("custom").hidden = !info || !value;
+    minutes.disabled = rule.disabled = !info ||
+      Services.prefs.prefIsLocked(PREFIX + "workspaceHibernation.overrides");
+    const summary = el("summary");
+    summary.hidden = !info;
+    if (info) {
+      document.l10n.setAttributes(summary, "rei-perf-space-" + info.phase,
+        { loaded: info.loaded, pending: info.pending });
+    }
+  }
+
   async refresh() {
     if (!this.visible || document.hidden || this.updating) {
       return;
     }
     this.updating = true;
     try {
+      this.refreshSpaces();
       const { memory, level, last, open, loaded, pending, hibernated } = await manager.overview();
       const pressure = await document.l10n.formatValue("rei-pressure-" + level);
       if (!this.visible || window.closed) {

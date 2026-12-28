@@ -30,6 +30,9 @@
   <menuitem id="context_zenManageWorkspaces" data-l10n-id="zen-workspaces-panel-context-manage" command="cmd_zenManageWorkspaces"/>
   <menuitem id="context_zenUnloadWorkspace" data-l10n-id="zen-workspaces-panel-unload" command="cmd_zenUnloadWorkspace"/>
   <menuitem id="context_zenUnloadAllOtherWorkspace" data-l10n-id="zen-workspaces-panel-unload-others" command="cmd_zenUnloadAllOtherWorkspace"/>
+  <menuitem id="rei-space-keep" type="checkbox" autocheck="false" data-l10n-id="rei-space-keep"/>
+  <menuitem id="rei-space-resume" data-l10n-id="rei-space-resume"/>
+  <menuitem id="rei-space-restore"/>
   <menu id="context_zenSpaceLock" data-l10n-id="zen-space-lock-menu">
     <menupopup id="context_zenSpaceLockPopup">
       <menuitem id="context_zenSpaceLockDescription" class="zen-space-lock-description" data-l10n-id="zen-space-lock-description" disabled="true"/>

@@ -132,3 +132,10 @@ zen-space-lock-os-auth-message-win = To unlock your locked spaces, enter your Wi
 # On macOS, only provide the reason that account verification is needed. Do not put a complete sentence here
 # (the system adds “Zen is trying to…” before it).
 zen-space-lock-os-auth-message-macosx = unlock your locked spaces
+
+rei-space-keep =
+    .label = Keep This Workspace Active
+rei-space-resume =
+    .label = Restore Selected Tab
+rei-space-restore =
+    .label = Restore All Unloaded Tabs ({ $count })

@@ -1328,6 +1328,18 @@ class nsZenWorkspaces {
 
   addPopupListeners() {
     const workspaceActions = document.getElementById("zenWorkspaceMoreActions");
+    for (const action of ["keep", "resume", "restore"]) {
+      document.getElementById("rei-space-" + action).addEventListener("command", () => {
+        const id = this.#contextMenuData?.workspaceId || this.activeWorkspace;
+        const manager = this.#memoryManager;
+        if (!manager.windows.has(document) || !this.getWorkspaceFromId(id)) return;
+        if (action === "keep") {
+          manager.setWorkspaceRule(id, manager.workspaceRules().get(id) === 0 ? null : 0);
+        } else {
+          manager.restoreWorkspace(window, id, action === "restore").catch(console.error);
+        }
+      });
+    }
     workspaceActions.addEventListener(
       "popupshowing",
       this.updateWorkspaceActionsMenu.bind(this)
@@ -1411,6 +1423,20 @@ class nsZenWorkspaces {
       workspaceId: target?.getAttribute("zen-workspace-id"),
       originalTarget: target,
     };
+    const id = this.#contextMenuData.workspaceId || this.activeWorkspace;
+    const manager = this.#memoryManager;
+    const stats = manager.workspaceStats(window).get(id);
+    const keep = document.getElementById("rei-space-keep");
+    const resume = document.getElementById("rei-space-resume");
+    const restore = document.getElementById("rei-space-restore");
+    keep.hidden = resume.hidden = restore.hidden = !stats;
+    if (stats) {
+      keep.setAttribute("checked", String(manager.workspaceRules().get(id) === 0));
+      keep.disabled = Services.prefs.prefIsLocked("rei.performance.workspaceHibernation.overrides");
+      resume.disabled = this.isSpaceLocked(id) || !stats.pending;
+      restore.disabled = resume.disabled;
+      document.l10n.setAttributes(restore, "rei-space-restore", { count: stats.pending });
+    }
     const workspaceName = document.getElementById("context_zenEditWorkspace");
     const themePicker = document.getElementById(
       "context_zenChangeWorkspaceTheme"
@@ -1837,6 +1863,10 @@ class nsZenWorkspaces {
     gBrowser.removeTabs(tabs, {
       closeWindowWithLastTab: false,
     });
+  }
+
+  get #memoryManager() {
+    return ChromeUtils.importESModule("resource:///modules/ReiMemoryManager.sys.mjs").ReiMemoryManager;
   }
 
   async unloadWorkspace(others = false) {

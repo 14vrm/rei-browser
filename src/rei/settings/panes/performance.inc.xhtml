@@ -45,6 +45,28 @@
             </html:datalist>
           </html:div>
           <html:div class="zen-settings-group">
+            <html:h2 data-l10n-id="rei-perf-spaces"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row">
+                <html:label class="zen-settings-row-text" for="rei-space-choice" data-l10n-id="rei-perf-choice"/>
+                <html:select id="rei-space-choice"/>
+              </html:div>
+              <html:div class="zen-settings-row">
+                <html:label class="zen-settings-row-text" for="rei-space-policy" data-l10n-id="rei-perf-space-policy"/>
+                <html:select id="rei-space-policy">
+                  <html:option value="default" data-l10n-id="rei-perf-default"/>
+                  <html:option value="keep" data-l10n-id="rei-perf-keep"/>
+                  <html:option value="custom" data-l10n-id="rei-perf-custom"/>
+                </html:select>
+              </html:div>
+              <html:div class="zen-settings-row" id="rei-space-custom" hidden="hidden">
+                <html:label class="zen-settings-row-text" for="rei-space-minutes" data-l10n-id="rei-perf-workspace"/>
+                <html:input id="rei-space-minutes" type="number" min="5" max="10080" step="1"/>
+              </html:div>
+            </html:div>
+            <html:p class="zen-settings-note" role="status" id="rei-space-summary"/>
+          </html:div>
+          <html:div class="zen-settings-group">
             <html:h2 data-l10n-id="rei-perf-activity"/>
             <html:div class="zen-settings-card">
               <html:div class="zen-settings-row">
