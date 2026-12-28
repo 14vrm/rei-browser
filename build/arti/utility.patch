@@ -1,0 +1,307 @@
+diff --git a/ipc/glue/UtilityProcessSandboxing.h b/ipc/glue/UtilityProcessSandboxing.h
+--- a/ipc/glue/UtilityProcessSandboxing.h
++++ b/ipc/glue/UtilityProcessSandboxing.h
+@@ -37,6 +37,8 @@
+   HW_INFERENCE,
+ #endif  // !ANDROID
+
++  REI_ARTI,
++
+   // Add new kinds directly above this one: the gtests, and the
+   // MOZ_DISABLE_CONTENT_SANDBOX "utility:N" syntax, refer to the pre-existing
+   // ones by index.
+diff --git a/ipc/glue/UtilityProcessHost.cpp b/ipc/glue/UtilityProcessHost.cpp
+--- a/ipc/glue/UtilityProcessHost.cpp
++++ b/ipc/glue/UtilityProcessHost.cpp
+@@ -183,6 +183,7 @@
+   UniquePtr<SandboxBroker::Policy> policy;
+   if (IsUtilitySandboxEnabled(mUtilitySandbox)) {
+     switch (mUtilitySandbox) {
++      case SandboxingKind::REI_ARTI:  // Offline diagnostics only. No extra grants.
+       case SandboxingKind::GENERIC_UTILITY:
+         policy = SandboxBrokerPolicyFactory::GetUtilityProcessPolicy(
+             GetActor()->OtherPid());
+diff --git a/security/sandbox/linux/Sandbox.cpp b/security/sandbox/linux/Sandbox.cpp
+--- a/security/sandbox/linux/Sandbox.cpp
++++ b/security/sandbox/linux/Sandbox.cpp
+@@ -815,6 +815,7 @@
+
+   UniquePtr<sandbox::bpf_dsl::Policy> policy;
+   switch (aKind) {
++    case ipc::SandboxingKind::REI_ARTI:  // Offline diagnostics only. No extra grants.
+     case ipc::SandboxingKind::GENERIC_UTILITY:
+ #ifndef ANDROID
+     case ipc::SandboxingKind::HW_INFERENCE:
+diff --git a/security/sandbox/mac/Sandbox.mm b/security/sandbox/mac/Sandbox.mm
+--- a/security/sandbox/mac/Sandbox.mm
++++ b/security/sandbox/mac/Sandbox.mm
+@@ -309,6 +309,7 @@
+     profile = const_cast<char*>(SandboxPolicyUtility);
+
+     switch (aInfo.utilityKind) {
++      case ipc::SandboxingKind::REI_ARTI:  // Offline diagnostics only. No extra grants.
+       case ipc::SandboxingKind::GENERIC_UTILITY:
+         // Nothing to do here specifically
+         break;
+diff --git a/security/sandbox/win/src/sandboxbroker/sandboxBroker.cpp b/security/sandbox/win/src/sandboxbroker/sandboxBroker.cpp
+--- a/security/sandbox/win/src/sandboxbroker/sandboxBroker.cpp
++++ b/security/sandbox/win/src/sandboxbroker/sandboxBroker.cpp
+@@ -1822,6 +1822,7 @@
+   auto* config = mPolicy->GetConfig();
+
+   switch (aSandbox) {
++    case mozilla::ipc::SandboxingKind::REI_ARTI:  // Offline diagnostics only. No extra grants.
+     case mozilla::ipc::SandboxingKind::GENERIC_UTILITY:
+       return BuildUtilitySandbox(config, GenericUtilitySandboxProps());
+     case mozilla::ipc::SandboxingKind::UTILITY_AUDIO_DECODING_WMF:
+diff --git a/ipc/glue/PUtilityProcess.ipdl b/ipc/glue/PUtilityProcess.ipdl
+--- a/ipc/glue/PUtilityProcess.ipdl
++++ b/ipc/glue/PUtilityProcess.ipdl
+@@ -101,6 +101,8 @@
+   async FinishShutdown();
+
+ child:
++  // Parent-owned independent actor. 0 failed, 1 offline, 2 closed.
++  async ArtiTransition(uint64_t owner, bool start) returns (uint8_t state);
+   async Init(FileDescriptor? sandboxBroker, bool canRecordReleaseTelemetry, bool aIsReadyForBackgroundProcessing);
+
+   async InitProfiler(Endpoint<PProfilerChild> endpoint);
+diff --git a/ipc/glue/UtilityProcessChild.h b/ipc/glue/UtilityProcessChild.h
+--- a/ipc/glue/UtilityProcessChild.h
++++ b/ipc/glue/UtilityProcessChild.h
+@@ -41,6 +41,16 @@
+   static RefPtr<UtilityProcessChild> Get();
+
+   SandboxingKind mSandbox{};
++  IPCResult RecvArtiTransition(const uint64_t& aOwner, const bool& aStart,
++                               ArtiTransitionResolver&& aResolve);
++
++ private:
++  uint64_t mArtiOwner = 0;
++  bool mArtiInitialized = false;
++  bool mArtiBusy = false;
++  bool mArtiClosed = false;
++
++ public:
+
+   bool Init(mozilla::ipc::UntypedEndpoint&& aEndpoint,
+             const nsCString& aParentBuildID, SandboxingKind aSandboxingKind);
+diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
+--- a/ipc/glue/UtilityProcessChild.cpp
++++ b/ipc/glue/UtilityProcessChild.cpp
+@@ -52,7 +52,39 @@
+ void Set(mozilla::Telemetry::ScalarID aId, uint32_t aValue);
+ }
+
++#include "nsThreadUtils.h"
++#include "mozilla/MozPromise.h"
++
+ namespace mozilla::ipc {
++extern "C" uint8_t rei_arti_transition(uint64_t, uint8_t);
++
++IPCResult UtilityProcessChild::RecvArtiTransition(
++    const uint64_t& aOwner, const bool& aStart, ArtiTransitionResolver&& aResolve) {
++  MOZ_ASSERT(NS_IsMainThread());
++  if (mSandbox != SandboxingKind::REI_ARTI || !mArtiInitialized ||
++      !IsUtilitySandboxEnabled(mSandbox) || mArtiBusy || mArtiClosed ||
++      !aOwner || (aStart ? mArtiOwner != 0 : mArtiOwner != aOwner)) {
++    return IPC_FAIL(this, "Invalid Arti transition");
++  }
++  mArtiOwner = aOwner;
++  mArtiBusy = true;
++  using Work = MozPromise<uint8_t, nsresult, true>;
++  auto target = NS_CreateBackgroundTaskQueue("ReiArti");
++  InvokeAsync(target, __func__, [aOwner, aStart]() -> RefPtr<Work> {
++    return Work::CreateAndResolve(rei_arti_transition(aOwner, aStart), __func__);
++  })->Then(GetCurrentSerialEventTarget(), __func__,
++      [self = RefPtr{this}, resolve = std::move(aResolve)](
++          Work::ResolveOrRejectValue&& aResult) mutable {
++        self->mArtiBusy = false;
++        const uint8_t state = aResult.IsResolve() ? aResult.ResolveValue() : 0;
++        self->mArtiClosed = state != 1;
++        if (self->CanSend()) {
++          resolve(state);
++        }
++      });
++  return IPC_OK();
++}
++
+
+ using namespace layers;
+
+@@ -202,6 +234,9 @@
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::RecvInit", IPC,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
++#if defined(MOZ_SANDBOX) && (defined(XP_WIN) || defined(XP_MACOSX) || (defined(XP_LINUX) && !defined(ANDROID)))
++  mArtiInitialized = mSandbox == SandboxingKind::REI_ARTI;
++#endif
+   return IPC_OK();
+ }
+
+@@ -237,6 +272,9 @@
+ #if defined(NIGHTLY_BUILD) && !defined(MOZ_NO_SMART_CARDS)
+ IPCResult UtilityProcessChild::RecvStartPKCS11ModuleService(
+     Endpoint<PPKCS11ModuleChild>&& aEndpoint, nsCString&& aProfilePath) {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return IPC_FAIL(this, "Dedicated Arti process");
++  }
+   auto child = MakeRefPtr<psm::PKCS11ModuleChild>();
+   if (!child ||
+       NS_FAILED(child->Start(std::move(aEndpoint), std::move(aProfilePath)))) {
+@@ -283,6 +321,9 @@
+ mozilla::ipc::IPCResult UtilityProcessChild::RecvStartUtilityMediaService(
+     Endpoint<PUtilityMediaServiceParent>&& aEndpoint,
+     nsTArray<gfx::GfxVarUpdate>&& aUpdates) {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return IPC_FAIL(this, "Dedicated Arti process");
++  }
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::RecvStartUtilityMediaService", MEDIA,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
+@@ -298,6 +339,9 @@
+
+ mozilla::ipc::IPCResult UtilityProcessChild::RecvStartJSOracleService(
+     Endpoint<PJSOracleChild>&& aEndpoint) {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return IPC_FAIL(this, "Dedicated Arti process");
++  }
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::RecvStartJSOracleService", JS,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
+@@ -313,6 +357,9 @@
+ #ifndef ANDROID
+ already_AddRefed<hwinference::PHWInferenceChild>
+ UtilityProcessChild::AllocPHWInferenceChild() {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return nullptr;
++  }
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::AllocPHWInferenceChild", OTHER,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
+@@ -325,6 +372,9 @@
+ #if defined(XP_WIN)
+ mozilla::ipc::IPCResult UtilityProcessChild::RecvStartWindowsUtilsService(
+     Endpoint<dom::PWindowsUtilsChild>&& aEndpoint) {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return IPC_FAIL(this, "Dedicated Arti process");
++  }
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::RecvStartWindowsUtilsService", OTHER,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
+@@ -340,6 +390,9 @@
+
+ mozilla::ipc::IPCResult UtilityProcessChild::RecvStartWinFileDialogService(
+     Endpoint<widget::filedialog::PWinFileDialogChild>&& aEndpoint) {
++  if (mSandbox == SandboxingKind::REI_ARTI) {
++    return IPC_FAIL(this, "Dedicated Arti process");
++  }
+   PROFILER_MARKER_UNTYPED(
+       "UtilityProcessChild::RecvStartWinFileDialogService", OTHER,
+       MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
+diff --git a/ipc/glue/UtilityProcessManager.cpp b/ipc/glue/UtilityProcessManager.cpp
+--- a/ipc/glue/UtilityProcessManager.cpp
++++ b/ipc/glue/UtilityProcessManager.cpp
+@@ -271,7 +271,7 @@
+
+   MOZ_ASSERT(NS_IsMainThread());
+
+-  if (IsShutdown()) {
++  if (IsShutdown() || aSandbox == SandboxingKind::REI_ARTI) {
+     NS_WARNING("Reject early LaunchProcess() for Shutdown");
+     return RetPromise::CreateAndReject(
+         LaunchError("UPM::LaunchProcess(): IsShutdown()"), __func__);
+@@ -301,7 +301,7 @@
+
+   MOZ_ASSERT(NS_IsMainThread());
+
+-  if (IsShutdown()) {
++  if (IsShutdown() || (aSandbox == SandboxingKind::REI_ARTI && !IsUtilitySandboxEnabled(aSandbox))) {
+     NS_WARNING("Reject early LaunchIndependentProcess() for Shutdown");
+     return nullptr;
+   }
+diff --git a/toolkit/library/rust/shared/Cargo.toml b/toolkit/library/rust/shared/Cargo.toml
+--- a/toolkit/library/rust/shared/Cargo.toml
++++ b/toolkit/library/rust/shared/Cargo.toml
+@@ -8,6 +8,7 @@
+ description = "Shared Rust code for libxul"
+
+ [dependencies]
++rei_arti = { path = "../../../../ipc/rei_arti" }
+ moz_asserts = "0.1"
+ mozglue-static = { path = "../../../../mozglue/static/rust" }
+ geckoservo = { path = "../../../../servo/ports/geckolib" }
+diff --git a/toolkit/library/rust/shared/lib.rs b/toolkit/library/rust/shared/lib.rs
+--- a/toolkit/library/rust/shared/lib.rs
++++ b/toolkit/library/rust/shared/lib.rs
+@@ -3,6 +3,7 @@
+ // file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+ extern crate geckoservo;
++extern crate rei_arti;
+
+ extern crate abridged_certs;
+ extern crate app_collator_glue;
+diff --git a/ipc/glue/test/gtest/TestUtilityProcess.cpp b/ipc/glue/test/gtest/TestUtilityProcess.cpp
+--- a/ipc/glue/test/gtest/TestUtilityProcess.cpp
++++ b/ipc/glue/test/gtest/TestUtilityProcess.cpp
+@@ -58,6 +58,7 @@
+   // Launch all kinds
+   for (kind_t i = 0; i < SandboxingKind::COUNT; ++i) {
+     auto kind = static_cast<SandboxingKind>(i);
++    if (kind == SandboxingKind::REI_ARTI) continue;
+     auto res = WaitFor(manager->LaunchProcess(kind));
+     ASSERT_TRUE(res.isOk())
+     << "First launch LaunchError: " << res.inspectErr().FunctionName() << ", "
+@@ -68,6 +69,7 @@
+   std::array<base::ProcessId, SandboxingKind::COUNT> pids{};
+   for (kind_t i = 0; i < SandboxingKind::COUNT; ++i) {
+     auto kind = static_cast<SandboxingKind>(i);
++    if (kind == SandboxingKind::REI_ARTI) continue;
+     auto utilityPid = manager->ProcessPid(kind);
+     ASSERT_TRUE(utilityPid.isSome())
+     << "No PID for kind " << kind;
+@@ -82,6 +84,7 @@
+   // Re-launching should resolve immediately with process identifiers unchanged
+   for (kind_t i = 0; i < SandboxingKind::COUNT; ++i) {
+     auto kind = static_cast<SandboxingKind>(i);
++    if (kind == SandboxingKind::REI_ARTI) continue;
+     auto res = WaitFor(manager->LaunchProcess(kind));
+     ASSERT_TRUE(res.isOk())
+     << "Second launch LaunchError: " << res.inspectErr().FunctionName() << ", "
+@@ -98,6 +101,7 @@
+   // After being individually shut down, a process is no longer referenced
+   for (kind_t i = 0; i < SandboxingKind::COUNT; ++i) {
+     auto kind = static_cast<SandboxingKind>(i);
++    if (kind == SandboxingKind::REI_ARTI) continue;
+     manager->CleanShutdown(kind);
+     ASSERT_TRUE(manager->ProcessPid(kind).isNothing());
+   }
+@@ -221,3 +225,27 @@
+   ASSERT_DEATH_IF_SUPPORTED(LoadLibraryCrash_Test(), "");
+ }
+ #endif  // defined(XP_WIN)
++
++#if defined(MOZ_SANDBOX) && !defined(ANDROID)
++TEST_F(TestUtilityProcess, ReiArtiIndependentLifecycle) {
++  auto manager = UtilityProcessManager::GetSingleton();
++  ASSERT_TRUE(manager);
++  EXPECT_TRUE(WaitFor(manager->LaunchProcess(SandboxingKind::REI_ARTI)).isErr());
++  for (uint64_t owner = 1; owner <= 5; ++owner) {
++    RefPtr<UtilityProcessKeepAlive> lease =
++        manager->LaunchIndependentProcess(SandboxingKind::REI_ARTI);
++    ASSERT_TRUE(lease);
++    ASSERT_TRUE(WaitFor(lease->GetLaunchPromise()).isOk());
++    auto actor = lease->GetProcessParent();
++    ASSERT_TRUE(actor);
++    ASSERT_NE(actor->OtherPid(), base::GetCurrentProcId());
++    auto start = WaitFor(actor->SendArtiTransition(owner, true));
++    ASSERT_TRUE(start.isOk());
++    ASSERT_EQ(start.unwrap(), 1);
++    auto stop = WaitFor(actor->SendArtiTransition(owner, false));
++    ASSERT_TRUE(stop.isOk());
++    ASSERT_EQ(stop.unwrap(), 2);
++    lease = nullptr;
++  }
++}
++#endif
