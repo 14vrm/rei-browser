@@ -85,6 +85,27 @@ pub extern "C" fn rei_arti_transition(id: u64, start: u8) -> u8 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Invoked explicitly by tools/benchmarks/memory/arti.py in a fresh test
+    // process. Fixed quiet intervals keep sampling out of transition timings.
+    #[test]
+    #[ignore]
+    fn measure_offline() {
+        use std::time::{Duration, Instant};
+        let quiet = || std::thread::sleep(Duration::from_secs(3));
+        println!("ARTI baseline");
+        quiet();
+        for id in 1..=5 {
+            let start = Instant::now();
+            assert_eq!(rei_arti_transition(id, 1), 1);
+            println!("ARTI idle {}", start.elapsed().as_micros());
+            quiet();
+            let stop = Instant::now();
+            assert_eq!(rei_arti_transition(id, 0), 2);
+            println!("ARTI closed {}", stop.elapsed().as_micros());
+            quiet();
+        }
+    }
+
     #[test]
     fn reject_stale_owner_and_recover_storage() {
         assert_eq!(rei_arti_transition(0, 1), 0);
