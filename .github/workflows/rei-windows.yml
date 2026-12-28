@@ -2,6 +2,16 @@ name: Rei Browser Windows x64
 on:
   workflow_dispatch:
     inputs:
+      build_profile:
+        description: Compiler profile (both produce optimized b6 packages)
+        type: choice
+        options: [development, release]
+        default: development
+      lto:
+        description: Release benchmark only (choose off for development)
+        type: choice
+        options: ['off', thin, full]
+        default: 'off'
       upload_test_build:
         description: Upload unencrypted test files visible to others on this public repository
         type: boolean
@@ -15,10 +25,17 @@ jobs:
     env:
       SURFER_COMPAT: x86_64
       CARGO_INCREMENTAL: "0"
-      ZEN_DISABLE_LTO: "1"
-      ZEN_GA_DISABLE_PGO: "1"
+      REI_BUILD_PROFILE: ${{ inputs.build_profile }}
+      REI_LTO: ${{ inputs.lto }}
+      REI_CACHE: required
+      SCCACHE_GHA_ENABLED: "true"
       ZEN_RELEASE_BRANCH: release
     steps:
+      - name: Validate compiler options
+        if: inputs.build_profile == 'development' && inputs.lto != 'off'
+        run: |
+          echo "::error::Choose release for ThinLTO or full LTO benchmarks"
+          exit 1
       - uses: jlumbroso/free-disk-space@cf1e78c50ca91e757bab3edc229027eebfc07871 # main
         with:
           tool-cache: false
@@ -149,11 +166,18 @@ jobs:
       - name: Build language packs
         run: sh scripts/download-language-packs.sh
 
+      - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+        with:
+          version: v0.23.0
       - name: Compile and package Rei Browser
         run: |
           export SURFER_PLATFORM=win32 ZEN_CROSS_COMPILING=1 ZEN_RELEASE=1
           df -h .
+          started=$(date +%s)
           npm run build
+          elapsed=$(( $(date +%s) - started ))
+          echo "Compiler profile $REI_BUILD_PROFILE, LTO $REI_LTO, build time $elapsed seconds, revision $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          sccache --show-stats >> "$GITHUB_STEP_SUMMARY"
           npm run package
           mv dist/*.en-US.win64.zip rei-b6-win64.zip
           python3 scripts/verify-rei.py rei-b6-win64.zip

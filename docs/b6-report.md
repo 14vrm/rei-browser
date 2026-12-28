@@ -76,6 +76,18 @@ The initial builds at d9c89a9 stopped because the renamed library files sorted b
 
 ## Maintaining the b6 build
 
+### Compiler profiles
+
+Choose **development** (default) or **release** in the Windows, Linux or macOS build workflow. Both retain b6 branding, standard compiler optimization and the same privacy settings. Hosted builds start with a clean checkout, so both use sccache across runs and skip Cargo's local incremental graph. Each job records the revision, profile, LTO choice, build time and compiler cache statistics. These figures exclude bootstrap and packaging.
+
+For local development, keep the existing object directory between builds. Set `REI_BUILD_PROFILE=development` and run `npm run build` with Surfer in dev or release mode. Cargo incremental compilation is enabled locally. Install sccache on PATH for C/C++ caching, or use ccache as a fallback. Set `REI_CACHE=off` to measure a cold build without the compiler wrapper. Use a clean object directory when changing profiles or toolchains.
+
+For release experiments set `REI_BUILD_PROFILE=release`. Cargo incremental compilation is disabled. Compare `REI_LTO=off`, `thin` and `full` separately at the same revision and target. Record clean build time, peak linker memory, package size and repeated startup, browsing and JavaScript results. Keep cache state and workloads matched. The default stays off until results justify a change. Development rejects LTO.
+
+PGO is a local release experiment. Use `REI_PGO=generate` for instrumentation. Train on the target platform and verify the merged profile with the matching LLVM tools. Validate the training workload, jar log, revision and target before setting `REI_PGO_DIR` to the absolute directory holding `merged.profdata` and `en-US.log`, `REI_PGO_VALIDATED=1` and `REI_PGO=use`. The flag is a maintainer acknowledgement. The build checks file presence and size only. Both stages omit compiler caching. Hosted builds leave PGO off.
+
+### Maintenance checks
+
 The native measurements above predate the dependency and workflow updates. The Windows, Linux and macOS workflows now default to uploading unencrypted beta artifacts for seven days. These files are public. Disable the upload input for builds that should stay off the artifact page.
 
 Every push and pull request runs **Compile readiness**. It validates the Firefox source lock, tests, generated files, Python and npm dependencies, TypeScript and the locked Rust helper. It then checks the Mozilla archive against the pinned SHA-512, imports Rei's patches and generates the Linux Gecko build configuration and backend. Passing this check still leaves compilation, packaging and browser tests on each platform. CodeQL runs separately on main, pull requests targeting main and a weekly schedule.

@@ -13,8 +13,7 @@ jobs:
     env:
       SURFER_COMPAT: x86_64
       SURFER_PLATFORM: linux
-      ZEN_DISABLE_LTO: "1"
-      ZEN_GA_DISABLE_PGO: "1"
+      REI_BUILD_PROFILE: release
       ZEN_RELEASE_BRANCH: release
       CARGO_INCREMENTAL: "0"
     steps:
@@ -27,6 +26,7 @@ jobs:
       - name: Check source lock, browser tests and generated resources
         run: |
           set -euo pipefail
+          bash scripts/test-build-profiles.sh
           python3 scripts/firefox_source.py check
           python3 -m pip install --only-binary=:all: --ignore-installed --target "$RUNNER_TEMP/rei-python" -r requirements.txt
           python3 -m unittest discover -s scripts -p 'test_firefox_source.py'
@@ -64,9 +64,13 @@ jobs:
           node scripts/check-tracking-lists.mjs
           node scripts/check-gecko-memory.mjs
           node scripts/check-settings-worker.mjs
+      - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
+        with:
+          version: v0.23.0
       - name: Generate release configuration and check Gecko build backend
         env:
           ZEN_RELEASE: "1"
+          REI_CACHE: required
         run: |
           set -euo pipefail
           npm run bootstrap

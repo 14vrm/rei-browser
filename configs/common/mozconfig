@@ -26,15 +26,75 @@ export MOZ_INCLUDE_SOURCE_INFO=1
 
 ac_add_options --enable-application=browser
 
-if test "$SCCACHE_GHA_ENABLED" = "true"; then
-  if test -x "$(command -v sccache)"; then
-    ac_add_options --with-ccache=sccache
-  elif test -f "$HOME/.mozbuild/sccache/sccache"; then
-    ac_add_options --with-ccache="$HOME"/.mozbuild/sccache/sccache
-  fi
+# Surfer appends its own branding and build mode. Keep packaging independent
+# from optimization choices so both profiles can produce installable betas.
+if test -z "$REI_BUILD_PROFILE"; then
+  REI_BUILD_PROFILE=development
+  if test "$ZEN_RELEASE"; then REI_BUILD_PROFILE=release; fi
+fi
+test -n "$REI_LTO" || REI_LTO=off
+test -n "$REI_PGO" || REI_PGO=off
 
-  mk_add_options 'export RUSTC_WRAPPER=sccache'
-  mk_add_options 'export CCACHE_CPP2=yes'
+case "$REI_BUILD_PROFILE" in
+  development)
+    if test "$REI_LTO:$REI_PGO" != off:off; then
+      echo "LTO and PGO experiments require REI_BUILD_PROFILE=release" >&2
+      exit 1
+    fi
+    # Hosted runners never reuse Cargo's per-checkout incremental graph.
+    if test "$GITHUB_ACTIONS" = true; then
+      export CARGO_INCREMENTAL=0
+    else
+      export CARGO_INCREMENTAL=1
+    fi
+    ;;
+  release)
+    export ZEN_RELEASE=1
+    export CARGO_INCREMENTAL=0
+    ;;
+  *) echo "Invalid REI_BUILD_PROFILE" >&2; exit 1 ;;
+esac
+mk_add_options "export CARGO_INCREMENTAL=$CARGO_INCREMENTAL"
+ac_add_options --enable-optimize
+
+case "$REI_LTO" in
+  off) ac_add_options --disable-lto ;;
+  thin|full) ac_add_options --enable-lto=cross,"$REI_LTO" ;;
+  *) echo "Invalid REI_LTO" >&2; exit 1 ;;
+esac
+
+case "$REI_PGO" in
+  off) ;;
+  generate)
+    mk_add_options "export MOZ_AUTOMATION_PACKAGE_GENERATED_SOURCES=0"
+    ac_add_options --enable-profile-generate=cross
+    ;;
+  use)
+    if test "$REI_PGO_VALIDATED" != 1 || test -z "$REI_PGO_DIR" ||
+       ! test -s "$REI_PGO_DIR/merged.profdata" || ! test -s "$REI_PGO_DIR/en-US.log"; then
+      echo "PGO use requires validated profile data and a jar log" >&2
+      exit 1
+    fi
+    ac_add_options --enable-profile-use=cross
+    ac_add_options --with-pgo-profile-path="$REI_PGO_DIR/merged.profdata"
+    ac_add_options --with-pgo-jarlog="$REI_PGO_DIR/en-US.log"
+    ;;
+  *) echo "Invalid REI_PGO" >&2; exit 1 ;;
+esac
+
+# Instrumented and profile-use builds must not reuse unprofiled objects.
+if test "$REI_PGO" = off && test "$REI_CACHE" != off; then
+  if command -v sccache >/dev/null 2>&1; then
+    ac_add_options --with-ccache=sccache
+    if test "$CARGO_INCREMENTAL" = 0; then
+      mk_add_options 'export RUSTC_WRAPPER=sccache'
+    fi
+  elif test "$REI_CACHE" = required; then
+    echo "Expected sccache on PATH" >&2
+    exit 1
+  elif command -v ccache >/dev/null 2>&1; then
+    ac_add_options --with-ccache=ccache
+  fi
 fi
 
 # add API keys if it exists on a file
@@ -62,8 +122,6 @@ if test "$ZEN_RELEASE"; then
     ac_add_options --enable-bootstrap=-sccache
   fi
 
-  ac_add_options --enable-optimize
-
   ac_add_options --enable-release
   ac_add_options --disable-debug
   ac_add_options --disable-debug-symbols
@@ -74,13 +132,6 @@ if test "$ZEN_RELEASE"; then
 
   ac_add_options --disable-geckodriver
   ac_add_options --disable-rust-tests
-
-  if test "$ZEN_DISABLE_LTO"; then
-    ac_add_options --disable-lto
-  else
-    export MOZ_LTO=cross,thin
-    ac_add_options --enable-lto=cross,thin
-  fi
 
   mk_add_options MOZILLA_OFFICIAL=1
   MOZILLA_OFFICIAL=1

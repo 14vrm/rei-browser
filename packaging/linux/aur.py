@@ -59,7 +59,7 @@ conflicts=('rei-browser')
 build() {
   cd "$srcdir/rei-$pkgver"
   export SURFER_COMPAT=x86_64 SURFER_PLATFORM=linux ZEN_RELEASE_BRANCH=release
-  export ZEN_RELEASE=1 ZEN_DISABLE_LTO=1 ZEN_GA_DISABLE_PGO=1 CARGO_INCREMENTAL=0
+  export ZEN_RELEASE=1 REI_BUILD_PROFILE=release REI_LTO=off REI_PGO=off CARGO_INCREMENTAL=0
   export RUSTUP_HOME="$srcdir/rustup" CARGO_HOME="$srcdir/cargo" MOZBUILD_STATE_PATH="$srcdir/mozbuild"
   npm ci
   npm run surfer -- ci --brand release --display-version "$pkgver"

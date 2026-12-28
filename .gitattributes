@@ -8,6 +8,8 @@
 src/rei/tests/** linguist-language=C++
 
 *.patch text eol=lf
+scripts/test-build-profiles.sh text eol=lf
+configs/*/mozconfig text eol=lf
 
 packaging/linux/** text eol=lf
 build/AppDir/AppRun text eol=lf
