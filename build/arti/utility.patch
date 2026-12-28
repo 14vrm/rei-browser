@@ -89,7 +89,7 @@ diff --git a/ipc/glue/UtilityProcessChild.h b/ipc/glue/UtilityProcessChild.h
 diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
 --- a/ipc/glue/UtilityProcessChild.cpp
 +++ b/ipc/glue/UtilityProcessChild.cpp
-@@ -52,7 +52,39 @@
+@@ -52,7 +52,45 @@
  void Set(mozilla::Telemetry::ScalarID aId, uint32_t aValue);
  }
 
@@ -110,7 +110,13 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
 +  mArtiOwner = aOwner;
 +  mArtiBusy = true;
 +  using Work = MozPromise<uint8_t, nsresult, true>;
-+  auto target = NS_CreateBackgroundTaskQueue("ReiArti");
++  nsCOMPtr<nsISerialEventTarget> target;
++  if (NS_FAILED(NS_CreateBackgroundTaskQueue("ReiArti", getter_AddRefs(target)))) {
++    mArtiBusy = false;
++    mArtiClosed = true;
++    aResolve(0);
++    return IPC_OK();
++  }
 +  InvokeAsync(target, __func__, [aOwner, aStart]() -> RefPtr<Work> {
 +    return Work::CreateAndResolve(rei_arti_transition(aOwner, aStart), __func__);
 +  })->Then(GetCurrentSerialEventTarget(), __func__,
@@ -129,7 +135,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
 
  using namespace layers;
 
-@@ -202,6 +234,9 @@
+@@ -202,6 +240,9 @@
    PROFILER_MARKER_UNTYPED(
        "UtilityProcessChild::RecvInit", IPC,
        MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
@@ -139,7 +145,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    return IPC_OK();
  }
 
-@@ -237,6 +272,9 @@
+@@ -237,6 +278,9 @@
  #if defined(NIGHTLY_BUILD) && !defined(MOZ_NO_SMART_CARDS)
  IPCResult UtilityProcessChild::RecvStartPKCS11ModuleService(
      Endpoint<PPKCS11ModuleChild>&& aEndpoint, nsCString&& aProfilePath) {
@@ -149,7 +155,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    auto child = MakeRefPtr<psm::PKCS11ModuleChild>();
    if (!child ||
        NS_FAILED(child->Start(std::move(aEndpoint), std::move(aProfilePath)))) {
-@@ -283,6 +321,9 @@
+@@ -283,6 +327,9 @@
  mozilla::ipc::IPCResult UtilityProcessChild::RecvStartUtilityMediaService(
      Endpoint<PUtilityMediaServiceParent>&& aEndpoint,
      nsTArray<gfx::GfxVarUpdate>&& aUpdates) {
@@ -159,7 +165,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    PROFILER_MARKER_UNTYPED(
        "UtilityProcessChild::RecvStartUtilityMediaService", MEDIA,
        MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
-@@ -298,6 +339,9 @@
+@@ -298,6 +345,9 @@
 
  mozilla::ipc::IPCResult UtilityProcessChild::RecvStartJSOracleService(
      Endpoint<PJSOracleChild>&& aEndpoint) {
@@ -169,7 +175,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    PROFILER_MARKER_UNTYPED(
        "UtilityProcessChild::RecvStartJSOracleService", JS,
        MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
-@@ -313,6 +357,9 @@
+@@ -313,6 +363,9 @@
  #ifndef ANDROID
  already_AddRefed<hwinference::PHWInferenceChild>
  UtilityProcessChild::AllocPHWInferenceChild() {
@@ -179,7 +185,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    PROFILER_MARKER_UNTYPED(
        "UtilityProcessChild::AllocPHWInferenceChild", OTHER,
        MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
-@@ -325,6 +372,9 @@
+@@ -325,6 +378,9 @@
  #if defined(XP_WIN)
  mozilla::ipc::IPCResult UtilityProcessChild::RecvStartWindowsUtilsService(
      Endpoint<dom::PWindowsUtilsChild>&& aEndpoint) {
@@ -189,7 +195,7 @@ diff --git a/ipc/glue/UtilityProcessChild.cpp b/ipc/glue/UtilityProcessChild.cpp
    PROFILER_MARKER_UNTYPED(
        "UtilityProcessChild::RecvStartWindowsUtilsService", OTHER,
        MarkerOptions(MarkerTiming::IntervalUntilNowFrom(mChildStartTime)));
-@@ -340,6 +390,9 @@
+@@ -340,6 +396,9 @@
 
  mozilla::ipc::IPCResult UtilityProcessChild::RecvStartWinFileDialogService(
      Endpoint<widget::filedialog::PWinFileDialogChild>&& aEndpoint) {
@@ -220,6 +226,63 @@ diff --git a/ipc/glue/UtilityProcessManager.cpp b/ipc/glue/UtilityProcessManager
      NS_WARNING("Reject early LaunchIndependentProcess() for Shutdown");
      return nullptr;
    }
+@@ -894,4 +894,56 @@
+   return mProcess->mProcessParent;
+ }
+
++
++RefPtr<ReiArtiSession::Result> ReiArtiSession::Fail() {
++  mState = State::Failed;
++  mLease = nullptr;
++  return Result::CreateAndReject(NS_ERROR_FAILURE, __func__);
++}
++
++RefPtr<ReiArtiSession::Result> ReiArtiSession::Start() {
++  MOZ_ASSERT(NS_IsMainThread());
++  if (mState != State::Fresh || !mOwner) {
++    return Result::CreateAndReject(NS_ERROR_INVALID_ARG, __func__);
++  }
++  auto manager = UtilityProcessManager::GetSingleton();
++  if (!manager) return Fail();
++  mLease = manager->LaunchIndependentProcess(SandboxingKind::REI_ARTI);
++  if (!mLease) return Fail();
++  mState = State::Starting;
++  return mLease->GetLaunchPromise()->Then(
++      GetCurrentSerialEventTarget(), __func__,
++      [self = RefPtr{this}](const auto& aLaunch) -> RefPtr<Result> {
++        if (aLaunch.IsReject()) return self->Fail();
++        return self->Transition(true);
++      });
++}
++
++RefPtr<ReiArtiSession::Result> ReiArtiSession::Stop() {
++  MOZ_ASSERT(NS_IsMainThread());
++  if (GetState() == State::Failed) return Fail();
++  if (mState != State::Offline) {
++    return Result::CreateAndReject(NS_ERROR_NOT_AVAILABLE, __func__);
++  }
++  mState = State::Stopping;
++  return Transition(false);
++}
++
++RefPtr<ReiArtiSession::Result> ReiArtiSession::Transition(bool aStart) {
++  if (!mLease) return Fail();
++  auto actor = mLease->GetProcessParent();
++  if (!actor || !actor->CanSend()) return Fail();
++  return actor->SendArtiTransition(mOwner, aStart)->Then(
++      GetCurrentSerialEventTarget(), __func__,
++      [self = RefPtr{this}, aStart](const auto& aReply) -> RefPtr<Result> {
++        if (aReply.IsReject() || aReply.ResolveValue() != (aStart ? 1 : 2) ||
++            !self->mLease || !self->mLease->IsAlive()) {
++          return self->Fail();
++        }
++        self->mState = aStart ? State::Offline : State::Closed;
++        if (!aStart) self->mLease = nullptr;
++        return Result::CreateAndResolve(true, __func__);
++      });
++}
++
+ }  // namespace mozilla::ipc
 diff --git a/toolkit/library/rust/shared/Cargo.toml b/toolkit/library/rust/shared/Cargo.toml
 --- a/toolkit/library/rust/shared/Cargo.toml
 +++ b/toolkit/library/rust/shared/Cargo.toml
@@ -277,7 +340,7 @@ diff --git a/ipc/glue/test/gtest/TestUtilityProcess.cpp b/ipc/glue/test/gtest/Te
      manager->CleanShutdown(kind);
      ASSERT_TRUE(manager->ProcessPid(kind).isNothing());
    }
-@@ -221,3 +225,27 @@
+@@ -221,3 +225,37 @@
    ASSERT_DEATH_IF_SUPPORTED(LoadLibraryCrash_Test(), "");
  }
  #endif  // defined(XP_WIN)
@@ -288,6 +351,16 @@ diff --git a/ipc/glue/test/gtest/TestUtilityProcess.cpp b/ipc/glue/test/gtest/Te
 +  ASSERT_TRUE(manager);
 +  EXPECT_TRUE(WaitFor(manager->LaunchProcess(SandboxingKind::REI_ARTI)).isErr());
 +  for (uint64_t owner = 1; owner <= 5; ++owner) {
++    auto session = MakeRefPtr<ReiArtiSession>(owner);
++    ASSERT_TRUE(WaitFor(session->Start()).isOk());
++    ASSERT_EQ(session->GetState(), ReiArtiSession::State::Offline);
++    ASSERT_TRUE(WaitFor(session->Start()).isErr());
++    ASSERT_TRUE(WaitFor(session->Stop()).isOk());
++    ASSERT_EQ(session->GetState(), ReiArtiSession::State::Closed);
++    ASSERT_TRUE(WaitFor(session->Stop()).isErr());
++  }
++  {
++    constexpr uint64_t owner = 6;
 +    RefPtr<UtilityProcessKeepAlive> lease =
 +        manager->LaunchIndependentProcess(SandboxingKind::REI_ARTI);
 +    ASSERT_TRUE(lease);
@@ -305,3 +378,41 @@ diff --git a/ipc/glue/test/gtest/TestUtilityProcess.cpp b/ipc/glue/test/gtest/Te
 +  }
 +}
 +#endif
+diff --git a/ipc/glue/UtilityProcessManager.h b/ipc/glue/UtilityProcessManager.h
+--- a/ipc/glue/UtilityProcessManager.h
++++ b/ipc/glue/UtilityProcessManager.h
+@@ -313,6 +313,34 @@
+   const RefPtr<UtilityProcessManager::ProcessFields> mProcess;
+ };
+
++
++// Main-thread session lease. Each instance owns one independent actor and can
++// be used once. UI consumers must treat all states as unavailable for traffic.
++class ReiArtiSession final {
++ public:
++  NS_INLINE_DECL_REFCOUNTING(ReiArtiSession)
++  enum class State { Fresh, Starting, Offline, Stopping, Closed, Failed };
++  using Result = MozPromise<bool, nsresult, true>;
++
++  explicit ReiArtiSession(uint64_t aOwner) : mOwner(aOwner) {}
++  State GetState() const {
++    MOZ_ASSERT(NS_IsMainThread());
++    if (mLease && !mLease->IsAlive()) return State::Failed;
++    return mState;
++  }
++
++  RefPtr<Result> Start();
++  RefPtr<Result> Stop();
++
++ private:
++  ~ReiArtiSession() = default;
++  RefPtr<Result> Fail();
++  RefPtr<Result> Transition(bool aStart);
++  const uint64_t mOwner;
++  State mState = State::Fresh;
++  RefPtr<UtilityProcessKeepAlive> mLease;
++};
++
+ }  // namespace ipc
+
+ }  // namespace mozilla
