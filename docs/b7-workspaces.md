@@ -31,3 +31,9 @@ No separate hibernation database or second scheduler is introduced. Active and p
 Native restore uses an internal SessionStore event also used by split view. Recheck it on Gecko updates. Metadata counts are local to a window. Existing b6 safety checks remain the first line of protection for edits, media, dialogs and other active work. Full restoration of arbitrary page state, crashes during synchronization, session startup with many workspaces and cross-window races need browser-level validation.
 
 [Floorp workspace sync](https://github.com/Floorp-Projects/Floorp/blob/383b47fe0d907e559cf509424dce78be121adee4/browser-features/modules/modules/workspaces/FloorpWorkspacesSync.sys.mts) also filters private windows and avoids duplicate providers. [Sidebery](https://github.com/mbnuqw/sidebery/tree/042f38b7753992114c3c692d5b9f43e7353879fc) handles restoration and discarded state separately. Rei keeps native session ownership instead of maintaining an extension-style copy of tab history.
+
+## Visual verification
+
+Use a new directory and a disposable profile via the capture tool. The optional flag exercises a fully unloaded workspace, selective return and full restoration. It also captures Performance in both color schemes and the actual host About dialog. The original overlay uses a b6 host, so its About dialog cannot verify b7.
+
+    python tools/benchmarks/memory/capture.py EXE OUT --workspaces
