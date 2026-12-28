@@ -10,7 +10,9 @@ updates:
       npm-compatible:
         update-types: [minor, patch]
   - package-ecosystem: cargo
-    directory: /tools/ffprefs
+    directories:
+      - /tools/ffprefs
+      - /src/ipc/rei_arti
     schedule:
       interval: weekly
   - package-ecosystem: pip
