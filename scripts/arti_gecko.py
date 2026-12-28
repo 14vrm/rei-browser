@@ -4,8 +4,8 @@ import hashlib
 from pathlib import Path
 import shutil
 import subprocess
-import tempfile
 import sys
+import tempfile
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,10 +66,18 @@ def check(tree, stage=False):
     for rel in ("Cargo.toml", "src/lib.rs"):
         if (tree / CRATE / rel).read_text(encoding="utf8") != (manifest / rel).read_text(encoding="utf8"):
             raise ValueError("Reimport Rei before staging Arti")
+    if (tree / ".git").exists():
+        dirty = subprocess.check_output(
+            ["git", "status", "--porcelain", "--", "third_party/rust", ".cargo"], cwd=tree
+        )
+        if dirty:
+            raise ValueError("Use a disposable engine with clean vendor directories")
     subprocess.run(apply, cwd=tree, check=True)
     verify_lock(tree)
-    # Use Mozilla's license, duplication and vendoring checks. Do not bypass them.
-    subprocess.run([sys.executable, "mach", "vendor", "rust"], cwd=tree, check=True)
+    # The imported tree already contains Rei browser and utility patches.
+    # Permit those edits, keeping Mozilla's license and duplication checks.
+    subprocess.run([sys.executable, "mach", "vendor", "rust", "--ignore-modified"],
+                   cwd=tree, check=True)
     verify_lock(tree)
     resolved = registry(tree / "Cargo.lock")
     if sqlite != {p for p in resolved if p[0] == "libsqlite3-sys"}:
