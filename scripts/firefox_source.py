@@ -77,8 +77,11 @@ def propose(root, release, sha):
 
 
 def hash_file(path):
+    digest = hashlib.sha512()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha512").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def download(root, pin):
@@ -93,6 +96,8 @@ def download(root, pin):
         with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
             part = Path(tmp)/filename
             with urlopen(ARCHIVE+release+"/source/"+filename, timeout=120) as response, part.open("wb") as f:
+                if not response.geturl().startswith("https://"):
+                    raise ValueError("Refusing an insecure redirect")
                 shutil.copyfileobj(response, f, 1024*1024)
             if hash_file(part) != pin["sha512"]:
                 raise ValueError("Firefox download checksum mismatch")

@@ -1,5 +1,6 @@
 """Offline checks for the Firefox update proposal and source lock."""
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -47,6 +48,17 @@ class FirefoxUpdate(unittest.TestCase):
         path.write_bytes(b"invalid")
         with self.assertRaises(ValueError):
             source.download(self.root,pin)
+
+    def test_valid_multiblock_cache(self):
+        _, pin = source.check(self.root)
+        path = self.root/".surfer"/"engine"/("firefox-"+pin["version"]+".source.tar.xz")
+        path.parent.mkdir(parents=True)
+        data = b"a" * (1024 * 1024) + b"tail"
+        path.write_bytes(data)
+        pin["sha512"] = hashlib.sha512(data).hexdigest()
+        with patch.object(source, "urlopen") as request:
+            source.download(self.root, pin)
+            request.assert_not_called()
 
     def test_wrong_or_duplicate_hash(self):
         line = "f"*128+"  source/firefox-162.0.source.tar.xz\n"
