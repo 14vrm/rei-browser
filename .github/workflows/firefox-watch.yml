@@ -1,0 +1,65 @@
+name: Firefox release watch
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: firefox-release-watch
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main' && github.repository == '14vrm/rei-browser'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Compare Mozilla stable and security advisories
+        id: source
+        run: python3 scripts/firefox_source.py update
+      - name: Prepare reviewable version changes
+        if: steps.source.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          python3 scripts/firefox_source.py check
+          git diff --check
+          git diff -- surfer.json build/firefox-source.json README.md src/rei/welcome/rei/index.html > firefox-update.patch
+          test -s firefox-update.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.source.outputs.changed == 'true'
+        with:
+          name: firefox-update
+          path: firefox-update.patch
+          retention-days: 14
+          if-no-files-found: error
+      - name: Open a Firefox review PR
+        if: steps.source.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.REI_UPDATE_TOKEN }}
+          RELEASE: ${{ steps.source.outputs.version }}
+          KIND: ${{ steps.source.outputs.kind }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Firefox update available. Install REI_UPDATE_TOKEN to open a PR. The update patch is in the run artifacts."
+            exit 1
+          fi
+          branch="automation/firefox-$RELEASE"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --state open --json url --jq '.[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "$existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh auth setup-git
+          git config user.name "Rei update automation"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- surfer.json build/firefox-source.json README.md src/rei/welcome/rei/index.html
+          git commit -m "build: propose Firefox $RELEASE ($KIND)"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch"; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git diff --exit-code HEAD FETCH_HEAD
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --draft             --title "Firefox $RELEASE ($KIND update)"             --body "Review Mozilla's [security advisories](https://www.mozilla.org/en-US/security/known-vulnerabilities/firefox/) and [release notes](https://www.mozilla.org/firefox/$RELEASE/releasenotes/). Verify the pinned source and Compile readiness result. Resolve patch conflicts and test native builds before merging. Rei's product version is unchanged." >> "$GITHUB_STEP_SUMMARY"
