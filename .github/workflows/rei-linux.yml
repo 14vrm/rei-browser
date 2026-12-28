@@ -97,6 +97,10 @@ jobs:
           "$SCCACHE_PATH" --show-stats >> "$GITHUB_STEP_SUMMARY"
           npm run package
           mv dist/rei-*.tar.xz rei-b7-linux-x64.tar.xz
+          verify_dir=$(mktemp -d)
+          tar -xJf rei-b7-linux-x64.tar.xz -C "$verify_dir"
+          python3 scripts/verify_package.py "$verify_dir/rei"
+          echo "REI_VERIFIED_DIR=$verify_dir" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.upload_test_build
         with:
@@ -109,8 +113,7 @@ jobs:
         timeout-minutes: 24
         run: |
           set -euo pipefail
-          work=$(mktemp -d)
-          tar -xJf rei-b7-linux-x64.tar.xz -C "$work"
+          work="$REI_VERIFIED_DIR"
           exe="$work/rei/rei"
           test -x "$exe"
           git init -q "$work/pto"

@@ -5,6 +5,7 @@ import sys
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
+from verify_package import check_package
 
 config = json.loads(Path("surfer.json").read_text())
 firefox = config["version"]["version"]
@@ -14,6 +15,7 @@ with ZipFile(sys.argv[1]) as package:
         name, = [n for n in package.namelist() if n.partition("/")[2] == suffix]
         return package.read(name)
 
+    check_package(BytesIO(read("omni.ja")), BytesIO(read("browser/omni.ja")), package.namelist(), display)
     assert "rei/rei.exe" in package.namelist()
     assert not any(n.lower().endswith(("/maintenanceservice.exe", "/maintenanceservice_installer.exe"))
                    for n in package.namelist()), "Unexpected elevated updater"

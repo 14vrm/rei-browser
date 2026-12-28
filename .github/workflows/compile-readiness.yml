@@ -42,6 +42,7 @@ jobs:
           python3 scripts/firefox_source.py check
           python3 -m pip install --only-binary=:all: --ignore-installed --target "$RUNNER_TEMP/rei-python" -r requirements.txt
           python3 -m unittest discover -s scripts -p 'test_firefox_source.py'
+          python3 -m unittest discover -s scripts -p 'test_verify_package.py'
           node --test scripts/test-rei-*.mjs
           node scripts/build_tokens.mjs --check
           npm ci --no-fund
