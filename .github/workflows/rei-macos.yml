@@ -44,7 +44,7 @@ jobs:
       - name: macOS dependencies
         run: |
           test "$(uname -m)" = arm64
-          # Firefox 162 requires SDK 27.2 or newer. Do not lower this check.
+          # The Firefox base requires SDK 27.2 or newer. Do not lower this check.
           python3 - <<'PY'
           import glob, os, subprocess
           candidates = []
@@ -58,7 +58,7 @@ jobs:
                   continue
           print("Available SDKs", candidates)
           if not candidates or max(candidates)[0] < (27,2):
-              raise SystemExit("Firefox 162 requires macOS SDK 27.2+. Select a newer runner image.")
+              raise SystemExit("The Firefox base requires macOS SDK 27.2+. Select a newer runner image.")
           with open(os.environ["GITHUB_ENV"], "a") as env:
               print("DEVELOPER_DIR=" + max(candidates)[1], file=env)
           PY
@@ -69,7 +69,9 @@ jobs:
         run: npm run surfer -- ci --brand release --display-version b6
 
       - name: Download Firefox and dependencies
-        run: npm run download
+        run: |
+          python3 scripts/firefox_source.py download
+          npm run download
 
       - name: Prepare toolchain and import Rei
         run: |

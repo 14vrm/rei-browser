@@ -6,7 +6,9 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
-display = json.loads(Path("surfer.json").read_text())["brands"]["release"]["release"]["displayVersion"]
+config = json.loads(Path("surfer.json").read_text())
+firefox = config["version"]["version"]
+display = config["brands"]["release"]["release"]["displayVersion"]
 with ZipFile(sys.argv[1]) as package:
     def read(suffix):
         name, = [n for n in package.namelist() if n.partition("/")[2] == suffix]
@@ -48,5 +50,5 @@ with ZipFile(sys.argv[1]) as package:
         assert "moz-src/rei/library/ReiLibrary.mjs" in toolkit.namelist()
         constants = next(toolkit.read(n).decode() for n in toolkit.namelist() if n.endswith("/AppConstants.sys.mjs"))
         assert re.search(r'MOZ_APP_VERSION_DISPLAY:\s*"' + re.escape(display) + '"', constants)
-        assert 'ZEN_FIREFOX_VERSION: "162.0.2"' in constants
-print("Verified Rei " + display + ", Firefox 162.0.2 and the offline welcome tab")
+        assert f'ZEN_FIREFOX_VERSION: "{firefox}"' in constants
+print("Verified Rei " + display + f", Firefox {firefox} and the offline welcome tab")

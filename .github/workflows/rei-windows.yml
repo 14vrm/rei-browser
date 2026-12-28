@@ -46,7 +46,9 @@ jobs:
         run: npm run surfer -- ci --brand release --display-version b6
 
       - name: Download Firefox and dependencies
-        run: npm run download
+        run: |
+          python3 scripts/firefox_source.py download
+          npm run download
 
       - name: Prepare Windows SDK and Wine
         run: |
