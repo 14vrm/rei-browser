@@ -126,7 +126,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def launch(profile, url, prefs, **kw):
     prefs.update({"zen.welcome-screen.seen": True, "browser.shell.checkDefaultBrowser": False,
-                  "startup.homepage_welcome_url": "about:blank", "startup.homepage_welcome_url.additional": ""})
+                  "browser.aboutwelcome.enabled": False, "browser.startup.page": 0,
+                  "startup.homepage_welcome_url": "", "startup.homepage_welcome_url.additional": ""})
     (profile / "user.js").write_text("".join(
         f'user_pref("{k}", {json.dumps(v)});\n' for k, v in prefs.items()))
     return subprocess.Popen([args.exe, "-headless", "-no-remote", "-profile", profile, url],

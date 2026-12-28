@@ -19,7 +19,8 @@ def probe(exe, region=None, control=False, strict_port=None):
         p = Path(tmp)
         host = secrets.token_hex(16) + ".privacytests3.org"
         prefs = {"zen.welcome-screen.seen": True, "browser.shell.checkDefaultBrowser": False,
-                 "startup.homepage_welcome_url": "about:blank", "startup.homepage_welcome_url.additional": ""}
+                 "browser.aboutwelcome.enabled": False, "browser.startup.page": 0,
+                 "startup.homepage_welcome_url": "", "startup.homepage_welcome_url.additional": ""}
         if strict_port:
             prefs.update({"network.trr.mode": 3,
                           "network.trr.uri": f"https://127.0.0.1:{strict_port}/dns-query",
