@@ -50,15 +50,24 @@ export class ZenSettingsPerformance {
     const choice = el("space-choice");
     const rule = el("space-policy");
     const minutes = el("space-minutes");
+    const updateRule = value => {
+      const win = Services.wm.getMostRecentWindow("navigator:browser");
+      if (win && manager.workspaceStats(win).has(choice.value)) {
+        manager.setWorkspaceRule(choice.value, value);
+      }
+    };
+    window.addEventListener("focus", () => {
+      if (this.visible) this.refreshSpaces();
+    });
     choice.addEventListener("change", () => this.refreshSpaces());
     rule.addEventListener("change", () => {
-      manager.setWorkspaceRule(choice.value, rule.value === "keep" ? 0 :
+      updateRule(rule.value === "keep" ? 0 :
         rule.value === "custom" ? manager.policy.workspaceTimeout : null);
       this.refreshSpaces();
     });
     minutes.addEventListener("change", () => {
       if (minutes.value && minutes.checkValidity()) {
-        manager.setWorkspaceRule(choice.value, minutes.valueAsNumber);
+        updateRule(minutes.valueAsNumber);
       }
       this.refreshSpaces();
     });
@@ -136,7 +145,9 @@ export class ZenSettingsPerformance {
     const minutes = el("minutes");
     const win = Services.wm.getMostRecentWindow("navigator:browser");
     const spaces = win ? manager.workspaceStats(win) : new Map();
-    const id = spaces.has(choice.value) ? choice.value : win?.gZenWorkspaces?.activeWorkspace;
+    const active = win?.gZenWorkspaces?.activeWorkspace;
+    const id = spaces.has(choice.value) ? choice.value :
+      spaces.has(active) ? active : spaces.keys().next().value;
     choice.replaceChildren();
     for (const space of spaces.values()) {
       const option = document.createElementNS("http://www.w3.org/1999/xhtml", "option");

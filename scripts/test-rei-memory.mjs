@@ -202,6 +202,7 @@ test("workspace exceptions apply even to immediate batches and timeouts remain l
 test("workspace statistics use metadata only, including mixed inactive spaces", () => {
   const h=harness();
   h.win.gZenWorkspaces.getWorkspaces=()=>[{uuid:"a"},{uuid:"b"}];
+  h.win.gZenWorkspaces.isSpaceLocked=()=>false;
   Object.defineProperty(h.tab,"linkedBrowser",{get(){throw Error("materialized browser")}});
   const pending={...{getAttribute:()=>"b",hasAttribute:k=>k==="pending"}};
   h.win.gBrowser.tabs.push(pending);
@@ -211,4 +212,6 @@ test("workspace statistics use metadata only, including mixed inactive spaces", 
   assert.equal(spaces.get("b").pending,1);
   h.win.gBrowser.tabs.shift();
   assert.equal(h.m.workspaceStats(h.win).get("b").phase,"hibernated");
+  h.win.gZenWorkspaces.isSpaceLocked=id=>id==="b";
+  assert.equal(h.m.workspaceStats(h.win).has("b"),false);
 });

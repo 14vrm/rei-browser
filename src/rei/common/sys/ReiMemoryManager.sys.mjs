@@ -99,6 +99,9 @@ class MemoryManager {
       return states;
     }
     for (const { uuid, name } of spaces.getWorkspaces()) {
+      // The settings window may outlive a workspace unlock. Do not export
+      // names, membership counts or action targets across a lock boundary.
+      if (spaces.isSpaceLocked(uuid)) continue;
       states.set(uuid, { uuid, name, loaded: 0, pending: 0, restoring: false });
     }
     for (const tab of tabs(win)) {

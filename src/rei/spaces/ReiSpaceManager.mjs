@@ -1332,7 +1332,7 @@ class nsZenWorkspaces {
       document.getElementById("rei-space-" + action).addEventListener("command", () => {
         const id = this.#contextMenuData?.workspaceId || this.activeWorkspace;
         const manager = this.#memoryManager;
-        if (!manager.windows.has(document) || !this.getWorkspaceFromId(id)) return;
+        if (!manager.windows.has(document) || !this.getWorkspaceFromId(id) || this.isSpaceLocked(id)) return;
         if (action === "keep") {
           manager.setWorkspaceRule(id, manager.workspaceRules().get(id) === 0 ? null : 0);
         } else {
