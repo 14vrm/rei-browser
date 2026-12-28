@@ -323,7 +323,11 @@ rei-pressure-moderate = Moderate
 rei-pressure-high = High
 rei-pressure-critical = Critical
 rei-pressure-emergency = Emergency
-rei-perf-counts = { $open } open · { $loaded } loaded · { $pending } unloaded · { $hibernated } workspaces hibernated
+rei-perf-counts =
+    { $open } open · { $loaded } loaded · { $pending } unloaded · { $hibernated ->
+        [one] { $hibernated } workspace hibernated
+       *[other] { $hibernated } workspaces hibernated
+    }
 rei-perf-last = Last automatic unload at { $time }. Counts exclude private windows.
 rei-perf-none = No automatic unloads this session. Counts exclude private windows.
 rei-perf-result = { $count ->

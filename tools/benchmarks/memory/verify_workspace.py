@@ -8,7 +8,7 @@ from browser import Browser
 from run import fixture, guard
 
 
-def check(b, root):
+def check(b, root, observe=None):
     original = b.js(BASE + "return s.activeWorkspace")
     b.js(BASE + """
       for (let i = 0; i < 5; i++) {
@@ -36,16 +36,22 @@ def check(b, root):
     before = b.js(BASE + stats, original)
     assert before["pending"] >= 2, before
     print("before", before, flush=True)
+    if observe:
+        observe("inactive", original)
     call(b, "return m.restoreWorkspace(window,arguments[0],false)", original)
     until(lambda: b.js(BASE + """return s.activeWorkspace === arguments[0] &&
       g.selectedBrowser.contentTitle === "ready-0" """, original))
     assert b.js(BASE + stats, original)["pending"] > 0
     print("selective resume passed", flush=True)
+    if observe:
+        observe("resumed", original)
     call(b, "return m.restoreWorkspace(window,arguments[0],true)", original)
     until(lambda: b.js(BASE + """return all().filter(t =>
       !t.hasAttribute("pending") && t.linkedBrowser.contentTitle?.startsWith("ready-")).length === 6"""))
     assert b.js(BASE + stats, original)["pending"] == 0
     print("explicit restore all passed", flush=True)
+    if observe:
+        observe("restored", original)
 
 
 if __name__ == "__main__":

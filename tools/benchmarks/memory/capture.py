@@ -9,6 +9,7 @@ from browser import Browser
 p=argparse.ArgumentParser()
 p.add_argument("exe")
 p.add_argument("out",type=Path)
+p.add_argument("--workspaces", action="store_true", help="Capture native workspace controls and restoration")
 args=p.parse_args()
 args.out.mkdir(exist_ok=True,parents=True)
 settings='ChromeUtils.importESModule("resource:///modules/rei/settings/ReiSettings.sys.mjs").ZenSettings'
@@ -31,11 +32,48 @@ def capture(name,expr):
     (args.out/(name+".png")).write_bytes(base64.b64decode(image.split(",")[1]))
     print(name,flush=True)
 
+def workspace_shots():
+    from adaptive import until
+    from run import fixture
+    from verify_workspace import check
+    win = settings + ".window"
+    def observe(stage, workspace):
+        b.js(settings + ".open('performance')")
+        until(lambda: b.js("return !!" + win + "?.document.getElementById('rei-space-choice')?.options.length"))
+        b.js("const w=" + win + """;
+          const choice=w.document.getElementById('rei-space-choice');
+          choice.value=arguments[0];
+          if (!choice.value) throw Error("Workspace unavailable");
+          choice.dispatchEvent(new w.Event('change'));
+          choice.scrollIntoView({block:'center',behavior:'instant'});
+        """, workspace)
+        capture(stage, win)
+        b.js(win + ".close()")
+        until(lambda: b.js("return !" + win + " || " + win + ".closed"))
+    server, root = fixture()
+    try:
+        check(b, root, observe)
+    finally:
+        server.shutdown()
+        server.server_close()
+    b.js(settings + ".open('performance')")
+    capture("performance-light", win)
+    b.js('Services.prefs.setIntPref("ui.systemUsesDarkTheme",1)')
+    capture("performance-dark", win)
+    b.js(win + ".gZenSettingsWindow.showPane('advanced')")
+    time.sleep(1)
+    b.js(win + ".document.querySelector('[data-action=open-about]').click()")
+    capture("about", 'Services.wm.getMostRecentWindow("Browser:About")')
+
+
 with tempfile.TemporaryDirectory() as tmp:
     b=Browser(args.exe,tmp,{"ui.systemUsesDarkTheme":0},headless=True)
     try:
         print(b.identity,flush=True)
         b.js("window.resizeTo(1280,840)")
+        if args.workspaces:
+            workspace_shots()
+            raise SystemExit(0)
         capture("browser","window")
         b.js(settings+".open('advanced')")
         win=settings+".window"
