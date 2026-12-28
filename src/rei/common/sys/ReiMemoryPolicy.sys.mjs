@@ -17,6 +17,7 @@ export const DEFAULTS = Object.freeze({
   "memorySaver.showIndicators": true,
   "memorySaver.exceptions": "",
   "workspaceHibernation.enabled": true,
+  "workspaceHibernation.overrides": "{}",
   "workspaceHibernation.timeout": 20,
 });
 

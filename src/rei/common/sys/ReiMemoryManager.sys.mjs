@@ -16,7 +16,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 });
 const prefs = Services.prefs;
 const events = ["TabOpen", "TabSelect", "TabClose", "SSTabRestoring",
-  "SSTabRestored", "TabBrowserDiscarded", "rei-workspace-changed"];
+  "SSTabRestored", "TabMove", "TabBrowserDiscarded", "rei-workspace-changed"];
 const base = PREFIX + "memorySaver.";
 const workspace = PREFIX + "workspaceHibernation.";
 
@@ -65,6 +65,101 @@ class MemoryManager {
     return prefs.getBoolPref(base + "enabled", true);
   }
 
+  workspaceRules() {
+    try {
+      const rules = JSON.parse(prefs.getStringPref(workspace + "overrides", "{}"));
+      if (rules && typeof rules === "object" && !Array.isArray(rules)) {
+        return new Map(Object.entries(rules).filter(([, n]) =>
+          Number.isInteger(n) && (n === 0 || (n >= 5 && n <= 10080))));
+      }
+    } catch {}
+    return new Map();
+  }
+
+  setWorkspaceRule(id, minutes) {
+    const key = workspace + "overrides";
+    if (!id || prefs.prefIsLocked(key) || (minutes !== null &&
+        (!Number.isInteger(minutes) || (minutes !== 0 && (minutes < 5 || minutes > 10080))))) {
+      return false;
+    }
+    const rules = this.workspaceRules();
+    if (minutes === null) {
+      rules.delete(id);
+    } else {
+      rules.set(id, minutes);
+    }
+    prefs.setStringPref(key, JSON.stringify(Object.fromEntries(rules)));
+    return true;
+  }
+
+  workspaceStats(win) {
+    const spaces = win.gZenWorkspaces;
+    const states = new Map();
+    if (!this.windows.has(win.document) || win.closed || !spaces) {
+      return states;
+    }
+    for (const { uuid, name } of spaces.getWorkspaces()) {
+      states.set(uuid, { uuid, name, loaded: 0, pending: 0, restoring: false });
+    }
+    for (const tab of tabs(win)) {
+      if (tab.closing || tab.hasAttribute("zen-empty-tab")) continue;
+      const state = states.get(tab.getAttribute("zen-workspace-id"));
+      if (!state) continue;
+      if (tab.hasAttribute("pending")) state.pending++;
+      else state.loaded++;
+      state.restoring ||= !!this.activity.get(tab)?.restoring;
+    }
+    const local = this.windows.get(win.document);
+    for (const state of states.values()) {
+      state.phase = state.restoring || local.restoring === state.uuid ? "restoring" :
+        state.uuid === spaces.activeWorkspace ? "active" :
+        local.discarding === state.uuid ? "hibernating" :
+        state.pending && !state.loaded ? "hibernated" : "inactive";
+    }
+    return states;
+  }
+
+  async restoreWorkspace(win, id, all = false) {
+    const s = win.gZenWorkspaces;
+    const state = this.windows.get(win.document);
+    if (!state || !id || !s?.getWorkspaceFromId(id) || s.isSpaceLocked(id) ||
+        state.restoring || win.closed) return 0;
+    state.restoring = id;
+    this.generation++;
+    let count = 0;
+    try {
+      if (id !== s.activeWorkspace) await s.changeWorkspaceWithID(id);
+      const generation = this.generation;
+      const valid = () => !win.closed && this.windows.get(win.document) === state &&
+        generation === this.generation && s.activeWorkspace === id &&
+        !s.isChangingWorkspace && !s.isSpaceLocked(id) && !!s.getWorkspaceFromId(id);
+      if (!valid()) return 0;
+      const owned = tab => tab?.isConnected && tab.ownerDocument === win.document &&
+        !tab.closing && !tab.reiSyncSwap && tab.getAttribute("zen-workspace-id") === id &&
+        !tab.hasAttribute("zen-empty-tab");
+      const selected = s.lastSelectedWorkspaceTabs[id];
+      const members = Array.from(tabs(win)).filter(owned);
+      const first = owned(win.gBrowser.selectedTab) ? win.gBrowser.selectedTab :
+        owned(selected) ? selected : members.find(t => !t.hidden && !t.pinned);
+      if (first && first !== win.gBrowser.selectedTab) win.gBrowser.selectedTab = first;
+      if (!all) return first ? 1 : 0;
+      for (const tab of members) {
+        if (!valid()) break;
+        if (!owned(tab) || !tab.hasAttribute("pending") || tab === first) continue;
+        win.gBrowser.insertBrowser(tab);
+        if (!valid() || !owned(tab)) break;
+        // The same non-bubbling native restore hook used by ReiViewSplitter.
+        win.gBrowser.tabContainer.dispatchEvent(new win.CustomEvent("TabSplitViewActivate",
+          { detail: { tabs: [tab] } }));
+        if (++count % 3 === 0) await new Promise(resolve => setTimeout(resolve, 60));
+      }
+      return count;
+    } finally {
+      state.restoring = null;
+      this.schedule();
+    }
+  }
+
   get policy() {
     const mode = prefs.getStringPref(base + "mode", "balanced");
     return {
@@ -76,6 +171,7 @@ class MemoryManager {
       hibernate: prefs.getBoolPref(workspace + "enabled", true),
       workspaceTimeout: prefs.getIntPref(workspace + "timeout", 20),
       sites: this.sites,
+      rules: this.workspaceRules(),
     };
   }
 
@@ -212,10 +308,14 @@ class MemoryManager {
     const win = event.currentTarget;
     const tab = event.target;
     const now = this.now();
+    if (this.busy && ["TabOpen", "TabMove", "TabClose"].includes(event.type)) {
+      this.generation++;
+      this.schedule();
+    }
     if (event.type === "rei-workspace-changed") {
       const state = this.windows.get(win.document);
-      // Only retain departure times for workspaces that still own tabs.
-      const ids = new Set(Array.from(tabs(win), t => t.getAttribute("zen-workspace-id")));
+      // Prune deleted spaces without walking every tab on every switch.
+      const ids = new Set(win.gZenWorkspaces.getWorkspaces().map(w => w.uuid));
       state.spaces.set(event.detail, now);
       for (const id of state.spaces.keys()) {
         if (!ids.has(id)) {
@@ -302,7 +402,10 @@ class MemoryManager {
     const last = Math.max(act?.time || 0, tab.lastAccessed || 0, state.changed);
     const age = now - last;
     const inactive = now - (state.spaces.get(space) || state.changed);
-    const limit = timeout(policy, this.level, away);
+    const custom = policy.rules.get(space);
+    if (custom === 0 || (space && state.restoring === space)) return null;
+    const limit = timeout(custom && away ?
+      { ...policy, workspaceTimeout: custom } : policy, this.level, away);
     if (!options.immediate && (age < limit ||
         (away && policy.hibernate && inactive < limit))) {
       return null;
@@ -340,7 +443,7 @@ class MemoryManager {
     }, policy)) {
       return null;
     }
-    return { tab, browser, bc, space, away, age, revision: act?.revision, pinned: tab.pinned,
+    return { tab, browser, bc, space, away, age, owner: win.document, id: tab.id, revision: act?.revision, pinned: tab.pinned,
       visits: act?.visits || 0, restores: act?.restores || 0, bytes: 0 };
   }
 
@@ -348,6 +451,7 @@ class MemoryManager {
     const { tab, browser, bc } = item;
     const valid = () => {
       if (generation !== this.generation || (!options.manual && !this.enabled) ||
+          tab.ownerDocument !== item.owner || tab.id !== item.id ||
           tab.linkedBrowser !== browser || browser.browsingContext !== bc) {
         return false;
       }
@@ -465,6 +569,9 @@ class MemoryManager {
         }
         attempted++;
         let success = false;
+        const state = this.windows.get(item.owner);
+        if (!state) continue;
+        state.discarding = item.space;
         try {
           if (await this.discard(item, policy, options, generation)) {
             success = true;
@@ -475,6 +582,8 @@ class MemoryManager {
           }
         } catch {
           // A closed context or rejected query is never permission to unload.
+        } finally {
+          state.discarding = null;
         }
         if (!success && !options.manual && item.tab.isConnected) {
           // Rotate past blocked frames instead of querying the same eight

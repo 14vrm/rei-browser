@@ -77,12 +77,14 @@ function harness() {
   const frame={hasActivePeerConnections:()=>false,getActor:()=>({sendQuery:async()=>true})};
   const browser={isConnected:true,isRemoteBrowser:true,currentURI:{scheme:"https",asciiHost:"site.test"},
     browsingContext:{currentWindowGlobal:frame,children:[]}};
-  const tab={ownerDocument:{defaultView:win.document.defaultView=win},linkedBrowser:browser,
+  win.document.defaultView=win;
+  const tab={ownerDocument:win.document,linkedBrowser:browser,
     isConnected:true,hasAttribute:()=>false,getAttribute:()=>"b",setAttribute(){},lastAccessed:now};
   win.gBrowser={tabs:[tab],getTabDialogBox:()=>({_tabDialogManager:{_dialogs:[]}}),
     prepareDiscardBrowser:async()=>{},discardBrowser:()=>{discarded++;return true}};
-  const prefs={getBoolPref:(key,def)=>key.endsWith("memorySaver.enabled")?enabled:def,
-    getIntPref:(_,def)=>def,getStringPref:(_,def)=>def,
+  const saved=new Map();
+  const prefs={prefIsLocked:()=>false,setStringPref:(k,v)=>saved.set(k,v),getBoolPref:(key,def)=>key.endsWith("memorySaver.enabled")?enabled:def,
+    getIntPref:(_,def)=>def,getStringPref:(key,def)=>saved.get(key)??def,
     getDefaultBranch:()=>({setStringPref(){},setBoolPref(){},setIntPref(){}}),
     addObserver(){},removeObserver(){}};
   const src=readFileSync("src/rei/common/sys/ReiMemoryManager.sys.mjs","utf8");
@@ -117,7 +119,7 @@ test("one timer, inactive workspace expiry, cooldown and teardown",async()=>{
 });
 
 test("activation, navigation, closure or disabling while flushing cancels discard",async()=>{
-  for(const change of [h=>{h.tab.selected=true},h=>{h.tab.reiSyncSwap=true},
+  for(const change of [h=>{h.tab.ownerDocument={defaultView:h.win}},h=>{h.tab.id="replaced"},h=>{h.tab.selected=true},h=>{h.tab.reiSyncSwap=true},
     h=>{h.m.handleEvent({type:"TabSelect",target:h.tab,currentTarget:h.win})},h=>{h.tab.closing=true},
     h=>{h.browser.browsingContext.currentWindowGlobal={...h.frame}},h=>h.disable(),
     h=>{h.frame.hasBeforeUnload=true},h=>{h.tab.group={hasAttribute:()=>true}},
@@ -182,4 +184,31 @@ test("active uploads and permission prompts prevent native discard",async()=>{
   assert.equal(await h.m.run(),0);
   h.browser.tabDialogBox=null;
   assert.equal(await h.m.run(),1);
+});
+
+test("workspace exceptions apply even to immediate batches and timeouts remain local", async () => {
+  const h=harness();
+  h.advance(25);
+  assert.equal(h.m.setWorkspaceRule("b", 4), false);
+  assert.equal(h.m.setWorkspaceRule("b", 10081), false);
+  assert.equal(h.m.setWorkspaceRule("b", 0), true);
+  assert.equal(await h.m.run({manual:true,immediate:true}),0);
+  assert.equal(h.m.setWorkspaceRule("b",60),true);
+  assert.equal(await h.m.run(),0);
+  assert.equal(h.m.setWorkspaceRule("b",null),true);
+  assert.equal(await h.m.run(),1);
+});
+
+test("workspace statistics use metadata only, including mixed inactive spaces", () => {
+  const h=harness();
+  h.win.gZenWorkspaces.getWorkspaces=()=>[{uuid:"a"},{uuid:"b"}];
+  Object.defineProperty(h.tab,"linkedBrowser",{get(){throw Error("materialized browser")}});
+  const pending={...{getAttribute:()=>"b",hasAttribute:k=>k==="pending"}};
+  h.win.gBrowser.tabs.push(pending);
+  const spaces=h.m.workspaceStats(h.win);
+  assert.equal(spaces.get("a").phase,"active");
+  assert.equal(spaces.get("b").loaded,1);
+  assert.equal(spaces.get("b").pending,1);
+  h.win.gBrowser.tabs.shift();
+  assert.equal(h.m.workspaceStats(h.win).get("b").phase,"hibernated");
 });
