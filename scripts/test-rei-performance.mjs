@@ -65,3 +65,52 @@ test("shared essentials and repeated resize targets update each space once", () 
   obj.onPinnedTabsResize([essentials,essentials]);
   assert.deepEqual(seen,["a"]);
 });
+
+test("only the overflowing active workspace owns a selection observer", () => {
+  const src = read("spaces/ReiSpace.mjs");
+  const control = section(src, "  get overflows()", "  get workspaceUuid()");
+  const setup = section(src, "  get #scrollToTabButton()", "  #watchSelectedTab() {");
+  let observers = 0;
+  const container = new EventTarget();
+  container.handleEvent = () => {};
+  const Model = vm.runInNewContext(`(class {
+    #tabVisibilityObserver = null;
+    #scrollToTabListeners = null;
+    #watchedTab = null;
+    #watchedTabWasVisible = false;
+    #scrollToTabShown = false;
+    #scrollToTabHoverTimer = null;
+    #scrollToTabButtonElement = null;
+    #scrollToTabExpanded = false;
+    #watchSelectedTab() {}
+    #hideScrollToTab() {}
+    #setScrollToTabExpanded() {}
+    #onSelectedTabVisibility() {}
+    #canOfferScrollToTab() {}
+    ${control}
+    ${setup}
+  })`, {
+    AbortController, gBrowser: {tabContainer:container},
+    IntersectionObserver: class {
+      constructor() { observers++; }
+      disconnect() { observers--; }
+    },
+  });
+  const space = new Model();
+  const box = new EventTarget();
+  Object.assign(space, {active:true, isConnected:true, scrollbox:box,
+    querySelector: () => new EventTarget()});
+  const emit = type => space.handleEvent({type,target:box});
+  emit("underflow");
+  assert.equal(observers,0);
+  for (let i=0; i<100; i++) {
+    emit("overflow");
+    emit("overflow");
+    assert.equal(observers,1);
+    emit("underflow");
+    assert.equal(observers,0);
+  }
+  space.active=false;
+  emit("overflow");
+  assert.equal(observers,0);
+});

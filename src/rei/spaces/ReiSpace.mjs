@@ -405,12 +405,19 @@ export class nsZenWorkspace extends MozXULElement {
   }
 
   get overflows() {
-    return this.scrollbox.overflowing;
+    return !!this.scrollbox?.overflowing;
   }
 
   handleEvent(event) {
     if (this.active) {
       gBrowser.tabContainer.handleEvent(event);
+      if (event.target !== this.scrollbox) return;
+      if (event.type === "overflow") {
+        this.#setupScrollToSelectedTab(true);
+      } else if (event.type === "underflow" && this.#scrollToTabListeners) {
+        this.#hideScrollToTab();
+        this.#stopWatchingSelection();
+      }
     }
   }
 
@@ -462,9 +469,10 @@ export class nsZenWorkspace extends MozXULElement {
     ));
   }
 
-  #setupScrollToSelectedTab() {
-    if (!this.active || !this.isConnected || !this.#scrollToTabButton ||
-        this.#scrollToTabListeners) {
+  #setupScrollToSelectedTab(overflowing = this.overflows) {
+    // No selected tab can scroll off the edge while the strip fits.
+    if (!overflowing || !this.active || !this.isConnected ||
+        !this.#scrollToTabButton || this.#scrollToTabListeners) {
       return;
     }
     this.#scrollToTabListeners = new AbortController();
@@ -513,16 +521,7 @@ export class nsZenWorkspace extends MozXULElement {
     );
 
     const follow = () => this.#watchSelectedTab();
-    const followOwnOverflow = event => {
-      if (event.target === this.scrollbox) {
-        follow();
-      }
-    };
     gBrowser.tabContainer.addEventListener("TabSelect", follow, { signal });
-    this.scrollbox.addEventListener("overflow", followOwnOverflow, { signal });
-    this.scrollbox.addEventListener("underflow", followOwnOverflow, {
-      signal,
-    });
 
     follow();
   }
