@@ -32,3 +32,11 @@ Two retries of 100 tabs and 20 workspaces could not satisfy the 3200 MiB availab
 Both sides unloaded 17 tabs. Median total restoration was 451.55 and 462.86 ms. Within the command, changing workspace took 339.18 and 350.21 ms. Setting selectedTab took 0.04 and 0.015 ms. The switch includes a configured 250 ms animation and can overlap page loading. The command also covers finding the target, IPC and driver scheduling. Treat these timings as overlapping measurements. The switch dominates the smaller workload. The original 100-tab slowdown remains unresolved.
 
 5bb1cbd subsequently cancels expired animation guards when an animation finishes and avoids timers on paths without animations. It preserves the 300 ms fallback. The updated overlay passed selective and full restoration. The timeout change has unit coverage, with no speed attribution. Remaining comparisons include a newly linked b7, Firefox and Zen controls, longer endurance, CPU, startup and repeated multi-window and recovery tests.
+
+## Separating restores from switches
+
+The original fixture chooses the first pending tab. That can be a tab in the current space. In a 100-tab, 20-space retry with 5bb1cbd, the workspace part took under 0.03 ms on all four runs. Total times were 398.67 / 430.30 and 495.24 / 490.30 ms (b6 / overlay). The memory guard stopped the series after two pairs. Those timings cannot establish the cost of changing workspaces or whether the original slowdown persists.
+
+Use a fresh output directory for the stricter diagnostic. Both sides must change workspace, select the intended tab and reach the expected document. The summary rejects older records without proof of a transition. Keep these results separate from the original series.
+
+    python tools/benchmarks/memory/workspace_pairs.py NEW_DIR --control B6 --candidate B7 --spaces 20 --cross-workspace

@@ -95,7 +95,10 @@ def exercise(b, root, a, mode, trial):
 
     def activate():
         start = time.monotonic()
-        switched = call(b, """const t=all().find(t=>t.hasAttribute("pending") &&
+        switched = call(b, """const previous=s.activeWorkspace;
+          const t=all().find(t=>t.hasAttribute("pending") &&
+            (!arguments[2] || (t.hasAttribute("zen-workspace-id") &&
+             t.getAttribute("zen-workspace-id")!==previous)) &&
             t.linkedBrowser.currentURI.spec.startsWith(arguments[0]));
           if(!t)return null;
           const expected=Number(t.linkedBrowser.currentURI.spec.slice(arguments[0].length));
@@ -105,13 +108,16 @@ def exercise(b, root, a, mode, trial):
           const after=trace && performance.now();
           g.selectedTab=t;
           return trace ? {expected, switchMs:after-begin, selectMs:performance.now()-after,
-            assigned:g.selectedTab===t, active:id===s.activeWorkspace} : expected""",root,a.trace_restore)
+            assigned:g.selectedTab===t, active:id===s.activeWorkspace,
+            changed:id!==previous} : expected""",root,a.trace_restore,a.cross_workspace)
         if switched is None:
             raise AssertionError("no restorable tab")
         if a.trace_restore:
             if not switched["assigned"] or not switched["active"]:
                 raise AssertionError("restore lost its tab or workspace")
-            restore_detail.update(switch_ms=switched["switchMs"], select_ms=switched["selectMs"],
+            if a.cross_workspace and not switched["changed"]:
+                raise AssertionError("expected a change of workspace")
+            restore_detail.update(changed_workspace=switched["changed"], switch_ms=switched["switchMs"], select_ms=switched["selectMs"],
                                   command_ms=(time.monotonic()-start)*1000)
             switched = switched["expected"]
         until(lambda:b.js(BASE+"""return !g.selectedTab.hasAttribute("pending") &&
@@ -183,7 +189,13 @@ def main():
     p.add_argument("--split",action="store_true")
     p.add_argument("--trace-restore", action="store_true",
                    help="Diagnostic run recording in-browser switch and selection separately")
+    p.add_argument("--cross-workspace", action="store_true",
+                   help="Require an unloaded tab outside the active space and record switch timing")
     a=p.parse_args()
+    if a.cross_workspace:
+        if a.spaces < 2 or a.cycles or a.minutes or "disabled" in a.mode:
+            p.error("cross-workspace requires a restore workload with at least two spaces")
+        a.trace_restore = True
     if not 1<=a.spaces<=a.tabs<=100 or (a.cycles and a.tabs!=2):
         p.error("use 1–100 tabs and exactly two for cycles")
     server,root=fixture()
