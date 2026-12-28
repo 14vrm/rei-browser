@@ -2658,17 +2658,24 @@ class nsZenWorkspaces {
       gZenUIManager._preventToolbarRebuild = true;
       gZenUIManager.updateTabsToolbar();
     }
-    let promiseTimeout = new Promise(resolve =>
-      setTimeout(resolve, kGlobalAnimationDuration * 1000 + 50)
-    );
-    this.#currentSpaceSwitchContext.animations = animations;
-    // See issue https://github.com/zen-browser/desktop/issues/9334, we need to add
-    // some sort of timeout to the animation promise, just in case it gets stuck.
-    // We are doing a race between the timeout and the animations finishing.
-    await Promise.race([Promise.all(animations), promiseTimeout]).catch(
-      console.error
-    );
-    this.#currentSpaceSwitchContext.animations = [];
+    // Retain the stuck-animation deadline (upstream issue 9334), but
+    // never leave a timer or animation handles behind after completion.
+    if (animations.length) {
+      const context = this.#currentSpaceSwitchContext;
+      context.animations = animations;
+      let timer;
+      try {
+        const deadline = new Promise(resolve => {
+          timer = setTimeout(resolve, kGlobalAnimationDuration * 1000 + 50);
+        });
+        await Promise.race([Promise.all(animations), deadline]);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        clearTimeout(timer);
+        context.animations = [];
+      }
+    }
     this.#setAnimatingBackground(false);
     if (shouldAnimate) {
       for (const data of essentialsAnimData) {

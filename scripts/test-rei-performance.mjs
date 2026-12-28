@@ -114,3 +114,35 @@ test("only the overflowing active workspace owns a selection observer", () => {
   emit("overflow");
   assert.equal(observers,0);
 });
+
+test("workspace deadlines only run for live animations and release all handles", async () => {
+  const code = section(read("spaces/ReiSpaceManager.mjs"),
+    "    // Retain the stuck-animation deadline", "    this.#setAnimatingBackground(false);");
+  const pending = new Map();
+  const Model = vm.runInNewContext(`(class {
+    #currentSpaceSwitchContext = { animations: [] };
+    async run(animations) {
+      const kGlobalAnimationDuration = .25;
+      ${code}
+      return this.#currentSpaceSwitchContext.animations.length;
+    }
+  })`, {
+    setTimeout(fn, ms) { pending.set(fn, ms); return fn; },
+    clearTimeout(id) { pending.delete(id); },
+    console: {error() {}},
+  });
+  const model = new Model();
+  const skipped = model.run([]);
+  assert.equal(pending.size, 0);
+  assert.equal(await skipped, 0);
+  for (const animation of [Promise.resolve(), Promise.reject(Error("cancelled"))]) {
+    assert.equal(await model.run([animation]), 0);
+    assert.equal(pending.size, 0);
+  }
+  const stuck = model.run([new Promise(() => {})]);
+  const [[timer, timeout]] = pending;
+  assert.equal(timeout, 300);
+  timer();
+  assert.equal(await stuck, 0);
+  assert.equal(pending.size, 0);
+});
