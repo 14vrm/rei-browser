@@ -22,6 +22,12 @@ test("Tor profile is private and never uses a shared browser proxy", () => {
   assert.equal(p["network.proxy.socks"], "127.0.0.1");
   assert.equal(p["media.peerconnection.enabled"], false);
   assert.equal(p["identity.fxaccounts.enabled"], false);
+  assert.equal(p["privacy.resistFingerprinting.letterboxing"], true);
+  assert.equal(p["network.proxy.allow_hijacking_localhost"], true);
+  for (const pref of ["geo.enabled", "browser.send_pings", "network.webtransport.enabled",
+    "browser.search.suggest.enabled.private", "browser.urlbar.suggest.searches"]) {
+    assert.equal(p[pref], false);
+  }
 });
 
 for (const mode of ["offline", "wrongHost", "unconfined", "disconnect", "cancel", "exit", "crash", "asyncGuard", "lostBoundary", "writeFailure", "emptyPath", "lostCircuit"]) {
