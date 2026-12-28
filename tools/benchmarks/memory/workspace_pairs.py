@@ -30,6 +30,7 @@ def measure(args):
                 subprocess.run([
                     sys.executable, str(Path(__file__).with_name("adaptive.py")), getattr(args, build),
                     "--tabs", str(n), "--spaces", str(groups),
+                    *(["--trace-restore"] if args.trace_restore else []),
                     "--out", str(args.out / f"{build}-{groups}-{trial}.jsonl"),
                 ], check=True)
 
@@ -65,6 +66,7 @@ def summarize(path, groups):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
+    cli.add_argument("--trace-restore", action="store_true")
     cli.add_argument("--control")
     cli.add_argument("--candidate")
     cli.add_argument("--spaces", type=int, nargs="+", choices=SCENARIOS, default=[2, 5, 10, 20])

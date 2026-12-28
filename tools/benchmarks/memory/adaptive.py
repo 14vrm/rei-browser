@@ -91,6 +91,8 @@ def exercise(b, root, a, mode, trial):
     def advance(minutes):
         return call(b,"window.reiClock+=arguments[0]*60000;return m.run()",minutes)
 
+    restore_detail = {}
+
     def activate():
         start = time.monotonic()
         switched = call(b, """const t=all().find(t=>t.hasAttribute("pending") &&
@@ -98,11 +100,20 @@ def exercise(b, root, a, mode, trial):
           if(!t)return null;
           const expected=Number(t.linkedBrowser.currentURI.spec.slice(arguments[0].length));
           const id=t.getAttribute("zen-workspace-id");
+          const trace=arguments[1], begin=trace && performance.now();
           if(id && id!==s.activeWorkspace)await s.changeWorkspaceWithID(id);
+          const after=trace && performance.now();
           g.selectedTab=t;
-          return expected""",root)
+          return trace ? {expected, switchMs:after-begin, selectMs:performance.now()-after,
+            assigned:g.selectedTab===t, active:id===s.activeWorkspace} : expected""",root,a.trace_restore)
         if switched is None:
             raise AssertionError("no restorable tab")
+        if a.trace_restore:
+            if not switched["assigned"] or not switched["active"]:
+                raise AssertionError("restore lost its tab or workspace")
+            restore_detail.update(switch_ms=switched["switchMs"], select_ms=switched["selectMs"],
+                                  command_ms=(time.monotonic()-start)*1000)
+            switched = switched["expected"]
         until(lambda:b.js(BASE+"""return !g.selectedTab.hasAttribute("pending") &&
            g.selectedBrowser.contentTitle==="ready-"+arguments[0] &&
            !m.activity.get(g.selectedTab)?.restoring""",switched))
@@ -153,7 +164,7 @@ def exercise(b, root, a, mode, trial):
         assert state["pending"]
         latency=activate()
         assert not call(b,"return m.candidate(g.selectedTab,m.policy,{},m.now())!==null")
-        record("restored",latency=[latency])
+        record("restored",latency=[latency], **restore_detail)
 
 
 def main():
@@ -170,6 +181,8 @@ def main():
     p.add_argument("--diagnostic",action="store_true",help="disable driver window tracking and record Gecko reporters")
     p.add_argument("--pressure",action="store_true")
     p.add_argument("--split",action="store_true")
+    p.add_argument("--trace-restore", action="store_true",
+                   help="Diagnostic run recording in-browser switch and selection separately")
     a=p.parse_args()
     if not 1<=a.spaces<=a.tabs<=100 or (a.cycles and a.tabs!=2):
         p.error("use 1–100 tabs and exactly two for cycles")
