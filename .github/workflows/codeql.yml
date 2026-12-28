@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: rei-codeql-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   scan:
     name: Analyze (${{ matrix.language }})
@@ -16,7 +19,8 @@ jobs:
       fail-fast: false
       matrix:
         language: [actions, javascript-typescript, python, c-cpp, rust, swift]
-    runs-on: ${{ matrix.language == 'swift' && 'macos-15' || 'ubuntu-24.04' }}
+    # Only the standalone Swift utility needs AppKit. Reserve ARM runners for Rei builds.
+    runs-on: ${{ matrix.language == 'swift' && 'macos-15-intel' || 'ubuntu-24.04' }}
     timeout-minutes: 45
     permissions:
       actions: read
