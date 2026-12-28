@@ -73,3 +73,13 @@ The initial builds at d9c89a9 stopped because the renamed library files sorted b
 - [451c61d](https://github.com/14vrm/rei-browser/commit/451c61d48e06c8e50604604669a8aaf88e870fe7) verify renamed sources, JAR inputs and packaged b6 resources
 - [d9c89a9](https://github.com/14vrm/rei-browser/commit/d9c89a96be789590599f0803cd6d7b12941d4af6) publish b6 methodology, measured results, charts and limits
 - [862d41d](https://github.com/14vrm/rei-browser/commit/862d41d5e43e5e8d98564e687841c61146bbd048) sort renamed Library sources for Gecko build configuration
+
+## Maintaining the b6 build
+
+The native measurements above predate the dependency and workflow updates. The Windows, Linux and macOS workflows now default to uploading unencrypted beta artifacts for seven days. These files are public. Disable the upload input for builds that should stay off the artifact page.
+
+Every push and pull request runs **Compile readiness**. It validates the Firefox source lock, tests, generated files, Python and npm dependencies, TypeScript and the locked Rust helper. It then checks the Mozilla archive against the pinned SHA-512, imports Rei's patches and generates the Linux Gecko build configuration and backend. Passing this check still leaves compilation, packaging and browser tests on each platform. CodeQL runs separately on main, pull requests targeting main and a weekly schedule.
+
+Dependabot proposes dependency updates for npm, Python, Cargo and GitHub Actions. **Firefox release watch** checks Mozilla stable releases and security advisories every six hours. It proposes a new Firefox source pin without changing Rei's version. Review the source digest against Mozilla's manifest, inspect patch conflicts and test all three native builds before merging. Resolve changes to Gecko APIs and patch contexts in the update PR. The automation never approves or merges changes.
+
+For draft Firefox PRs, configure the Actions secret `REI_UPDATE_TOKEN` with a fine-grained token limited to this repository and read/write permissions for Contents and Pull requests. Keep the built-in Actions PR creation and approval switch off. When a newer release is available and the secret is missing, the run retains a patch artifact for 14 days and reports an error. After installing or rotating the secret, run **Firefox release watch** manually on main.
