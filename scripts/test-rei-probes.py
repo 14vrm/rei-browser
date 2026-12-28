@@ -36,6 +36,7 @@ def prepare_tls(profile, hosts, port):
     (profile / "cert_override.txt").write_text("".join(
         f"{h}:{port}:\tOID.2.16.840.1.101.3.4.2.1\t{digest}\t\n" for h in hosts))
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     ctx.load_cert_chain(cert, key)
     return ctx
 

@@ -22,7 +22,7 @@ addNonCoopTask(
   HTTPSROOT
 );
 
-const PASS = "pwd-" + Math.random();
+const PASS = "pwd-" + crypto.randomUUID();
 
 /**
  * Bug 454908 - Don't save/restore values of password fields.
