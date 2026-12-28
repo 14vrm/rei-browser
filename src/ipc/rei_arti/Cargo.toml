@@ -18,4 +18,3 @@ tempfile = "3"
 [features]
 # Only used outside the Mozilla workspace for the offline test harness.
 test-sqlite = ["arti-client/static-sqlite"]
-
