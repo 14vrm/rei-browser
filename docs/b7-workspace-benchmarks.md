@@ -52,3 +52,27 @@ Run the following independently of loaded-tab trials on Windows. Allow ten secon
 In [five pairs](../tools/benchmarks/memory/results/b7/idle-overlay.csv), median automation readiness was 6050 / 6104 ms, median private memory 565.73 / 566.58 MiB and CPU 12.578 / 12.575 percent of one logical core. All samples had ten processes. Both hosts display b6 because only resources differ. No Arti code was present. These measurements do not establish an idle saving or the overhead of linking Arti.
 
 ![Fresh profile and separate two-workspace trials](b7-images/overlay.svg)
+
+## Repeated two-workspace restoration
+
+One run per side used two loopback tabs, one per space, and advanced only the memory manager clock. Each cycle required one automatic discard and a successful return to the requested document. Normal runs used 100 cycles in control-first order. Separate diagnostics reversed the order, disabled driver window tracking, recorded Gecko and session measurements and added three quiet samples after 200 cycles. No forced GC, trimming or process restart during a run.
+
+| Private commit in MiB | b6 | b7 overlay |
+| --- | ---: | ---: |
+| Normal start | 698.86 | 687.31 |
+| 100 cycles | 785.05 | 839.00 |
+| Diagnostic start | 715.89 | 686.04 |
+| 200 cycles | 898.21 | 876.23 |
+| 30 seconds later | 830.36 | 832.24 |
+| 60 seconds later | 830.65 | 834.26 |
+| 90 seconds later | 830.80 | 831.84 |
+
+Across all 24 diagnostic checkpoints each browser reported two contexts, zero closed tabs and zero ghost windows. Final allocations exceeded the starting values by 114.91 and 145.80 MiB. Parent private commit increased by 147.63 and 174.42 MiB. Total reported heap allocation settled at 422.20 and 423.27 MiB. The final levels are close despite different baselines. There is insufficient evidence to assign the retained memory to one object, rule out leaks or claim a memory saving.
+
+![Normal and diagnostic cycle series](b7-images/cycles.svg)
+
+[Sanitized data](../tools/benchmarks/memory/results/b7/cycles.csv) includes median latency per group of 25 activations. Replace BUILD with control or candidate. Use a new directory. The last command exports aggregate measurements and redraws the chart. Omit --raw to redraw from committed data.
+
+    python tools/benchmarks/memory/adaptive.py EXE --spaces 2 --tabs 2 --cycles 100 --trace-restore --out DIR/stress-BUILD.jsonl
+    python tools/benchmarks/memory/adaptive.py EXE --spaces 2 --tabs 2 --cycles 200 --diagnostic --out DIR/recovery-BUILD.jsonl
+    python tools/benchmarks/memory/workspace_cycles.py --raw DIR
