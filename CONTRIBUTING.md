@@ -32,7 +32,7 @@ Firefox settings page.
 
 Use the Node version in `.nvmrc` and run `npm ci`. Run the focused tests with
 `node --test scripts/test-rei-releases.mjs scripts/test-rei-tor.mjs`.
-For a Windows package, run `python scripts/verify-rei.py rei-b6-win64.zip`.
+For a Windows package, run `python scripts/verify-rei.py rei-b7-win64.zip`.
 
 Use the [platform workflows](.github/workflows) for toolchain setup and
 build commands. Edit the overlays in `src/` and the defaults in `prefs/`.
