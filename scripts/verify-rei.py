@@ -19,6 +19,12 @@ with ZipFile(sys.argv[1]) as package:
                    for n in package.namelist()), "Unexpected elevated updater"
     assert not any(n.lower().endswith("/zen.exe") for n in package.namelist())
     with ZipFile(BytesIO(read("browser/omni.ja"))) as browser:
+        actor = "actors/ReiContentHandlerParent.sys.mjs"
+        assert browser.namelist().count(actor) == 1, "Missing or duplicate content handler"
+        assert browser.read(actor).decode("utf8").replace("\r\n", "\n") == (
+            Path("src/rei/common") / actor
+        ).read_text(encoding="utf8"), "Packaged parent actor differs from tested source"
+        assert "actors/ZenContentHandlerParent.sys.mjs" not in browser.namelist()
         base = "chrome/browser/content/browser/rei/"
         windows = "chrome/browser/content/browser/rei-components/windows/"
         for required in (

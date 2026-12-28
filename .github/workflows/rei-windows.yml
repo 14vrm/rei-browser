@@ -49,6 +49,7 @@ jobs:
         run: |
           python3 scripts/firefox_source.py download
           npm run download
+          sha256sum engine/toolkit/mozapps/update/common/registrycertificates.cpp > "$RUNNER_TEMP/publisher.sha256"
 
       - name: Prepare Windows SDK and Wine
         run: |
@@ -109,6 +110,8 @@ jobs:
         run: |
           . "$HOME/.cargo/env"
           npm run import -- --verbose
+          sha256sum --check "$RUNNER_TEMP/publisher.sha256"
+          node --test scripts/test-rei-security.mjs
           node scripts/check-tracking-lists.mjs
           node scripts/check-gecko-memory.mjs
           node scripts/check-settings-worker.mjs

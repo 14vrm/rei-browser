@@ -44,7 +44,7 @@ for (const action of ["OpenSplit", "OpenGlance", "OpenLittleWindow"]) {
     };
     const send = data => actor.receiveMessage({ name: "ZenContentHandler:" + action, data });
     const url = "https://example.org/path?q=1#item";
-    for (const supplied of [null, undefined, { isSystemPrincipal: true }]) {
+    for (const supplied of [null, undefined, { isSystemPrincipal: true }, { isContentPrincipal: true }]) {
       send({ url, triggeringPrincipal: supplied, userContextId: 100, skipRoute: true });
       const result = calls.pop();
       assert.equal(result.url, url);
@@ -54,6 +54,7 @@ for (const action of ["OpenSplit", "OpenGlance", "OpenLittleWindow"]) {
     }
     send(null);
     for (const value of [null, 4, "", "bad url", "about:blank", "file:///test",
+      "chrome://browser/content/", "resource://gre/", "javascript:void(0)",
       "data:text/plain,fixture", "https://denied.invalid/"]) {
       send({ url: value });
     }
@@ -64,6 +65,8 @@ for (const action of ["OpenSplit", "OpenGlance", "OpenLittleWindow"]) {
     actor.manager.documentPrincipal = principal;
     actor.browsingContext.currentWindowGlobal = {};
     send({ url });
+    actor.manager = null;
+    send({ url });
     assert.equal(calls.length, 0);
   });
 }
@@ -73,4 +76,6 @@ test("Windows builds exclude the maintenance service and publisher bypass", asyn
   assert.match(await read("configs/windows/mozconfig"), /^ac_add_options --disable-maintenance-service$/m);
   const manifest = await read("src/external-patches/manifest.json");
   assert.doesNotMatch(manifest, /override_cert_checks_temp/);
+  await assert.rejects(read("src/external-patches/firefox/override_cert_checks_temp.patch"),
+    { code: "ENOENT" });
 });

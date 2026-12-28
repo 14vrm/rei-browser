@@ -53,8 +53,10 @@ jobs:
           npm run surfer -- ci --brand release --display-version "$(node -p "require('./surfer.json').brands.release.release.displayVersion")"
           python3 scripts/firefox_source.py download
           npm run download
+          sha256sum engine/toolkit/mozapps/update/common/registrycertificates.cpp > "$RUNNER_TEMP/publisher.sha256"
           sh scripts/fetch-site-search-dump.sh
           npm run import -- --verbose
+          sha256sum --check "$RUNNER_TEMP/publisher.sha256"
           if find engine -name '*.rej' -print -quit | grep -q .; then
             echo "::error::Unresolved patch rejects"
             exit 1
