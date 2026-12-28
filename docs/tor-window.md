@@ -1,6 +1,6 @@
 # Tor window release criteria
 
-The b3 experiment is disabled. Offline tests cover the session controller
+The [b7 Arti experiment](b7-tor-verification.md) is disabled. Offline tests cover the session controller
 and profile policy. The build has no Tor daemon, verified supervisor or OS
 network isolation provider. A preference must never enable the feature.
 

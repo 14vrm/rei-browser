@@ -23,6 +23,15 @@ On a clean checkout with Rust 1.95 and Python with psutil installed, run
 
 The last command checks the patch against an imported, unmodified engine. Only in a disposable source tree, add --stage to apply the experimental integration and run mach vendor rust. Treat any error as a failed build gate. Discard the disposable tree on failure. Review the complete Cargo.lock, license changes, Gecko native SQLite version, enabled features and platform sources before a diagnostic build. Never enable test-sqlite in Gecko. After a successful diagnostic build run mach gtest TestUtilityProcess.ReiArtiIndependentLifecycle and the complete utility suite. A storage denial must be investigated without granting broad file access.
 
+## Linux Rust build
+
+On x86_64 Ubuntu under WSL, the Firefox 162.0.2 Cargo workspace projection used the patched lock, Mozilla Git sources and cached registry sources with Rust 1.95. Gecko's vcpkg stub needed the Config interface used by openssl-sys. Its probe still reports unavailable. No host vcpkg search was enabled. With one job, dev optimization and debug info disabled, these commands passed after dependency resolution.
+
+    cargo check --locked -p rei_arti
+    cargo build --locked --offline -p rei_arti
+
+The build took 277 seconds after the check and produced a 1,199,410-byte librei_arti.rlib. This archive excludes linked dependencies. Neither the file size nor the elapsed time estimates the incremental release cost. The Windows workspace check still needs Gecko's generated BUILDCONFIG_RS. See [vendor and advisory blockers](b7-security-limitations.md). No Mach vendor pass, native Gecko link, sandboxed test or network result follows from this Rust-only build. Ordinary release workflows do not stage the experimental patches.
+
 ## Windows offline resource series
 
 Rust 1.95, unoptimized test profile, debug information disabled. Each phase sleeps three seconds, with one two-second CPU sample starting after 250 ms. Times exclude the quiet interval. Values below are for the Rust test process only. No browser, IPC, relay traffic or network bootstrap is included.
