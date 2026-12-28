@@ -1,13 +1,24 @@
 """Check or stage the offline Arti experiment in a disposable imported Gecko tree."""
 import argparse
+import hashlib
 from pathlib import Path
+import shutil
 import subprocess
+import tempfile
 import sys
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-PATCH = ROOT / "build/arti/utility.patch"
 CRATE = Path("ipc/rei_arti")
+PATCH = ROOT / "build/arti/utility.patch"
+LOCK_PATCH = ROOT / "build/arti/dependencies.patch"
+LOCK_HASH = "a133b4ca7e0d85d3f1a77e4885b9f459d963326688720d17b9a6ec5e90658dd7"
+
+
+def verify_lock(tree):
+    contents = (tree / "Cargo.lock").read_text(encoding="utf8").encode()
+    if hashlib.sha256(contents).hexdigest() != LOCK_HASH:
+        raise ValueError("Gecko Cargo resolution changed. Review and repin before building.")
 
 
 def registry(lock):
@@ -29,8 +40,24 @@ def check(tree, stage=False):
     sqlite = {p for p in baseline if p[0] == "libsqlite3-sys"}
     if len(sqlite) != 1:
         raise ValueError("Expected exactly one Gecko SQLite provider")
-    apply = ["git", "apply", "--whitespace=error", str(PATCH)]
-    subprocess.run([*apply, "--check"], cwd=tree, check=True)
+    apply = ["git", "apply", "--whitespace=error", str(PATCH), str(LOCK_PATCH)]
+    # A parent Git worktree can silently skip paths in an untracked engine.
+    # Check the actual patched files in a clean temporary directory instead.
+    with tempfile.TemporaryDirectory() as temp:
+        trial = Path(temp)
+        for patch in (PATCH, LOCK_PATCH):
+            for line in patch.read_text(encoding="utf8").splitlines():
+                if not line.startswith("--- a/"):
+                    continue
+                relative = Path(line[6:])
+                if relative.is_absolute() or relative.drive or ".." in relative.parts:
+                    raise ValueError("Unsafe patch path")
+                (trial / relative).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(tree / relative, trial / relative)
+        subprocess.run(apply, cwd=trial, check=True)
+        verify_lock(trial)
+        if "REI_ARTI," not in (trial / "ipc/glue/UtilityProcessSandboxing.h").read_text():
+            raise ValueError("Utility patch was not applied")
     if not stage:
         return
     # Intentionally separate from normal build/packaging until independent review.
@@ -40,16 +67,16 @@ def check(tree, stage=False):
         if (tree / CRATE / rel).read_text(encoding="utf8") != (manifest / rel).read_text(encoding="utf8"):
             raise ValueError("Reimport Rei before staging Arti")
     subprocess.run(apply, cwd=tree, check=True)
+    verify_lock(tree)
     # Use Mozilla's license, duplication and vendoring checks. Do not bypass them.
     subprocess.run([sys.executable, "mach", "vendor", "rust"], cwd=tree, check=True)
+    verify_lock(tree)
     resolved = registry(tree / "Cargo.lock")
     if sqlite != {p for p in resolved if p[0] == "libsqlite3-sys"}:
         raise ValueError("Arti changed the Gecko SQLite provider")
-    unexpected = resolved - baseline - locks
-    if unexpected or not locks.intersection(resolved).issuperset(
-        p for p in locks if p[0] in ("arti-client", "tor-rtcompat", "tokio")
-    ):
-        raise ValueError(f"Review the Gecko resolution before building. Unpinned crates: {sorted(unexpected)}")
+    required = {p for p in locks if p[0] in ("arti-client", "tor-rtcompat", "tokio")}
+    if len(required) != 3 or not required.issubset(resolved):
+        raise ValueError("Arti and Gecko dependency pins disagree")
     subprocess.run(["cargo", "metadata", "--locked", "--offline", "--format-version", "1"],
                    cwd=tree, check=True, stdout=subprocess.DEVNULL)
 

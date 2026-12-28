@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 //! Linked into Gecko for isolated utility diagnostics only. No sockets,
 //! destinations, caller-supplied paths, control port or implicit bootstrap.
+#[cfg(not(target_pointer_width = "64"))]
+compile_error!("Rei Arti integration requires a 64-bit target");
+
 use arti_client::{BootstrapBehavior, TorClient, config::TorClientConfigBuilder};
 use std::sync::Mutex;
 use tokio::runtime::{Builder, Runtime};
