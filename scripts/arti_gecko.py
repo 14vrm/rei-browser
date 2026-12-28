@@ -24,9 +24,11 @@ def check(tree, stage=False):
     if not all(digest and len(digest) == 64 for _, _, digest in locks):
         raise ValueError("Missing Cargo checksums")
     baseline = registry(tree / "Cargo.lock")
-    for crate in ("rusqlite", "libsqlite3-sys"):
-        if {p for p in locks if p[0] == crate} != {p for p in baseline if p[0] == crate}:
-            raise ValueError(f"Gecko SQLite mismatch for {crate}")
+    # The Rust-only harness can use a current bundled SQLite. Gecko owns
+    # the one native SQLite provider in integrated builds.
+    sqlite = {p for p in baseline if p[0] == "libsqlite3-sys"}
+    if len(sqlite) != 1:
+        raise ValueError("Expected exactly one Gecko SQLite provider")
     apply = ["git", "apply", "--whitespace=error", str(PATCH)]
     subprocess.run([*apply, "--check"], cwd=tree, check=True)
     if not stage:
@@ -41,6 +43,8 @@ def check(tree, stage=False):
     # Use Mozilla's license, duplication and vendoring checks. Do not bypass them.
     subprocess.run([sys.executable, "mach", "vendor", "rust"], cwd=tree, check=True)
     resolved = registry(tree / "Cargo.lock")
+    if sqlite != {p for p in resolved if p[0] == "libsqlite3-sys"}:
+        raise ValueError("Arti changed the Gecko SQLite provider")
     unexpected = resolved - baseline - locks
     if unexpected or not locks.intersection(resolved).issuperset(
         p for p in locks if p[0] in ("arti-client", "tor-rtcompat", "tokio")
