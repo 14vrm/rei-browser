@@ -40,3 +40,5 @@ The original fixture chooses the first pending tab. That can be a tab in the cur
 Use a fresh output directory for the stricter diagnostic. Both sides must change workspace, select the intended tab and reach the expected document. The summary rejects older records without proof of a transition. Keep these results separate from the original series.
 
     python tools/benchmarks/memory/workspace_pairs.py NEW_DIR --control B6 --candidate B7 --spaces 20 --cross-workspace
+
+In five alternating pairs at ten tabs and two spaces, b6 and 5bb1cbd each went from nine pending tabs to seven on every run. Returning to a workspace and selecting a specific tab can activate two documents. The [cross-workspace series](../tools/benchmarks/memory/results/b7/cross-overlay.csv) therefore measures the combined interaction. End-to-end medians were 854.92 and 838.69 ms (−1.90%), with ranges of 578.13–1164.95 and 804.66–915.64 ms. The in-browser switch itself took 347.877 and 371.909 ms (+6.91%). Median loaded memory was 824.11 and 827.96 MiB (+0.47%). This small diagnostic shows neither a general speedup nor a resolution of the 20-space question.
