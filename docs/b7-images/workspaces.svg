@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1265">
+<title>Workspace trials. Bars show medians and dots show each observation.</title>
+<rect width="100%" height="100%" fill="#faf8ff"/>
+<g font-family="Segoe UI, sans-serif" fill="#292239" font-size="14">
+<text x="28" y="35" font-size="22" font-weight="600">Workspace trials on Windows</text>
+<text x="28" y="60">Five pairs per workload. Bars show medians. Dots show all trials. Each chart starts at zero.</text>
+<rect x="28" y="80" width="14" height="14" rx="3" fill="#355575"/>
+<text x="50" y="92">b6 ThinLTO</text>
+<rect x="368" y="80" width="14" height="14" rx="3" fill="#8052be"/>
+<text x="390" y="92">b7 resource overlay on b6</text>
+<text x="28" y="133" font-size="17" font-weight="600">Loaded private memory (MiB)</text>
+<text x="28" y="163">2 spaces</text>
+<rect x="109" y="153" height="12" width="129.3" fill="#355575" rx="3"/>
+<text x="377" y="164">923.2</text>
+<circle cx="237.9" cy="159" r="3" fill="#355575" stroke="#fff"><title>920.59 MiB</title></circle>
+<circle cx="238.3" cy="159" r="3" fill="#355575" stroke="#fff"><title>923.17 MiB</title></circle>
+<circle cx="238.9" cy="159" r="3" fill="#355575" stroke="#fff"><title>927.76 MiB</title></circle>
+<circle cx="238.6" cy="159" r="3" fill="#355575" stroke="#fff"><title>925.61 MiB</title></circle>
+<circle cx="237.9" cy="159" r="3" fill="#355575" stroke="#fff"><title>920.62 MiB</title></circle>
+<rect x="109" y="175" height="12" width="129.8" fill="#8052be" rx="3"/>
+<text x="377" y="186">926.9</text>
+<circle cx="235.6" cy="181" r="3" fill="#8052be" stroke="#fff"><title>903.93 MiB</title></circle>
+<circle cx="238.6" cy="181" r="3" fill="#8052be" stroke="#fff"><title>925.54 MiB</title></circle>
+<circle cx="239.8" cy="181" r="3" fill="#8052be" stroke="#fff"><title>933.86 MiB</title></circle>
+<circle cx="238.8" cy="181" r="3" fill="#8052be" stroke="#fff"><title>926.89 MiB</title></circle>
+<circle cx="238.9" cy="181" r="3" fill="#8052be" stroke="#fff"><title>927.33 MiB</title></circle>
+<text x="28" y="238">5 spaces</text>
+<rect x="109" y="228" height="12" width="181.5" fill="#355575" rx="3"/>
+<text x="377" y="239">1295.9</text>
+<circle cx="291.0" cy="234" r="3" fill="#355575" stroke="#fff"><title>1299.89 MiB</title></circle>
+<circle cx="285.7" cy="234" r="3" fill="#355575" stroke="#fff"><title>1262.05 MiB</title></circle>
+<circle cx="290.5" cy="234" r="3" fill="#355575" stroke="#fff"><title>1295.94 MiB</title></circle>
+<circle cx="290.2" cy="234" r="3" fill="#355575" stroke="#fff"><title>1293.98 MiB</title></circle>
+<circle cx="295.0" cy="234" r="3" fill="#355575" stroke="#fff"><title>1328.2 MiB</title></circle>
+<rect x="109" y="250" height="12" width="183.2" fill="#8052be" rx="3"/>
+<text x="377" y="261">1308.4</text>
+<circle cx="291.3" cy="256" r="3" fill="#8052be" stroke="#fff"><title>1302.06 MiB</title></circle>
+<circle cx="291.5" cy="256" r="3" fill="#8052be" stroke="#fff"><title>1303.25 MiB</title></circle>
+<circle cx="294.6" cy="256" r="3" fill="#8052be" stroke="#fff"><title>1325.69 MiB</title></circle>
+<circle cx="292.2" cy="256" r="3" fill="#8052be" stroke="#fff"><title>1308.36 MiB</title></circle>
+<circle cx="307.8" cy="256" r="3" fill="#8052be" stroke="#fff"><title>1419.45 MiB</title></circle>
+<text x="28" y="313">10 spaces</text>
+<rect x="109" y="303" height="12" width="252.1" fill="#355575" rx="3"/>
+<text x="377" y="314">1800.5</text>
+<circle cx="360.0" cy="309" r="3" fill="#355575" stroke="#fff"><title>1792.58 MiB</title></circle>
+<circle cx="362.4" cy="309" r="3" fill="#355575" stroke="#fff"><title>1809.95 MiB</title></circle>
+<circle cx="362.5" cy="309" r="3" fill="#355575" stroke="#fff"><title>1810.66 MiB</title></circle>
+<circle cx="361.1" cy="309" r="3" fill="#355575" stroke="#fff"><title>1800.48 MiB</title></circle>
+<circle cx="357.5" cy="309" r="3" fill="#355575" stroke="#fff"><title>1774.62 MiB</title></circle>
+<rect x="109" y="325" height="12" width="253.0" fill="#8052be" rx="3"/>
+<text x="377" y="336">1806.8</text>
+<circle cx="359.5" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1789.04 MiB</title></circle>
+<circle cx="362.0" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1806.79 MiB</title></circle>
+<circle cx="362.0" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1806.85 MiB</title></circle>
+<circle cx="364.0" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1821.04 MiB</title></circle>
+<circle cx="361.7" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1804.97 MiB</title></circle>
+<text x="28" y="388">20 spaces</text>
+<rect x="109" y="378" height="12" width="215.9" fill="#355575" rx="3"/>
+<text x="377" y="389">1541.7</text>
+<circle cx="329.0" cy="384" r="3" fill="#355575" stroke="#fff"><title>1571.4 MiB</title></circle>
+<circle cx="316.2" cy="384" r="3" fill="#355575" stroke="#fff"><title>1479.8 MiB</title></circle>
+<circle cx="331.0" cy="384" r="3" fill="#355575" stroke="#fff"><title>1585.32 MiB</title></circle>
+<circle cx="318.0" cy="384" r="3" fill="#355575" stroke="#fff"><title>1492.34 MiB</title></circle>
+<circle cx="324.9" cy="384" r="3" fill="#355575" stroke="#fff"><title>1541.72 MiB</title></circle>
+<rect x="109" y="400" height="12" width="218.0" fill="#8052be" rx="3"/>
+<text x="377" y="411">1557.1</text>
+<circle cx="332.9" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1598.77 MiB</title></circle>
+<circle cx="329.0" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1570.78 MiB</title></circle>
+<circle cx="315.8" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1476.79 MiB</title></circle>
+<circle cx="319.9" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1505.76 MiB</title></circle>
+<circle cx="327.0" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1557.12 MiB</title></circle>
+<text x="468" y="133" font-size="17" font-weight="600">After inactivity (MiB)</text>
+<text x="468" y="163">2 spaces</text>
+<rect x="549" y="153" height="12" width="167.4" fill="#355575" rx="3"/>
+<text x="817" y="164">705.1</text>
+<circle cx="710.2" cy="159" r="3" fill="#355575" stroke="#fff"><title>678.74 MiB</title></circle>
+<circle cx="716.9" cy="159" r="3" fill="#355575" stroke="#fff"><title>707.16 MiB</title></circle>
+<circle cx="717.4" cy="159" r="3" fill="#355575" stroke="#fff"><title>709.16 MiB</title></circle>
+<circle cx="716.4" cy="159" r="3" fill="#355575" stroke="#fff"><title>705.12 MiB</title></circle>
+<circle cx="715.5" cy="159" r="3" fill="#355575" stroke="#fff"><title>701.25 MiB</title></circle>
+<rect x="549" y="175" height="12" width="166.7" fill="#8052be" rx="3"/>
+<text x="817" y="186">702.1</text>
+<circle cx="712.4" cy="181" r="3" fill="#8052be" stroke="#fff"><title>688.27 MiB</title></circle>
+<circle cx="715.7" cy="181" r="3" fill="#8052be" stroke="#fff"><title>702.08 MiB</title></circle>
+<circle cx="715.8" cy="181" r="3" fill="#8052be" stroke="#fff"><title>702.43 MiB</title></circle>
+<circle cx="721.6" cy="181" r="3" fill="#8052be" stroke="#fff"><title>726.85 MiB</title></circle>
+<circle cx="714.1" cy="181" r="3" fill="#8052be" stroke="#fff"><title>695.39 MiB</title></circle>
+<text x="468" y="238">5 spaces</text>
+<rect x="549" y="228" height="12" width="172.5" fill="#355575" rx="3"/>
+<text x="817" y="239">726.5</text>
+<circle cx="723.2" cy="234" r="3" fill="#355575" stroke="#fff"><title>733.73 MiB</title></circle>
+<circle cx="721.5" cy="234" r="3" fill="#355575" stroke="#fff"><title>726.48 MiB</title></circle>
+<circle cx="721.1" cy="234" r="3" fill="#355575" stroke="#fff"><title>724.98 MiB</title></circle>
+<circle cx="720.3" cy="234" r="3" fill="#355575" stroke="#fff"><title>721.45 MiB</title></circle>
+<circle cx="739.9" cy="234" r="3" fill="#355575" stroke="#fff"><title>803.87 MiB</title></circle>
+<rect x="549" y="250" height="12" width="174.0" fill="#8052be" rx="3"/>
+<text x="817" y="261">732.8</text>
+<circle cx="721.3" cy="256" r="3" fill="#8052be" stroke="#fff"><title>725.77 MiB</title></circle>
+<circle cx="727.5" cy="256" r="3" fill="#8052be" stroke="#fff"><title>751.74 MiB</title></circle>
+<circle cx="723.0" cy="256" r="3" fill="#8052be" stroke="#fff"><title>732.81 MiB</title></circle>
+<circle cx="719.5" cy="256" r="3" fill="#8052be" stroke="#fff"><title>718.11 MiB</title></circle>
+<circle cx="747.3" cy="256" r="3" fill="#8052be" stroke="#fff"><title>835.41 MiB</title></circle>
+<text x="468" y="313">10 spaces</text>
+<rect x="549" y="303" height="12" width="227.5" fill="#355575" rx="3"/>
+<text x="817" y="314">958.4</text>
+<circle cx="776.5" cy="309" r="3" fill="#355575" stroke="#fff"><title>958.38 MiB</title></circle>
+<circle cx="773.1" cy="309" r="3" fill="#355575" stroke="#fff"><title>943.85 MiB</title></circle>
+<circle cx="787.7" cy="309" r="3" fill="#355575" stroke="#fff"><title>1005.35 MiB</title></circle>
+<circle cx="762.3" cy="309" r="3" fill="#355575" stroke="#fff"><title>898.52 MiB</title></circle>
+<circle cx="777.7" cy="309" r="3" fill="#355575" stroke="#fff"><title>963.23 MiB</title></circle>
+<rect x="549" y="325" height="12" width="224.4" fill="#8052be" rx="3"/>
+<text x="817" y="336">945.2</text>
+<circle cx="777.0" cy="331" r="3" fill="#8052be" stroke="#fff"><title>960.29 MiB</title></circle>
+<circle cx="761.4" cy="331" r="3" fill="#8052be" stroke="#fff"><title>894.38 MiB</title></circle>
+<circle cx="755.3" cy="331" r="3" fill="#8052be" stroke="#fff"><title>868.73 MiB</title></circle>
+<circle cx="787.2" cy="331" r="3" fill="#8052be" stroke="#fff"><title>1003.31 MiB</title></circle>
+<circle cx="773.4" cy="331" r="3" fill="#8052be" stroke="#fff"><title>945.25 MiB</title></circle>
+<text x="468" y="388">20 spaces</text>
+<rect x="549" y="378" height="12" width="220.1" fill="#355575" rx="3"/>
+<text x="817" y="389">926.9</text>
+<circle cx="767.7" cy="384" r="3" fill="#355575" stroke="#fff"><title>921.28 MiB</title></circle>
+<circle cx="779.8" cy="384" r="3" fill="#355575" stroke="#fff"><title>972.0 MiB</title></circle>
+<circle cx="785.5" cy="384" r="3" fill="#355575" stroke="#fff"><title>996.27 MiB</title></circle>
+<circle cx="769.1" cy="384" r="3" fill="#355575" stroke="#fff"><title>926.86 MiB</title></circle>
+<circle cx="767.3" cy="384" r="3" fill="#355575" stroke="#fff"><title>919.52 MiB</title></circle>
+<rect x="549" y="400" height="12" width="227.3" fill="#8052be" rx="3"/>
+<text x="817" y="411">957.2</text>
+<circle cx="750.2" cy="406" r="3" fill="#8052be" stroke="#fff"><title>847.33 MiB</title></circle>
+<circle cx="763.4" cy="406" r="3" fill="#8052be" stroke="#fff"><title>903.16 MiB</title></circle>
+<circle cx="779.2" cy="406" r="3" fill="#8052be" stroke="#fff"><title>969.54 MiB</title></circle>
+<circle cx="804.0" cy="406" r="3" fill="#8052be" stroke="#fff"><title>1074.01 MiB</title></circle>
+<circle cx="776.3" cy="406" r="3" fill="#8052be" stroke="#fff"><title>957.2 MiB</title></circle>
+<text x="28" y="513" font-size="17" font-weight="600">After one restore (MiB)</text>
+<text x="28" y="543">2 spaces</text>
+<rect x="109" y="533" height="12" width="166.0" fill="#355575" rx="3"/>
+<text x="377" y="544">699.1</text>
+<circle cx="269.9" cy="539" r="3" fill="#355575" stroke="#fff"><title>677.75 MiB</title></circle>
+<circle cx="275.6" cy="539" r="3" fill="#355575" stroke="#fff"><title>701.5 MiB</title></circle>
+<circle cx="275.1" cy="539" r="3" fill="#355575" stroke="#fff"><title>699.37 MiB</title></circle>
+<circle cx="275.0" cy="539" r="3" fill="#355575" stroke="#fff"><title>699.06 MiB</title></circle>
+<circle cx="274.6" cy="539" r="3" fill="#355575" stroke="#fff"><title>697.26 MiB</title></circle>
+<rect x="109" y="555" height="12" width="164.2" fill="#8052be" rx="3"/>
+<text x="377" y="566">691.5</text>
+<circle cx="271.8" cy="561" r="3" fill="#8052be" stroke="#fff"><title>685.8 MiB</title></circle>
+<circle cx="274.3" cy="561" r="3" fill="#8052be" stroke="#fff"><title>696.35 MiB</title></circle>
+<circle cx="273.2" cy="561" r="3" fill="#8052be" stroke="#fff"><title>691.55 MiB</title></circle>
+<circle cx="279.7" cy="561" r="3" fill="#8052be" stroke="#fff"><title>718.88 MiB</title></circle>
+<circle cx="272.8" cy="561" r="3" fill="#8052be" stroke="#fff"><title>689.64 MiB</title></circle>
+<text x="28" y="618">5 spaces</text>
+<rect x="109" y="608" height="12" width="172.6" fill="#355575" rx="3"/>
+<text x="377" y="619">727.0</text>
+<circle cx="283.4" cy="614" r="3" fill="#355575" stroke="#fff"><title>734.49 MiB</title></circle>
+<circle cx="282.5" cy="614" r="3" fill="#355575" stroke="#fff"><title>730.51 MiB</title></circle>
+<circle cx="281.6" cy="614" r="3" fill="#355575" stroke="#fff"><title>727.02 MiB</title></circle>
+<circle cx="280.3" cy="614" r="3" fill="#355575" stroke="#fff"><title>721.58 MiB</title></circle>
+<circle cx="280.2" cy="614" r="3" fill="#355575" stroke="#fff"><title>721.14 MiB</title></circle>
+<rect x="109" y="630" height="12" width="174.3" fill="#8052be" rx="3"/>
+<text x="377" y="641">733.9</text>
+<circle cx="283.3" cy="636" r="3" fill="#8052be" stroke="#fff"><title>733.85 MiB</title></circle>
+<circle cx="288.4" cy="636" r="3" fill="#8052be" stroke="#fff"><title>755.38 MiB</title></circle>
+<circle cx="283.1" cy="636" r="3" fill="#8052be" stroke="#fff"><title>733.38 MiB</title></circle>
+<circle cx="279.5" cy="636" r="3" fill="#8052be" stroke="#fff"><title>717.95 MiB</title></circle>
+<circle cx="307.8" cy="636" r="3" fill="#8052be" stroke="#fff"><title>837.39 MiB</title></circle>
+<text x="28" y="693">10 spaces</text>
+<rect x="109" y="683" height="12" width="228.1" fill="#355575" rx="3"/>
+<text x="377" y="694">960.6</text>
+<circle cx="337.1" cy="689" r="3" fill="#355575" stroke="#fff"><title>960.58 MiB</title></circle>
+<circle cx="332.2" cy="689" r="3" fill="#355575" stroke="#fff"><title>940.18 MiB</title></circle>
+<circle cx="347.2" cy="689" r="3" fill="#355575" stroke="#fff"><title>1003.29 MiB</title></circle>
+<circle cx="321.9" cy="689" r="3" fill="#355575" stroke="#fff"><title>896.51 MiB</title></circle>
+<circle cx="344.0" cy="689" r="3" fill="#355575" stroke="#fff"><title>989.5 MiB</title></circle>
+<rect x="109" y="705" height="12" width="222.7" fill="#8052be" rx="3"/>
+<text x="377" y="716">938.0</text>
+<circle cx="336.1" cy="711" r="3" fill="#8052be" stroke="#fff"><title>956.61 MiB</title></circle>
+<circle cx="320.8" cy="711" r="3" fill="#8052be" stroke="#fff"><title>891.82 MiB</title></circle>
+<circle cx="314.6" cy="711" r="3" fill="#8052be" stroke="#fff"><title>865.88 MiB</title></circle>
+<circle cx="346.8" cy="711" r="3" fill="#8052be" stroke="#fff"><title>1001.62 MiB</title></circle>
+<circle cx="331.7" cy="711" r="3" fill="#8052be" stroke="#fff"><title>938.03 MiB</title></circle>
+<text x="28" y="768">20 spaces</text>
+<rect x="109" y="758" height="12" width="221.8" fill="#355575" rx="3"/>
+<text x="377" y="769">934.1</text>
+<circle cx="327.2" cy="764" r="3" fill="#355575" stroke="#fff"><title>919.06 MiB</title></circle>
+<circle cx="341.5" cy="764" r="3" fill="#355575" stroke="#fff"><title>979.05 MiB</title></circle>
+<circle cx="345.5" cy="764" r="3" fill="#355575" stroke="#fff"><title>996.19 MiB</title></circle>
+<circle cx="330.8" cy="764" r="3" fill="#355575" stroke="#fff"><title>934.12 MiB</title></circle>
+<circle cx="327.1" cy="764" r="3" fill="#355575" stroke="#fff"><title>918.57 MiB</title></circle>
+<rect x="109" y="780" height="12" width="225.8" fill="#8052be" rx="3"/>
+<text x="377" y="791">950.9</text>
+<circle cx="309.8" cy="786" r="3" fill="#8052be" stroke="#fff"><title>845.62 MiB</title></circle>
+<circle cx="328.1" cy="786" r="3" fill="#8052be" stroke="#fff"><title>922.84 MiB</title></circle>
+<circle cx="335.7" cy="786" r="3" fill="#8052be" stroke="#fff"><title>954.57 MiB</title></circle>
+<circle cx="364.0" cy="786" r="3" fill="#8052be" stroke="#fff"><title>1073.92 MiB</title></circle>
+<circle cx="334.8" cy="786" r="3" fill="#8052be" stroke="#fff"><title>950.88 MiB</title></circle>
+<text x="468" y="513" font-size="17" font-weight="600">Time to restore (ms)</text>
+<text x="468" y="543">2 spaces</text>
+<rect x="549" y="533" height="12" width="64.6" fill="#355575" rx="3"/>
+<text x="817" y="544">131.1</text>
+<circle cx="613.6" cy="539" r="3" fill="#355575" stroke="#fff"><title>131.07 ms</title></circle>
+<circle cx="613.7" cy="539" r="3" fill="#355575" stroke="#fff"><title>131.09 ms</title></circle>
+<circle cx="611.0" cy="539" r="3" fill="#355575" stroke="#fff"><title>125.67 ms</title></circle>
+<circle cx="611.3" cy="539" r="3" fill="#355575" stroke="#fff"><title>126.35 ms</title></circle>
+<circle cx="614.0" cy="539" r="3" fill="#355575" stroke="#fff"><title>131.82 ms</title></circle>
+<rect x="549" y="555" height="12" width="71.8" fill="#8052be" rx="3"/>
+<text x="817" y="566">145.5</text>
+<circle cx="629.5" cy="561" r="3" fill="#8052be" stroke="#fff"><title>163.28 ms</title></circle>
+<circle cx="621.6" cy="561" r="3" fill="#8052be" stroke="#fff"><title>147.24 ms</title></circle>
+<circle cx="619.7" cy="561" r="3" fill="#8052be" stroke="#fff"><title>143.35 ms</title></circle>
+<circle cx="606.6" cy="561" r="3" fill="#8052be" stroke="#fff"><title>116.69 ms</title></circle>
+<circle cx="620.8" cy="561" r="3" fill="#8052be" stroke="#fff"><title>145.54 ms</title></circle>
+<text x="468" y="618">5 spaces</text>
+<rect x="549" y="608" height="12" width="82.4" fill="#355575" rx="3"/>
+<text x="817" y="619">167.0</text>
+<circle cx="685.8" cy="614" r="3" fill="#355575" stroke="#fff"><title>277.37 ms</title></circle>
+<circle cx="622.1" cy="614" r="3" fill="#355575" stroke="#fff"><title>148.28 ms</title></circle>
+<circle cx="631.4" cy="614" r="3" fill="#355575" stroke="#fff"><title>167.02 ms</title></circle>
+<circle cx="643.3" cy="614" r="3" fill="#355575" stroke="#fff"><title>191.21 ms</title></circle>
+<circle cx="608.0" cy="614" r="3" fill="#355575" stroke="#fff"><title>119.53 ms</title></circle>
+<rect x="549" y="630" height="12" width="78.0" fill="#8052be" rx="3"/>
+<text x="817" y="641">158.1</text>
+<circle cx="645.1" cy="636" r="3" fill="#8052be" stroke="#fff"><title>194.93 ms</title></circle>
+<circle cx="615.7" cy="636" r="3" fill="#8052be" stroke="#fff"><title>135.16 ms</title></circle>
+<circle cx="627.0" cy="636" r="3" fill="#8052be" stroke="#fff"><title>158.08 ms</title></circle>
+<circle cx="643.9" cy="636" r="3" fill="#8052be" stroke="#fff"><title>192.38 ms</title></circle>
+<circle cx="611.5" cy="636" r="3" fill="#8052be" stroke="#fff"><title>126.65 ms</title></circle>
+<text x="468" y="693">10 spaces</text>
+<rect x="549" y="683" height="12" width="62.7" fill="#355575" rx="3"/>
+<text x="817" y="694">127.1</text>
+<circle cx="630.2" cy="689" r="3" fill="#355575" stroke="#fff"><title>164.58 ms</title></circle>
+<circle cx="610.6" cy="689" r="3" fill="#355575" stroke="#fff"><title>124.89 ms</title></circle>
+<circle cx="624.0" cy="689" r="3" fill="#355575" stroke="#fff"><title>152.1 ms</title></circle>
+<circle cx="611.7" cy="689" r="3" fill="#355575" stroke="#fff"><title>127.1 ms</title></circle>
+<circle cx="609.3" cy="689" r="3" fill="#355575" stroke="#fff"><title>122.33 ms</title></circle>
+<rect x="549" y="705" height="12" width="60.0" fill="#8052be" rx="3"/>
+<text x="817" y="716">121.6</text>
+<circle cx="615.5" cy="711" r="3" fill="#8052be" stroke="#fff"><title>134.79 ms</title></circle>
+<circle cx="604.1" cy="711" r="3" fill="#8052be" stroke="#fff"><title>111.74 ms</title></circle>
+<circle cx="610.0" cy="711" r="3" fill="#8052be" stroke="#fff"><title>123.69 ms</title></circle>
+<circle cx="607.7" cy="711" r="3" fill="#8052be" stroke="#fff"><title>118.96 ms</title></circle>
+<circle cx="609.0" cy="711" r="3" fill="#8052be" stroke="#fff"><title>121.59 ms</title></circle>
+<text x="468" y="768">20 spaces</text>
+<rect x="549" y="758" height="12" width="127.4" fill="#355575" rx="3"/>
+<text x="817" y="769">258.3</text>
+<circle cx="611.6" cy="764" r="3" fill="#355575" stroke="#fff"><title>126.91 ms</title></circle>
+<circle cx="733.2" cy="764" r="3" fill="#355575" stroke="#fff"><title>373.55 ms</title></circle>
+<circle cx="664.8" cy="764" r="3" fill="#355575" stroke="#fff"><title>234.76 ms</title></circle>
+<circle cx="748.3" cy="764" r="3" fill="#355575" stroke="#fff"><title>404.07 ms</title></circle>
+<circle cx="676.4" cy="764" r="3" fill="#355575" stroke="#fff"><title>258.3 ms</title></circle>
+<rect x="549" y="780" height="12" width="234.0" fill="#8052be" rx="3"/>
+<text x="817" y="791">474.4</text>
+<circle cx="614.6" cy="786" r="3" fill="#8052be" stroke="#fff"><title>132.95 ms</title></circle>
+<circle cx="621.8" cy="786" r="3" fill="#8052be" stroke="#fff"><title>147.56 ms</title></circle>
+<circle cx="804.0" cy="786" r="3" fill="#8052be" stroke="#fff"><title>517.04 ms</title></circle>
+<circle cx="792.2" cy="786" r="3" fill="#8052be" stroke="#fff"><title>493.11 ms</title></circle>
+<circle cx="783.0" cy="786" r="3" fill="#8052be" stroke="#fff"><title>474.37 ms</title></circle>
+<text x="28" y="893" font-size="17" font-weight="600">Loaded parent (MiB)</text>
+<text x="28" y="923">2 spaces</text>
+<rect x="109" y="913" height="12" width="234.8" fill="#355575" rx="3"/>
+<text x="377" y="924">529.6</text>
+<circle cx="342.4" cy="919" r="3" fill="#355575" stroke="#fff"><title>526.46 MiB</title></circle>
+<circle cx="343.9" cy="919" r="3" fill="#355575" stroke="#fff"><title>529.8 MiB</title></circle>
+<circle cx="343.8" cy="919" r="3" fill="#355575" stroke="#fff"><title>529.6 MiB</title></circle>
+<circle cx="344.0" cy="919" r="3" fill="#355575" stroke="#fff"><title>530.09 MiB</title></circle>
+<circle cx="342.8" cy="919" r="3" fill="#355575" stroke="#fff"><title>527.48 MiB</title></circle>
+<rect x="109" y="935" height="12" width="234.2" fill="#8052be" rx="3"/>
+<text x="377" y="946">528.4</text>
+<circle cx="334.7" cy="941" r="3" fill="#8052be" stroke="#fff"><title>509.07 MiB</title></circle>
+<circle cx="342.9" cy="941" r="3" fill="#8052be" stroke="#fff"><title>527.7 MiB</title></circle>
+<circle cx="345.8" cy="941" r="3" fill="#8052be" stroke="#fff"><title>534.24 MiB</title></circle>
+<circle cx="345.1" cy="941" r="3" fill="#8052be" stroke="#fff"><title>532.54 MiB</title></circle>
+<circle cx="343.2" cy="941" r="3" fill="#8052be" stroke="#fff"><title>528.41 MiB</title></circle>
+<text x="28" y="998">5 spaces</text>
+<rect x="109" y="988" height="12" width="206.3" fill="#355575" rx="3"/>
+<text x="377" y="999">465.5</text>
+<circle cx="314.9" cy="994" r="3" fill="#355575" stroke="#fff"><title>464.56 MiB</title></circle>
+<circle cx="315.3" cy="994" r="3" fill="#355575" stroke="#fff"><title>465.48 MiB</title></circle>
+<circle cx="316.6" cy="994" r="3" fill="#355575" stroke="#fff"><title>468.29 MiB</title></circle>
+<circle cx="315.1" cy="994" r="3" fill="#355575" stroke="#fff"><title>464.87 MiB</title></circle>
+<circle cx="321.0" cy="994" r="3" fill="#355575" stroke="#fff"><title>478.23 MiB</title></circle>
+<rect x="109" y="1010" height="12" width="209.0" fill="#8052be" rx="3"/>
+<text x="377" y="1021">471.4</text>
+<circle cx="314.9" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>464.52 MiB</title></circle>
+<circle cx="318.0" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>471.41 MiB</title></circle>
+<circle cx="325.3" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>487.84 MiB</title></circle>
+<circle cx="316.9" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>469.07 MiB</title></circle>
+<circle cx="361.4" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>569.42 MiB</title></circle>
+<text x="28" y="1073">10 spaces</text>
+<rect x="109" y="1063" height="12" width="221.3" fill="#355575" rx="3"/>
+<text x="377" y="1074">499.2</text>
+<circle cx="332.5" cy="1069" r="3" fill="#355575" stroke="#fff"><title>504.16 MiB</title></circle>
+<circle cx="329.7" cy="1069" r="3" fill="#355575" stroke="#fff"><title>497.93 MiB</title></circle>
+<circle cx="330.4" cy="1069" r="3" fill="#355575" stroke="#fff"><title>499.39 MiB</title></circle>
+<circle cx="327.9" cy="1069" r="3" fill="#355575" stroke="#fff"><title>493.81 MiB</title></circle>
+<circle cx="330.3" cy="1069" r="3" fill="#355575" stroke="#fff"><title>499.21 MiB</title></circle>
+<rect x="109" y="1085" height="12" width="222.3" fill="#8052be" rx="3"/>
+<text x="377" y="1096">501.6</text>
+<circle cx="331.3" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>501.56 MiB</title></circle>
+<circle cx="329.2" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>496.71 MiB</title></circle>
+<circle cx="329.8" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>498.04 MiB</title></circle>
+<circle cx="333.0" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>505.34 MiB</title></circle>
+<circle cx="332.0" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>503.07 MiB</title></circle>
+<text x="28" y="1148">20 spaces</text>
+<rect x="109" y="1138" height="12" width="229.8" fill="#355575" rx="3"/>
+<text x="377" y="1149">518.4</text>
+<circle cx="330.7" cy="1144" r="3" fill="#355575" stroke="#fff"><title>500.08 MiB</title></circle>
+<circle cx="322.5" cy="1144" r="3" fill="#355575" stroke="#fff"><title>481.69 MiB</title></circle>
+<circle cx="355.8" cy="1144" r="3" fill="#355575" stroke="#fff"><title>556.67 MiB</title></circle>
+<circle cx="338.8" cy="1144" r="3" fill="#355575" stroke="#fff"><title>518.36 MiB</title></circle>
+<circle cx="345.1" cy="1144" r="3" fill="#355575" stroke="#fff"><title>532.67 MiB</title></circle>
+<rect x="109" y="1160" height="12" width="234.3" fill="#8052be" rx="3"/>
+<text x="377" y="1171">528.6</text>
+<circle cx="343.3" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>528.65 MiB</title></circle>
+<circle cx="333.5" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>506.41 MiB</title></circle>
+<circle cx="323.0" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>482.78 MiB</title></circle>
+<circle cx="358.6" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>563.07 MiB</title></circle>
+<circle cx="364.0" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>575.24 MiB</title></circle>
+<text x="468" y="893" font-size="17" font-weight="600">Loaded content (MiB)</text>
+<text x="468" y="923">2 spaces</text>
+<rect x="549" y="913" height="12" width="73.7" fill="#355575" rx="3"/>
+<text x="817" y="924">374.1</text>
+<circle cx="622.7" cy="919" r="3" fill="#355575" stroke="#fff"><title>374.09 MiB</title></circle>
+<circle cx="622.6" cy="919" r="3" fill="#355575" stroke="#fff"><title>373.17 MiB</title></circle>
+<circle cx="623.6" cy="919" r="3" fill="#355575" stroke="#fff"><title>378.33 MiB</title></circle>
+<circle cx="623.0" cy="919" r="3" fill="#355575" stroke="#fff"><title>375.49 MiB</title></circle>
+<circle cx="622.6" cy="919" r="3" fill="#355575" stroke="#fff"><title>373.35 MiB</title></circle>
+<rect x="549" y="935" height="12" width="74.5" fill="#8052be" rx="3"/>
+<text x="817" y="946">377.9</text>
+<circle cx="622.9" cy="941" r="3" fill="#8052be" stroke="#fff"><title>374.83 MiB</title></circle>
+<circle cx="623.5" cy="941" r="3" fill="#8052be" stroke="#fff"><title>377.95 MiB</title></circle>
+<circle cx="623.9" cy="941" r="3" fill="#8052be" stroke="#fff"><title>379.75 MiB</title></circle>
+<circle cx="622.8" cy="941" r="3" fill="#8052be" stroke="#fff"><title>374.47 MiB</title></circle>
+<circle cx="623.7" cy="941" r="3" fill="#8052be" stroke="#fff"><title>379.18 MiB</title></circle>
+<text x="468" y="998">5 spaces</text>
+<rect x="549" y="988" height="12" width="159.3" fill="#355575" rx="3"/>
+<text x="817" y="999">808.0</text>
+<circle cx="709.5" cy="994" r="3" fill="#355575" stroke="#fff"><title>814.19 MiB</title></circle>
+<circle cx="701.9" cy="994" r="3" fill="#355575" stroke="#fff"><title>775.49 MiB</title></circle>
+<circle cx="708.0" cy="994" r="3" fill="#355575" stroke="#fff"><title>806.52 MiB</title></circle>
+<circle cx="708.3" cy="994" r="3" fill="#355575" stroke="#fff"><title>808.05 MiB</title></circle>
+<circle cx="712.4" cy="994" r="3" fill="#355575" stroke="#fff"><title>828.83 MiB</title></circle>
+<rect x="549" y="1010" height="12" width="161.0" fill="#8052be" rx="3"/>
+<text x="817" y="1021">817.0</text>
+<circle cx="710.0" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>817.04 MiB</title></circle>
+<circle cx="708.8" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>810.71 MiB</title></circle>
+<circle cx="710.0" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>816.73 MiB</title></circle>
+<circle cx="710.2" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>818.03 MiB</title></circle>
+<circle cx="712.4" cy="1016" r="3" fill="#8052be" stroke="#fff"><title>829.18 MiB</title></circle>
+<text x="468" y="1073">10 spaces</text>
+<rect x="549" y="1063" height="12" width="253.3" fill="#355575" rx="3"/>
+<text x="817" y="1074">1285.0</text>
+<circle cx="798.6" cy="1069" r="3" fill="#355575" stroke="#fff"><title>1266.48 MiB</title></circle>
+<circle cx="803.3" cy="1069" r="3" fill="#355575" stroke="#fff"><title>1290.32 MiB</title></circle>
+<circle cx="803.2" cy="1069" r="3" fill="#355575" stroke="#fff"><title>1289.43 MiB</title></circle>
+<circle cx="802.3" cy="1069" r="3" fill="#355575" stroke="#fff"><title>1284.95 MiB</title></circle>
+<circle cx="796.1" cy="1069" r="3" fill="#355575" stroke="#fff"><title>1253.67 MiB</title></circle>
+<rect x="549" y="1085" height="12" width="253.7" fill="#8052be" rx="3"/>
+<text x="817" y="1096">1287.1</text>
+<circle cx="798.5" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>1265.77 MiB</title></circle>
+<circle cx="802.9" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>1288.28 MiB</title></circle>
+<circle cx="802.7" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>1287.08 MiB</title></circle>
+<circle cx="804.0" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>1293.71 MiB</title></circle>
+<circle cx="801.3" cy="1091" r="3" fill="#8052be" stroke="#fff"><title>1280.16 MiB</title></circle>
+<text x="468" y="1148">20 spaces</text>
+<rect x="549" y="1138" height="12" width="194.6" fill="#355575" rx="3"/>
+<text x="817" y="1149">987.2</text>
+<circle cx="755.8" cy="1144" r="3" fill="#355575" stroke="#fff"><title>1049.23 MiB</title></circle>
+<circle cx="741.4" cy="1144" r="3" fill="#355575" stroke="#fff"><title>976.33 MiB</title></circle>
+<circle cx="747.5" cy="1144" r="3" fill="#355575" stroke="#fff"><title>1006.86 MiB</title></circle>
+<circle cx="736.7" cy="1144" r="3" fill="#355575" stroke="#fff"><title>952.35 MiB</title></circle>
+<circle cx="743.6" cy="1144" r="3" fill="#355575" stroke="#fff"><title>987.23 MiB</title></circle>
+<rect x="549" y="1160" height="12" width="191.6" fill="#8052be" rx="3"/>
+<text x="817" y="1171">972.1</text>
+<circle cx="755.6" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>1048.12 MiB</title></circle>
+<circle cx="754.5" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>1042.56 MiB</title></circle>
+<circle cx="740.6" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>972.13 MiB</title></circle>
+<circle cx="730.4" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>920.41 MiB</title></circle>
+<circle cx="738.2" cy="1166" r="3" fill="#8052be" stroke="#fff"><title>960.1 MiB</title></circle>
+</g></svg>
