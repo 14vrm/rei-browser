@@ -177,7 +177,7 @@ jobs:
           npm run build
           elapsed=$(( $(date +%s) - started ))
           echo "Compiler profile $REI_BUILD_PROFILE, LTO $REI_LTO, build time $elapsed seconds, revision $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-          sccache --show-stats >> "$GITHUB_STEP_SUMMARY"
+          "$SCCACHE_PATH" --show-stats >> "$GITHUB_STEP_SUMMARY"
           npm run package
           mv dist/*.en-US.win64.zip rei-b6-win64.zip
           python3 scripts/verify-rei.py rei-b6-win64.zip

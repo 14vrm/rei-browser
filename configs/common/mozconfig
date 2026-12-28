@@ -84,10 +84,17 @@ esac
 
 # Instrumented and profile-use builds must not reuse unprofiled objects.
 if test "$REI_PGO" = off && test "$REI_CACHE" != off; then
-  if command -v sccache >/dev/null 2>&1; then
-    ac_add_options --with-ccache=sccache
+  # A bare "sccache" lets Gecko prefer its bootstrapped client, which may
+  # speak a different protocol from the one collecting CI statistics.
+  if test -n "$SCCACHE_PATH" && test -x "$SCCACHE_PATH"; then
+    rei_sccache=$SCCACHE_PATH
+  else
+    rei_sccache=$(command -v sccache || true)
+  fi
+  if test -n "$rei_sccache"; then
+    ac_add_options --with-ccache="$rei_sccache"
     if test "$CARGO_INCREMENTAL" = 0; then
-      mk_add_options 'export RUSTC_WRAPPER=sccache'
+      mk_add_options "export RUSTC_WRAPPER=$rei_sccache"
     fi
   elif test "$REI_CACHE" = required; then
     echo "Expected sccache on PATH" >&2

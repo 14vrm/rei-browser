@@ -53,8 +53,10 @@ REI_PGO_VALIDATED=1 profile release off use > "$tmp/use"
 grep -qx -- '--enable-profile-use=cross' "$tmp/use"
 profile release off generate > "$tmp/gen"
 grep -qx -- '--enable-profile-generate=cross' "$tmp/gen"
-sccache() { return 0; }
+SCCACHE_PATH=$tmp/sccache
+echo '#!/bin/sh' > "$SCCACHE_PATH"
+chmod +x "$SCCACHE_PATH"
 REI_CACHE=required GITHUB_ACTIONS=true profile development off off > "$tmp/ci"
-grep -qx -- '--with-ccache=sccache' "$tmp/ci"
-grep -qx 'export RUSTC_WRAPPER=sccache' "$tmp/ci"
+grep -Fqx -- "--with-ccache=$SCCACHE_PATH" "$tmp/ci"
+grep -Fqx "export RUSTC_WRAPPER=$SCCACHE_PATH" "$tmp/ci"
 echo "Rei compiler profile tests passed"
