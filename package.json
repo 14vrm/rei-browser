@@ -53,7 +53,7 @@
   },
   "homepage": "https://github.com/14vrm/rei-browser#readme",
   "devDependencies": {
-    "@babel/preset-typescript": "^7.27.0",
+    "@babel/preset-typescript": "^8.1.8",
     "@zen-browser/prettier": "^3.9.3",
     "@zen-browser/surfer": "^1.14.9",
     "formal-git": "^1.2.9",
