@@ -128,3 +128,9 @@ direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.204+00:00,477,4,0,scrip
 direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.233+00:00,506,4,0,pageshow,visible,
 direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.299+00:00,572,4,0,SSTabRestored,,
 move-c,Move tab to workspace,10,2,2026-12-29T13:00:48.101+00:00,48,5,1,TabSwitchDone,,
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.536+00:00,32,incoming placeholder,0,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:331:39
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.549+00:00,45,101,0,visibility,hidden,
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.593+00:00,89,101,0,visibility,visible,
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.597+00:00,93,101,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.718+00:00,214,95,19,visibility,hidden,
+menu-package,Open in Space menu (compiled b7),100,20,2026-12-29T15:48:07.733+00:00,229,101,0,TabSwitchDone,,

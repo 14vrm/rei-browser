@@ -103,17 +103,21 @@ Pooling both 20-space series, loaded commit rose 1.13% (1576.87 / 1594.65). With
 
 ## Which UI actions activate an extra tab?
 
-The [event log](../tools/benchmarks/memory/results/b7/ui-activations.csv) separates the stock Windows b7 ThinLTO package (da81aae) and a disposable copy with only the Little Window service replaced (b7a4406). The installed profile was never used. The trace observes top-level loopback pages, selection stacks and SessionStore events through two seconds after each action. It does not measure full browser startup or prove a latency distribution. Fixture and workspace numbers start at zero. The starting tab count excludes the incoming Little Window and any additional media fixture.
+The [event log](../tools/benchmarks/memory/results/b7/ui-activations.csv) compares the stock Windows b7 ThinLTO package (da81aae), a disposable service overlay (b7a4406) and the [rebuilt Windows x64 ThinLTO package](https://github.com/14vrm/rei-browser/actions/runs/52533178593) (e71c41c, BuildID 20261229135323). The installed profile was never used. The trace observes top-level loopback pages, selection stacks and SessionStore events through two seconds after each action. It does not measure full browser startup or prove a latency distribution. Fixture and workspace numbers start at zero. The starting tab count excludes the incoming Little Window and any additional media fixture.
 
-**Little Window → Open in Space** was the only confirmed extra workspace-tab restoration. The test populated the saved spaces, opened an actual Little Window on fixture 101 and dispatched the destination menu item's command. The regular window held 100 tabs across 20 spaces. It started on fixture 95 in space 19. Space 0 remembered fixture 0. Both copies started with 97 pending tabs.
+**Little Window → Open in Space** was the only confirmed extra workspace-tab restoration. The test populated the saved spaces, opened an actual Little Window on fixture 101 and dispatched the destination menu item's command. The regular window held 100 tabs across 20 spaces. It started on fixture 95 in space 19. Space 0 remembered fixture 0. All three runs started with 97 pending tabs.
 
-| Observation from command trace | Stock b7 | Service overlay |
-| --- | ---: | ---: |
-| Tab 0 selected | 45 ms | never |
-| Tab 0 visible pageshow | 289 ms | never |
-| Incoming live document visible | 439 ms | 111 ms |
-| Incoming tab selected | 456 ms | 116 ms |
-| Pending after transfer | 96 | 97 |
+| Observation from command trace | Stock b7 | Service overlay | Compiled b7 |
+| --- | ---: | ---: | ---: |
+| Tab 0 selected | 45 ms | never | never |
+| Tab 0 visible pageshow | 289 ms | never | never |
+| Incoming live document visible | 439 ms | 111 ms | 89 ms |
+| Incoming tab selected | 456 ms | 116 ms | 93 ms |
+| Pending after transfer | 96 | 97 | 97 |
+
+The rebuilt package ran without an overlay. In `menu-package`, adoption inserted a placeholder at +32 ms. Only fixture 101 was selected. TabSwitchDone arrived at +229 ms. No document load or SessionStore restoration occurred. Times start just before popup dispatch, 8 ms before the command in this run.
+
+Run `python tools/benchmarks/memory/verify_open_in_space.py path/to/rei.exe --full` on Windows for the [browser regression test](../tools/benchmarks/memory/verify_open_in_space.py). It locks the destination after menu creation, then tests a nonexistent ID. Both commands returned null and preserved the source and selection. The valid command closed the Little Window and retained the same inner window ID. All 97 pending tabs stayed pending. The smaller 10-tab valid-command control on stock b7 failed as expected with two selections and one restore. The test exercises the lock check without invoking OS authentication.
 
 The unmodified service awaited the switch first. ReiSpaceManager.#animateTabs selected 0, triggering a real restoration. Tabbrowser.adoptTab then selected 101. The latter retained its original document. This was one needless reload followed by a live transfer. The same sequence occurred via the service handler and a smaller menu trial. Individual times reflect event order only.
 
