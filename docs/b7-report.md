@@ -96,3 +96,17 @@ The extracted b7 passed storage and three strict DNS failure tests with no nativ
 [Performance in light mode](b7-images/performance-light.png) · [Dark mode](b7-images/performance-dark.png) · [Five tabs unloaded](b7-images/inactive.png) · [One restored](b7-images/resumed.png) · [All restored](b7-images/restored.png)
 
 The macOS b6 job reached the Mozilla build-complete message at 201 minutes and waited on terminal-notifier until the job limit. Commit e09c329 uses [Gecko's notification opt-out](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/python/mozbuild/mozbuild/base.py) on the hosted runner. The b6 comparison input checks out the exact b6 revision. The b7 product sources are unchanged from da81aae.
+
+## Final cross-platform builds
+
+Every linked job produced a test artifact with the release profile and ThinLTO. No release or tag was published. GitHub retains these artifacts for a limited time.
+
+| Target | b6 | b7 |
+| --- | --- | --- |
+| Windows x64 | [52338969797](https://github.com/14vrm/rei-browser/actions/runs/52338969797) | [52375715718](https://github.com/14vrm/rei-browser/actions/runs/52375715718) |
+| Linux x64 | [52338974899](https://github.com/14vrm/rei-browser/actions/runs/52338974899) | [52375720830](https://github.com/14vrm/rei-browser/actions/runs/52375720830) |
+| macOS ARM64 | [52483245469](https://github.com/14vrm/rei-browser/actions/runs/52483245469) | [52483241249](https://github.com/14vrm/rei-browser/actions/runs/52483241249) |
+
+Both macOS jobs used the corrected workflow at e09c329. The b6 checkout log confirms bab7bfd. The b7 job used e09c329 with unchanged browser sources from da81aae. Apple runner allocation failed several times. The alternate image lacked SDK 27.2 and was rejected. Both successful builds checked the display version and disabled Tor gate inside the mounted DMG. These checks do not establish macOS runtime behavior or platform sandbox safety. Production packages omit the diagnostic Arti integration.
+
+The measurement report was committed at b5421c4. Later documentation-only changes are included in the comparison linked above.
