@@ -71,3 +71,13 @@ The [comparison from b6 to main](https://github.com/14vrm/rei-browser/compare/ba
 - 412c8ab ci: verify packaged display version and disabled Tor gate on all desktop targets
 - cfd9055 test: measure automation startup and browser tree CPU separately from workspace restoration
 - 4dbd605 fix: pluralize hibernation counts and exercise settings across workspace transitions
+
+## Compiled Windows verification
+
+[Windows x64](https://github.com/14vrm/rei-browser/actions/runs/52375715718) and [Linux x64](https://github.com/14vrm/rei-browser/actions/runs/52375720830) passed on da81aae with release ThinLTO. Both jobs verified the packaged display version and disabled Tor gate. The extracted Windows package passed scripts/verify-rei.py. In a fresh profile the executable reported 1.28b7, display b7, build ID 20261228202047. The adaptive test passed video, unsaved form, tab, site, selection, container, restart, reset and private-only exclusions. The separate overlay session test also passed the loopback login redirect, cookie permission across restart, unrelated origin and private isolation checks.
+
+![About Rei in the compiled Windows package](b7-images/about.png)
+
+[Performance in light mode](b7-images/performance-light.png) · [Dark mode](b7-images/performance-dark.png) · [Five tabs unloaded](b7-images/inactive.png) · [One restored](b7-images/resumed.png) · [All restored](b7-images/restored.png)
+
+The macOS b6 job reached the Mozilla build-complete message at 201 minutes and waited on terminal-notifier until the job limit. Commit e09c329 uses [Gecko's notification opt-out](https://github.com/mozilla-firefox/firefox/blob/240969af5975604545e2a230c17bcb3868808f45/python/mozbuild/mozbuild/base.py) on the hosted runner. The b6 comparison input checks out the exact b6 revision. The b7 product sources are unchanged from da81aae.
