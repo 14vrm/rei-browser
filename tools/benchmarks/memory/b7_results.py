@@ -33,7 +33,10 @@ def draw(source, output, names):
 def diagnostics(source, output, names, suffix):
     data = {}
     for prefix in ("idle", "cross"):
-        with (source/f"{prefix}-{suffix}.csv").open() as stream:
+        path = source/f"{prefix}-{suffix}.csv"
+        if prefix == "cross" and suffix == "compiled":
+            path = source/"compiled/spaces-2.csv"
+        with path.open() as stream:
             rows = list(csv.DictReader(stream))
         for build in COLORS:
             if sorted(int(r["pair"]) for r in rows if r["build"] == build) != list(range(1, 6)):
@@ -89,6 +92,8 @@ def render(data, metrics, output, names):
 if __name__ == "__main__":
     draw(HERE/"results/b7", HERE.parents[2]/"docs/b7-images/workspaces.svg",
          ["b6 ThinLTO", "b7 resource overlay on b6"])
+    draw(HERE/"results/b7/compiled", HERE.parents[2]/"docs/b7-images/compiled-workspaces.svg",
+         ["b6 ThinLTO", "b7 ThinLTO"])
     for suffix, label in [("overlay", "b7 resource overlay on b6"), ("compiled", "b7 ThinLTO")]:
         if (HERE/f"results/b7/idle-{suffix}.csv").exists():
             diagnostics(HERE/"results/b7", HERE.parents[2]/f"docs/b7-images/{suffix}.svg",

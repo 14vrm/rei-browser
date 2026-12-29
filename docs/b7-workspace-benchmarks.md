@@ -76,3 +76,27 @@ Across all 24 diagnostic checkpoints each browser reported two contexts, zero cl
     python tools/benchmarks/memory/adaptive.py EXE --spaces 2 --tabs 2 --cycles 100 --trace-restore --out DIR/stress-BUILD.jsonl
     python tools/benchmarks/memory/adaptive.py EXE --spaces 2 --tabs 2 --cycles 200 --diagnostic --out DIR/recovery-BUILD.jsonl
     python tools/benchmarks/memory/workspace_cycles.py --raw DIR
+
+## Compiled release comparison
+
+Control 42560a6 and candidate [da81aae](https://github.com/14vrm/rei-browser/actions/runs/52375715718) are Windows x64 release ThinLTO builds. The candidate reported display b7 and build ID 20261228202047. No overlay was used. Alternate order across five pairs per row, starting with b6. The first invocation ran 2, 5 and 20 spaces. A separate invocation repeated 20 before testing 10. Compare within each row because system conditions varied. The clock advance simulates inactivity. It does not measure actual elapsed background browsing.
+
+Each cell is b6 / b7. The first three measurements are median process-tree private commit in MiB. Restore ends at the requested document and requires changing workspaces. Two pending tabs became loaded in these transitions. Directly resuming a workspace without requesting a different tab is a separate operation, verified in the screenshots.
+
+| Tabs / spaces | Loaded | Inactive | Restored | Switch ms | Document ready ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10 / 2 | 928.42 / 929.20 | 707.30 / 708.80 | 713.63 / 714.70 | 259.18 / 260.84 | 420.84 / 423.62 |
+| 50 / 5 | 1353.79 / 1344.17 | 810.88 / 794.63 | 818.14 / 723.70 | 257.93 / 259.40 | 421.69 / 424.74 |
+| 100 / 20 | 1582.59 / 1597.35 | 1014.29 / 877.95 | 928.24 / 906.10 | 263.52 / 269.13 | 435.64 / 442.70 |
+| 100 / 20 repeat | 1500.66 / 1546.92 | 990.30 / 953.54 | 920.69 / 948.70 | 307.10 / 271.98 | 569.52 / 468.80 |
+| 100 / 10 | 1804.75 / 1782.66 | 991.96 / 998.96 | 999.11 / 950.98 | 260.15 / 262.62 | 436.62 / 422.21 |
+
+Pooling both 20-space series, loaded commit rose 1.13% (1576.87 / 1594.65). With 97 pending tabs, b7 used less in nine of ten pairs. Median inactive commit fell 7.67% (996.12 / 919.74). That reduction shrank from 13.44% to 3.71% between series. Restore medians were 461.38 / 445.12 ms pooled, but b7 was faster in only four pairs. The first series varied from 421.77–515.60 / 394.43–453.16 ms and the second from 454.00–750.48 / 432.65–620.86 ms. The first overlay's large regression did not repeat under this different fixture. The 250 ms target was missed, with the workspace animation occupying most of the path. No causal allocation attribution or general speedup follows.
+
+[All compiled pairs](../tools/benchmarks/memory/results/b7/compiled/) include the second 20-space series as repeat-20.csv. The chart plots the first five pairs per workload.
+
+![Compiled workspace results](b7-images/compiled-workspaces.svg)
+
+[Five independent fresh-profile pairs](../tools/benchmarks/memory/results/b7/idle-compiled.csv) gave median automation readiness of 1812 / 1795 ms and private commit of 570.44 / 571.79 MiB. Background CPU was 6.245 / 6.037% of a logical core. Neither executable initializes Arti. No integrated-backend overhead can be inferred.
+
+![Compiled idle and two-space diagnostics](b7-images/compiled.svg)
