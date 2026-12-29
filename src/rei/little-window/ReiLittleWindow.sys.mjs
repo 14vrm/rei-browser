@@ -275,12 +275,14 @@ class nsZenLittleWindowService {
     }
     const { gBrowser } = aLittleWindow;
     const selectedTab = gBrowser.selectedTab;
-    const tabs = gBrowser.tabs.filter(
-      tab =>
-        !tab.closing &&
-        !tab.hasAttribute("zen-empty-tab") &&
-        !tab.hasAttribute("zen-glance-tab")
-    );
+    const transferable = () =>
+      gBrowser.tabs.filter(
+        tab =>
+          !tab.closing &&
+          !tab.hasAttribute("zen-empty-tab") &&
+          !tab.hasAttribute("zen-glance-tab")
+      );
+    const tabs = transferable();
     if (!tabs.length) {
       return null;
     }
@@ -288,36 +290,75 @@ class nsZenLittleWindowService {
     const target =
       lazy.ZenWindowSync.firstSyncedWindow ?? (await this.#openSpacesWindow());
     const workspaces = target.gZenWorkspaces;
-    if (aSpaceId && !workspaces.getWorkspaceFromId(aSpaceId)) {
-      aSpaceId = null;
-    }
-    const spaceId = aSpaceId ?? workspaces.activeWorkspace;
-    if (workspaces.activeWorkspace !== spaceId) {
-      await workspaces.changeWorkspaceWithID(spaceId);
-    }
+    const origin = workspaces.activeWorkspace;
+    const spaceId = aSpaceId ?? origin;
+    const switching = spaceId !== origin;
 
     await lazy.TabStateFlusher.flushWindow(aLittleWindow);
-    if (aLittleWindow.closed) {
+    if (
+      aLittleWindow.closed ||
+      target.closed ||
+      gBrowser.selectedTab !== selectedTab ||
+      workspaces.activeWorkspace !== origin ||
+      workspaces.isSpaceLocked(spaceId) ||
+      (switching &&
+        (!workspaces.getWorkspaceFromId(spaceId) ||
+          workspaces.isChangingWorkspace))
+    ) {
+      return null;
+    }
+    // Don't close a window whose tabs changed while SessionStore was flushing.
+    const current = transferable();
+    if (
+      current.length !== tabs.length ||
+      current.some((tab, i) => tab !== tabs[i])
+    ) {
       return null;
     }
 
     const spaceContainerId =
       workspaces.getWorkspaceFromId(spaceId)?.containerTabId;
+    let incoming;
     for (const tab of tabs) {
-      if (!tab.isConnected || tab.closing) {
-        continue;
+      if (
+        !tab.isConnected ||
+        tab.closing ||
+        tab.documentGlobal !== aLittleWindow
+      ) {
+        return null;
       }
+      const select = tab === selectedTab || tabs.length === 1;
       const adopted = target.gBrowser.adoptTab(tab, {
-        selectTab: tab === selectedTab || tabs.length == 1,
+        selectTab: select && !switching,
         spaceId,
       });
-      if (spaceContainerId && adopted?.userContextId == spaceContainerId) {
+      if (!adopted) {
+        return null;
+      }
+      if (select) {
+        incoming = adopted;
+      }
+      if (spaceContainerId && adopted.userContextId == spaceContainerId) {
         adopted.setAttribute("zenDefaultUserContextId", "true");
       }
     }
+    if (switching) {
+      // Switching first would restore the destination's previous tab. Give
+      // the workspace selector the live adopted tab before it starts instead.
+      if (
+        !incoming?.isConnected ||
+        incoming.closing ||
+        incoming.getAttribute("zen-workspace-id") !== spaceId ||
+        workspaces.isSpaceLocked(spaceId)
+      ) {
+        return null;
+      }
+      workspaces.lastSelectedWorkspaceTabs[spaceId] = incoming;
+      await workspaces.changeWorkspaceWithID(spaceId);
+    }
     target.focus();
     aLittleWindow._zenReturnsToPreviousApplication = false;
-    if (!aLittleWindow.closed) {
+    if (!aLittleWindow.closed && !transferable().length) {
       aLittleWindow.close();
     }
     return target;
