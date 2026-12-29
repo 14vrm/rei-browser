@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # MPL-2.0. Run only in the disposable Windows cross-build jobs.
 set -euo pipefail
+trap 'echo "::error::Native MAR check failed at line $LINENO: $BASH_COMMAND"' ERR
 [[ $GITHUB_ACTIONS == true && $SURFER_PLATFORM == win32 && $SURFER_COMPAT == x86_64 ]]
 case "$VARIANT" in
   base) offset=0 ;;
@@ -28,18 +29,16 @@ python3 scripts/verify-rei.py "$out/browser.zip"
 work=$(mktemp -d)
 unzip -q "$out/browser.zip" -d "$work"
 app="$work/rei"
-grep -Esq '^#define MOZ_VERIFY_MAR_SIGNATURE 1[[:space:]]*$' \
-  "$dist/../mozilla-config.h" "$dist/include/mozilla-config.h"
-grep -Eq "^BuildID=$MOZ_BUILD_DATE[[:space:]]*$" "$app/application.ini"
-grep -Eq '^Version=1\.28b8[[:space:]]*$' "$app/application.ini"
-grep -Eq '^URL=https://127\.0\.0\.1:48973/' "$app/application.ini"
-grep -Eq '^ACCEPTED_MAR_CHANNEL_IDS=reimar[[:space:]]*$' "$app/update-settings.ini"
-grep -Fq '"app.update.channel", "reimar"' "$app/defaults/pref/channel-prefs.js"
-python3 tools/native-mar/configure.py "$app/updater.exe"
+python3 tools/native-mar/configure.py "$app" "$MOZ_BUILD_DATE"
+header="$dist/../mozilla-config.h"
+if [[ ! -f $header ]]; then header="$dist/include/mozilla-config.h"; fi
+grep -E '^#define MOZ_VERIFY_MAR_SIGNATURE 1[[:space:]]*$' "$header"
 
 if [[ $VARIANT == target ]]; then
   # Leave signing to the offline workstation. No credentials on the runner.
-  cp "$dist/bin/signmar.exe" "$out/"
+  signer="$dist/bin/signmar.exe"
+  if [[ ! -f $signer ]]; then signer="$dist/../modules/libmar/tool/signmar.exe"; fi
+  cp "$signer" "$out/"
   export MAR="$dist/host/bin/mar" MOZ_PRODUCT_VERSION=1.28b8 MAR_CHANNEL_ID=reimar
   bash engine/tools/update-packaging/make_full_update.sh "$out/unsigned.mar" "$app" rei
   "$MAR" -T "$out/unsigned.mar" > "$out/contents.txt"
