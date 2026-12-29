@@ -100,3 +100,35 @@ Pooling both 20-space series, loaded commit rose 1.13% (1576.87 / 1594.65). With
 [Five independent fresh-profile pairs](../tools/benchmarks/memory/results/b7/idle-compiled.csv) gave median automation readiness of 1812 / 1795 ms and private commit of 570.44 / 571.79 MiB. Background CPU was 6.245 / 6.037% of a logical core. Neither executable initializes Arti. No integrated-backend overhead can be inferred.
 
 ![Compiled idle and two-space diagnostics](b7-images/compiled.svg)
+
+## Which UI actions activate an extra tab?
+
+The [event log](../tools/benchmarks/memory/results/b7/ui-activations.csv) separates the stock Windows b7 ThinLTO package (da81aae) and a disposable copy with only the Little Window service replaced (b7a4406). The installed profile was never used. The trace observes top-level loopback pages, selection stacks and SessionStore events through two seconds after each action. It does not measure full browser startup or prove a latency distribution. Fixture and workspace numbers start at zero. The starting tab count excludes the incoming Little Window and any additional media fixture.
+
+**Little Window → Open in Space** was the only confirmed extra workspace-tab restoration. The test populated the saved spaces, opened an actual Little Window on fixture 101 and dispatched the destination menu item's command. The regular window held 100 tabs across 20 spaces. It started on fixture 95 in space 19. Space 0 remembered fixture 0. Both copies started with 97 pending tabs.
+
+| Observation from command trace | Stock b7 | Service overlay |
+| --- | ---: | ---: |
+| Tab 0 selected | 45 ms | never |
+| Tab 0 visible pageshow | 289 ms | never |
+| Incoming live document visible | 439 ms | 111 ms |
+| Incoming tab selected | 456 ms | 116 ms |
+| Pending after transfer | 96 | 97 |
+
+The unmodified service awaited the switch first. ReiSpaceManager.#animateTabs selected 0, triggering a real restoration. Tabbrowser.adoptTab then selected 101. The latter retained its original document. This was one needless reload followed by a live transfer. The same sequence occurred via the service handler and a smaller menu trial. Individual times reflect event order only.
+
+The fix adopts without selecting on cross-space transfers and gives the existing selector the incoming tab as the remembered choice before switching. It checks the destination lock and tab ownership after flushing. Missing or locked destinations leave the source open. A same-space transfer still selected 101. The benchmark, common selector, memory policies and protections were unchanged.
+
+| Other action or entry point | Stock b7 trace |
+| --- | --- |
+| URL bar Switch to Tab controller and URI helper | Each selected and restored 4 only. |
+| Library → Spaces tab click | The copied row selected and restored 4 only. |
+| Picture-in-Picture Back to Tab | A real player closed and the source video became visible. No remembered tab restored. |
+| Sharing card | A media card with a local peer connection focused 4 without a reload. No camera or microphone used. |
+| Direct selection and frame-focus handlers | Each selected 4 only. These are shared paths, not independent tests of every caller. |
+| Pinned integration item | A local provider fixture selected the live anchor 4, then navigated that same tab to item 104. No other tab or pending document was restored. Provider authentication was not tested. |
+| Move Tab to Workspace | The selected tab moved with no additional selection. |
+| Ctrl+Tab | The pending tab from the other space was absent from the list even with pending tabs enabled. No cross-space selection reproduced. |
+| Playback card | Silent media produced no active playback card in headless mode. The separate frame-focus handler was tested, not the full playback card. |
+
+The earlier benchmark intentionally switches to a remembered tab and then requests another one. That sequence remains useful as a two-selection workload. It cannot stand in for a single UI action. The workspace-only and native selective-resume controls restored one tab.

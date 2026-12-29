@@ -1,0 +1,130 @@
+run,action,initial_tabs,workspaces,timestamp_utc,elapsed_ms,fixture,workspace,event,visibility,stack
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.319+00:00,37,0,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.327+00:00,45,0,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.401+00:00,119,0,0,SSTabRestoring,,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.405+00:00,123,0,0,doc-start,,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.411+00:00,129,95,19,visibility,hidden,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.417+00:00,135,0,0,TabSwitchDone,,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.554+00:00,272,0,0,script,visible,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.571+00:00,289,0,0,pageshow,visible,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.581+00:00,299,0,0,SSTabRestored,,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.688+00:00,406,incoming placeholder,0,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.707+00:00,425,101,0,visibility,hidden,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.721+00:00,439,101,0,visibility,visible,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.738+00:00,456,101,0,TabSelect,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9097:7 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.871+00:00,589,0,0,visibility,hidden,
+menu-control,Open in Space menu,100,20,2026-12-29T13:06:39.879+00:00,597,101,0,TabSwitchDone,,
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.664+00:00,33,incoming placeholder,0,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:331:39
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.684+00:00,53,101,0,visibility,hidden,
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.742+00:00,111,101,0,visibility,visible,
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.747+00:00,116,101,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.896+00:00,265,95,19,visibility,hidden,
+menu-final,Open in Space menu (patched),100,20,2026-12-29T13:05:04.924+00:00,293,101,0,TabSwitchDone,,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.818+00:00,30,0,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.834+00:00,46,0,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.908+00:00,120,0,0,SSTabRestoring,,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.911+00:00,123,0,0,doc-start,,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.932+00:00,144,95,19,visibility,hidden,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:33.940+00:00,152,0,0,TabSwitchDone,,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.096+00:00,308,0,0,script,visible,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.111+00:00,323,0,0,pageshow,visible,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.127+00:00,339,0,0,SSTabRestored,,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.160+00:00,372,incoming placeholder,0,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.171+00:00,383,101,0,visibility,hidden,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.182+00:00,394,101,0,visibility,visible,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.195+00:00,407,101,0,TabSelect,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9097:7 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.284+00:00,496,0,0,visibility,hidden,
+little-a,Open in Space handler,100,20,2026-12-29T12:54:34.315+00:00,527,101,0,TabSwitchDone,,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.183+00:00,36,0,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.197+00:00,50,0,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.255+00:00,108,0,0,SSTabRestoring,,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.266+00:00,119,0,0,doc-start,,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.273+00:00,126,5,1,visibility,hidden,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.279+00:00,132,0,0,TabSwitchDone,,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.446+00:00,299,0,0,script,visible,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.467+00:00,320,0,0,pageshow,visible,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.483+00:00,336,0,0,SSTabRestored,,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.520+00:00,373,incoming placeholder,0,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.535+00:00,388,101,0,visibility,hidden,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.551+00:00,404,101,0,visibility,visible,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.565+00:00,418,101,0,TabSelect,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9097:7 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:310:39
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.682+00:00,535,0,0,visibility,hidden,
+menu-e,Open in Space menu (small),10,2,2026-12-29T13:02:00.710+00:00,563,101,0,TabSwitchDone,,
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.808+00:00,10,incoming placeholder,1,TabBrowserInserted,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9080:23 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:331:39
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.822+00:00,24,101,1,visibility,hidden,
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.833+00:00,35,101,1,visibility,visible,
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.844+00:00,46,101,1,TabSelect,,adoptTab@moz-src:///browser/components/tabbrowser/Tabbrowser.sys.mjs:9097:7 | openInSpace@resource:///modules/rei/littlewindow/ReiLittleWindow.sys.mjs:331:39
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.904+00:00,106,5,1,visibility,hidden,
+current-final,Open in current space (patched),10,2,2026-12-29T13:05:25.909+00:00,111,101,1,TabSwitchDone,,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.538+00:00,38,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.548+00:00,48,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.597+00:00,97,4,0,SSTabRestoring,,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.601+00:00,101,4,0,doc-start,,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.620+00:00,120,5,1,visibility,hidden,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.641+00:00,141,4,0,TabSwitchDone,,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.652+00:00,152,4,0,script,visible,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.672+00:00,172,4,0,pageshow,visible,
+address-c,Urlbar switchToTab,10,2,2026-12-29T13:00:27.861+00:00,361,4,0,SSTabRestored,,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.417+00:00,60,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.430+00:00,73,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.491+00:00,134,4,0,SSTabRestoring,,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.493+00:00,136,4,0,doc-start,,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.540+00:00,183,95,19,visibility,hidden,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.546+00:00,189,4,0,TabSwitchDone,,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.560+00:00,203,4,0,script,visible,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.583+00:00,226,4,0,pageshow,visible,
+uri-a,Switch to Tab URI helper,100,20,2026-12-29T12:55:11.676+00:00,319,4,0,SSTabRestored,,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:51.933+00:00,960,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+library-a,Library Spaces click,100,20,2026-12-29T12:55:51.948+00:00,975,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.069+00:00,1096,4,0,SSTabRestoring,,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.072+00:00,1099,4,0,doc-start,,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.078+00:00,1105,95,19,visibility,hidden,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.116+00:00,1143,4,0,script,visible,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.130+00:00,1157,4,0,TabSwitchDone,,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.134+00:00,1161,4,0,pageshow,visible,
+library-a,Library Spaces click,100,20,2026-12-29T12:55:52.149+00:00,1176,4,0,SSTabRestored,,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:37.927+00:00,116,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+frame-a,Frame focus request,100,20,2026-12-29T12:57:37.977+00:00,166,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.185+00:00,374,4,0,SSTabRestoring,,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.193+00:00,382,4,0,doc-start,,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.232+00:00,421,95,19,visibility,hidden,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.389+00:00,578,4,0,TabSwitchDone,,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.438+00:00,627,4,0,script,visible,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.492+00:00,681,4,0,pageshow,visible,
+frame-a,Frame focus request,100,20,2026-12-29T12:57:38.587+00:00,776,4,0,SSTabRestored,,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.628+00:00,38,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.645+00:00,55,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.719+00:00,129,4,0,SSTabRestoring,,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.724+00:00,134,4,0,doc-start,,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.756+00:00,166,95,19,visibility,hidden,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.795+00:00,205,4,0,script,visible,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.817+00:00,227,4,0,pageshow,visible,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.827+00:00,237,4,0,TabSwitchDone,,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.876+00:00,286,4,0,SSTabRestored,,
+integration-a,Integration selection with provider stub,100,20,2026-12-29T12:56:28.923+00:00,333,4,0,provider-open,,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.457+00:00,22,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.459+00:00,24,4,0,visibility,visible,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.544+00:00,109,5,1,visibility,hidden,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.545+00:00,110,4,0,TabSwitchDone,,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.726+00:00,291,4,0,doc-start,,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.732+00:00,297,4,0,visibility,hidden,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.762+00:00,327,4 (item 104),0,script,visible,
+anchor-e,Pinned item loopback navigation,10,2,2026-12-29T13:07:02.773+00:00,338,4 (item 104),0,pageshow,visible,
+piplayer-e,PiP Back to Tab,10,2,2026-12-29T13:02:38.790+00:00,25,6,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+piplayer-e,PiP Back to Tab,10,2,2026-12-29T13:02:38.792+00:00,27,6,0,visibility,visible,
+piplayer-e,PiP Back to Tab,10,2,2026-12-29T13:02:38.904+00:00,139,5,1,visibility,hidden,
+piplayer-e,PiP Back to Tab,10,2,2026-12-29T13:02:38.927+00:00,162,6,0,TabSwitchDone,,
+sharing-c,Sharing card click,10,2,2026-12-29T13:01:08.310+00:00,32,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+sharing-c,Sharing card click,10,2,2026-12-29T13:01:08.313+00:00,35,4,0,visibility,visible,
+sharing-c,Sharing card click,10,2,2026-12-29T13:01:08.451+00:00,173,5,1,visibility,hidden,
+sharing-c,Sharing card click,10,2,2026-12-29T13:01:08.452+00:00,174,4,0,TabSwitchDone,,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:28.824+00:00,97,4,0,TabBrowserInserted,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:28.865+00:00,138,4,0,TabSelect,,#animateTabs@resource:///modules/rei/ReiSpaceManager.mjs:2598:11 | #updateWorkspaceState@resource:///modules/rei/ReiSpaceManager.mjs:2893:28 | #performWorkspaceChange@resource:///modules/rei/ReiSpaceManager.mjs:2160:37
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.029+00:00,302,4,0,SSTabRestoring,,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.035+00:00,308,4,0,doc-start,,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.035+00:00,308,95,19,visibility,hidden,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.089+00:00,362,4,0,TabSwitchDone,,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.204+00:00,477,4,0,script,visible,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.233+00:00,506,4,0,pageshow,visible,
+direct-a,Direct tab selection,100,20,2026-12-29T12:58:29.299+00:00,572,4,0,SSTabRestored,,
+move-c,Move tab to workspace,10,2,2026-12-29T13:00:48.101+00:00,48,5,1,TabSwitchDone,,
