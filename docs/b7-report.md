@@ -12,6 +12,14 @@ The controller checks window ownership, workspace identity, lock state and selec
 
 ## Performance
 
+**Compiled Windows release builds.** In [60 native trials](b7-workspace-benchmarks.md#compiled-release-comparison), 100 tabs across 20 workspaces used 7.67% less median private commit after inactivity in the pooled comparison, with 97 tabs pending. Nine of ten pairs favored b7 at that checkpoint. With all 100 tabs loaded, median commit rose 1.13%. Restoring the target document was faster in four of ten pairs. The 250 ms target was missed. The two 20-space series differed substantially, so these results do not establish a general performance gain.
+
+![Compiled release workloads](b7-images/compiled-workspaces.svg)
+
+In separate overlay diagnostics after 200 cycles and 90 seconds of recovery, b6 settled at 830.80 MiB and b7 at 831.84 MiB. All 24 diagnostic samples reported zero ghost windows. Both retained memory above the starting level. See [cycle data](b7-workspace-benchmarks.md#repeated-two-workspace-restoration).
+
+### Earlier overlay measurements
+
 The [trial records and methodology](b7-workspace-benchmarks.md) distinguish a resource overlay on the b6 Windows executable from a newly linked b7. The initial 40 observations show no consistent reduction in loaded memory. Median restoration improved by 5.35% and 4.34% at five and ten spaces. It regressed by 11.04% and 83.65% at two and twenty spaces. These tests allowed same-space restoration. A separate observer comparison saved about 4 MiB at ten tabs with higher median latency. Neither result establishes a general speedup.
 
 ![First pass by workspace count](b7-images/workspaces.svg)
@@ -71,8 +79,15 @@ The [comparison from b6 to main](https://github.com/14vrm/rei-browser/compare/ba
 - 412c8ab ci: verify packaged display version and disabled Tor gate on all desktop targets
 - cfd9055 test: measure automation startup and browser tree CPU separately from workspace restoration
 - 4dbd605 fix: pluralize hibernation counts and exercise settings across workspace transitions
+- da81aae docs: summarize b7 workspace trials, privacy checks and Arti release blockers
+- 6997b4d test: track two-workspace restoration across 100 cycles and 200-cycle recovery
+- e09c329 ci: suppress blocking Gecko notifications on macOS and allow pinned b6 verification
+- 6321480 docs: verify compiled Windows b7 and capture hibernation and restoration states
+- 87a8ec0 test: compare compiled ThinLTO b6 and b7 over sixty Windows trials
 
 ## Compiled Windows verification
+
+The extracted b7 passed storage and three strict DNS failure tests with no native fallback in reset, timeout or certificate failure scenarios. All 19 tracker-cookie probes reported isolation in the default profile. These are ordinary browser tests. They provide no evidence of OS confinement for the disabled Tor window.
 
 [Windows x64](https://github.com/14vrm/rei-browser/actions/runs/52375715718) and [Linux x64](https://github.com/14vrm/rei-browser/actions/runs/52375720830) passed on da81aae with release ThinLTO. Both jobs verified the packaged display version and disabled Tor gate. The extracted Windows package passed scripts/verify-rei.py. In a fresh profile the executable reported 1.28b7, display b7, build ID 20261228202047. The adaptive test passed video, unsaved form, tab, site, selection, container, restart, reset and private-only exclusions. The separate overlay session test also passed the loopback login redirect, cookie permission across restart, unrelated origin and private isolation checks.
 
