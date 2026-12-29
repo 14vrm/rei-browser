@@ -38,7 +38,7 @@ def until(check):
         time.sleep(.05)
 
 
-def exercise(b, root, a, mode, trial):
+def exercise(b, root, a, mode, trial, *, after_aging=None):
     b.js("window.resizeTo(1280,840)")
     if a.diagnostic:
         b.js("""ChromeUtils.importESModule("chrome://remote/content/shared/WindowManager.sys.mjs")
@@ -160,6 +160,8 @@ def exercise(b, root, a, mode, trial):
             break
     time.sleep(4)
     state=record("aged",hibernated=call(b,"return (await m.overview()).hibernated"))
+    if after_aging is not None:
+        return after_aging(b, root, state)
     if ballast is not None:
         del ballast
         time.sleep(5)
