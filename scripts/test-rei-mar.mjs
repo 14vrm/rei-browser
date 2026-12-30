@@ -1,6 +1,7 @@
 // MPL-2.0
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { reiVerifiedUpdate } from "../tools/native-mar/metadata.mjs";
 
 test("Rei update metadata is authenticated before conversion to native XML", async () => {
@@ -29,4 +30,17 @@ test("Rei update metadata is authenticated before conversion to native XML", asy
     {sha512:"a".repeat(127)}]) {
     await assert.rejects(verify(await sign(change)), /Incompatible/);
   }
+});
+
+test("opening Settings or About never starts an update check", async () => {
+  const read = file => readFile(new URL("../" + file, import.meta.url), "utf8");
+  const updates = await read("src/rei/about/ReiUpdates.sys.mjs");
+  const mount = updates.slice(updates.indexOf("export function mount("));
+  assert.doesNotMatch(mount, /\bcheck\(\)\s*;/);
+  assert.doesNotMatch(mount, /STATE_PENDING|STATE_DOWNLOADING|STATE_STAGING/);
+  const patch = await read(
+    "src/browser/components/preferences/config/about-firefox-mjs.patch"
+  );
+  assert.match(patch, /window\.gAppUpdater = rei\.native \? \{ _appUpdater: rei\.sharedClient\(\) \} : null;/);
+  assert.doesNotMatch(patch, /new appUpdater/);
 });

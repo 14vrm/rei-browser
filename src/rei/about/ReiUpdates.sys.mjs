@@ -110,10 +110,8 @@ export function mount(win, text, button, details) {
     }
   }, { once: true });
   render(...latest);
-  const { STATE_PENDING, STATE_DOWNLOADING, STATE_STAGING } = Ci.nsIApplicationUpdateService;
-  if ([STATE_PENDING, STATE_DOWNLOADING, STATE_STAGING].includes(client.aus.currentState)) {
-    check();
-  }
+  // Opening either window only observes the shared client. It must never
+  // initiate a foreground check; explicit checks come from the button.
   const auto = win.document.getElementById("rei-update-auto");
   if (auto && Services.policies.isAllowed("appUpdate")) {
     auto.parentNode.hidden = false;
