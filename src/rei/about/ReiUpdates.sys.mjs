@@ -100,7 +100,7 @@ export function mount(win, text, button, details) {
     auto.parentNode.hidden = false;
     UpdateUtils.getAppUpdateAutoEnabled().then(value => {
       auto.checked = value;
-      auto.disabled = !Services.policies.isAllowed("appUpdateAuto") ||
+      auto.disabled = UpdateUtils.appUpdateAutoSettingIsLocked() ||
         Services.prefs.prefIsLocked("app.update.auto");
     }).catch(console.error);
     auto.onchange = async () => {
