@@ -2,8 +2,12 @@ name: Rei Browser Windows x64
 on:
   workflow_dispatch:
     inputs:
+      native_mar:
+        description: Build the isolated b8 native MAR test pair (unsigned, loopback only)
+        type: boolean
+        default: false
       build_profile:
-        description: Compiler profile (both produce optimized b7 packages)
+        description: Compiler profile (both produce optimized packages)
         type: choice
         options: [development, release]
         default: development
@@ -20,6 +24,10 @@ permissions:
   contents: read
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(inputs.native_mar && '["base","target"]' || '["standard"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
@@ -60,7 +68,7 @@ jobs:
           sudo apt-get install -y python3 python3-pip dos2unix yasm nasm build-essential libgtk2.0-dev libpython3-dev m4 uuid libasound2-dev libcurl4-openssl-dev libdbus-1-dev libdrm-dev libdbus-glib-1-dev libgtk-3-dev libpulse-dev libx11-xcb-dev libxt-dev xvfb lld llvm --fix-missing
 
       - name: Load Surfer CI setup
-        run: npm run surfer -- ci --brand release --display-version b7
+        run: npm run surfer -- ci --brand release --display-version ${{ inputs.native_mar && 'b8' || 'b7' }}
 
       - name: Download Firefox and dependencies
         run: |
@@ -170,6 +178,7 @@ jobs:
         with:
           version: v0.23.0
       - name: Compile and package Rei Browser
+        if: ${{ !inputs.native_mar }}
         run: |
           export SURFER_PLATFORM=win32 ZEN_CROSS_COMPILING=1 ZEN_RELEASE=1
           df -h .
@@ -182,8 +191,24 @@ jobs:
           mv dist/*.en-US.win64.zip rei-b7-win64.zip
           python3 scripts/verify-rei.py rei-b7-win64.zip
           mv dist/rei.installer.exe rei-b7-setup.exe
+      - name: Compile and verify the Windows native MAR experiment
+        if: inputs.native_mar
+        env:
+          VARIANT: ${{ matrix.variant }}
+          SURFER_PLATFORM: win32
+          ZEN_CROSS_COMPILING: "1"
+          ZEN_RELEASE: "1"
+        run: bash tools/native-mar/build.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: inputs.upload_test_build
+        if: inputs.native_mar && inputs.upload_test_build
+        with:
+          name: rei-b8-win64-mar-${{ matrix.variant }}
+          path: mar-test/
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.upload_test_build && !inputs.native_mar
         with:
           name: rei-b7-win64
           path: |
