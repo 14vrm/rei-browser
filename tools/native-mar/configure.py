@@ -11,7 +11,50 @@ CERTS = {
 }
 
 
+def bind_checker(service):
+    here = Path(__file__).parent
+    key = (here / "metadata.spki").read_text().strip()
+    verifier = (here / "metadata.mjs").read_text().split("export {")[0]
+    text = service.read_text()
+    hook = """if (lazy.UpdateUtils.UpdateChannel !== "reimar" ||
+          Services.appinfo.OS !== "WINNT" ||
+          !Services.appinfo.XPCOMABI.startsWith("x86_64-") ||
+          Services.appinfo.version !== "1.28b8" ||
+          request.status !== 200 ||
+          request.responseURL.split("?")[0] !==
+            "https://127.0.0.1:48973/updates/browser/WINNT_x86_64-msvc-x64/reimar/update.xml") {
+        throw new Error("Unexpected Rei update context");
+      }
+      const xml = await reiVerifiedUpdate(request.responseText, "PUBLIC_KEY",
+        crypto.subtle, Services.appinfo.appBuildID, Date.now());
+      updates = this.#parseUpdates({
+        responseXML: new DOMParser().parseFromString(xml, "application/xml"),
+        responseURL: request.responseURL,
+      });
+      Services.prefs.setStringPref("rei.update.lastVerified", new Date().toISOString());"""
+    digest = """try {
+      const expected = this._patch.getProperty("hashValue");
+      return /^[a-f0-9]{128}$/.test(expected) &&
+        (await IOUtils.computeHexDigest(destination.path, "sha512")) === expected;
+    } catch (error) {
+      LOG("Rei failed to verify the downloaded MAR digest");
+      return false;
+    }"""
+    for old, new in [
+        ("  _verifyDownload() {", "  async _verifyDownload() {"),
+        ("if (this._verifyDownload())", "if (await this._verifyDownload())"),
+        ('LOG("Downloader:_verifyDownload downloaded size == expected size.");\n    return true;', digest),
+        ('request.overrideMimeType("text/xml");', 'request.overrideMimeType("text/plain");'),
+        ("updates = this.#parseUpdates(request);", hook.replace("PUBLIC_KEY", key)),
+    ]:
+        if text.count(old) != 1:
+            raise ValueError("Review Firefox update checker changes")
+        text = text.replace(old, new)
+    service.write_text(text + "\n" + verifier)
+
+
 def configure():
+    bind_checker(UPDATER.parent / "UpdateService.sys.mjs")
     # Keep Surfer's release branding, but separate the update channel and URL.
     path = Path("engine/mozconfig")
     config = path.read_text()
