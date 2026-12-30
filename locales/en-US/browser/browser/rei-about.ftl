@@ -69,3 +69,11 @@ rei-update-verifying = Downloading and verifying the installer…
 rei-update-unverified = Could not retrieve or verify the release.
 rei-update-saved = Verified { $name }. Open it in Downloads to install.
 rei-update-save-failed = Could not verify or save the installer. Check Downloads for an existing copy.
+
+rei-update-heading = Browser updates
+rei-update-test = Development build. Only signed local test updates are available.
+rei-update-auto-label = Automatically download and prepare updates
+rei-update-history-label = Update history
+rei-update-about = About Rei
+rei-update-linux = Use your package manager or replace your standalone download to update Rei.
+rei-update-manual-package = Install a verified package to update this build.

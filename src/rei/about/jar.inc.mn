@@ -7,3 +7,4 @@
         content/browser/rei-styles/rei-about.css                                (../../rei/about/rei-about.css)
         content/browser/rei-components/windows/ReiReleases.sys.mjs              (../../rei/about/ReiReleases.sys.mjs)
         content/browser/rei-components/windows/ReiReleaseKey.sys.mjs            (../../rei/about/ReiReleaseKey.sys.mjs)
+        content/browser/rei-components/windows/ReiUpdates.sys.mjs               (../../rei/about/ReiUpdates.sys.mjs)

@@ -164,6 +164,16 @@ class nsZenAboutDialog {
   }
 
   #initUpdater() {
+    const updates = ChromeUtils.importESModule(
+      "chrome://browser/content/rei-components/windows/ReiUpdates.sys.mjs"
+    );
+    const details = document.createElementNS("http://www.w3.org/1999/xhtml", "small");
+    document.getElementById("zen-about-firefox-version").after(details);
+    updates.mount(window, document.getElementById("zen-about-update-text"),
+      document.getElementById("zen-about-update-button"), details);
+    if (updates.native || lazy.AppConstants.platform !== "win") {
+      return;
+    }
     if (lazy.AppConstants.platform !== "win" ||
         !Services.appinfo.XPCOMABI.startsWith("x86_64-") ||
         Services.sysinfo.getProperty("isPackagedApp")) {

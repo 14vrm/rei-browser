@@ -13,6 +13,27 @@
             </html:div>
           </html:div>
 
+          <html:div class="zen-settings-group" id="rei-update-group">
+            <html:h2 data-l10n-id="rei-update-heading"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row">
+                <html:div class="zen-settings-row-text">
+                  <html:small id="rei-update-details"/>
+                  <html:div id="rei-update-status" role="status"/>
+                </html:div>
+                <html:button class="zen-settings-button" id="rei-update-action" hidden="hidden"/>
+              </html:div>
+              <html:label class="zen-settings-row" hidden="hidden">
+                <html:input type="checkbox" id="rei-update-auto" disabled="disabled"/>
+                <html:span data-l10n-id="rei-update-auto-label"/>
+              </html:label>
+              <html:details id="rei-update-history" hidden="hidden">
+                <html:summary data-l10n-id="rei-update-history-label"/>
+                <html:pre/>
+              </html:details>
+            </html:div>
+          </html:div>
+
           <html:div id="zen-settings-sync">
             <html:div id="zen-settings-sync-signed-out" class="zen-settings-group">
               <html:div class="zen-settings-card">
