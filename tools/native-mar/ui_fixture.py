@@ -46,7 +46,47 @@ def open_settings(b):
     b.js(doc + ".getElementById('rei-update-group').scrollIntoView({block:'center'})")
 
 
+def probe_checks(b):
+    """Wrap the real AppUpdater entry point to detect checks from window opening."""
+    b.js(
+        """
+        const {AppUpdater} = ChromeUtils.importESModule("resource://gre/modules/AppUpdater.sys.mjs");
+        if (!window.reiCheckProbe) {
+          const original = AppUpdater.prototype.check;
+          window.reiCheckProbe = {calls: 0};
+          AppUpdater.prototype.check = function(...args) {
+            window.reiCheckProbe.calls++;
+            return original.apply(this, args);
+          };
+        }
+        """
+    )
+
+
+def checks(b):
+    return b.js("return window.reiCheckProbe.calls")
+
+
+def reopen_about(b, root, name, server):
+    """Open the other frame while an update is active; neither may check."""
+    before_calls = checks(b)
+    before_checks = server.checks
+    before_requests = len(server.requests)
+    b.js(
+        win
+        + ".openDialog('chrome://browser/content/rei-components/windows/rei-about.xhtml','','chrome,dependent')"
+    )
+    time.sleep(1)
+    snap(b, root, name + "-about", about)
+    b.js(about + ".close()")
+    if checks(b) != before_calls:
+        raise RuntimeError("Opening About during an update initiated another check")
+    if server.checks != before_checks or len(server.requests) != before_requests:
+        raise RuntimeError("Opening About during an update made a network request")
+
+
 def begin(b, root, mode, server):
+    probe_checks(b)
     prior = server.checks
     b.js('Services.prefs.setIntPref("ui.systemUsesDarkTheme",0)')
     open_settings(b)
@@ -80,6 +120,8 @@ def begin(b, root, mode, server):
         if enabled:
             raise RuntimeError("Notify-before-download preference did not persist")
         print("Automatic download preference", enabled, flush=True)
+    if checks(b) != 0:
+        raise RuntimeError("Opening Settings or About called AppUpdater.check")
     if server.checks != prior or server.requests:
         raise RuntimeError("Opening Settings or About initiated another check")
     print("Manual check requested", flush=True)
@@ -87,7 +129,7 @@ def begin(b, root, mode, server):
     snap(b, root, "checking")
 
 
-def watch(b, root, mode):
+def watch(b, root, mode, server):
     key = b.js("return " + status + ".getAttribute('data-l10n-id')")
     name = {
         "zen-about-update-available": "available",
@@ -99,6 +141,8 @@ def watch(b, root, mode):
     }.get(key)
     if name and not (root / (name + ".png")).exists():
         snap(b, root, name)
+        if name in ("available", "downloading", "staging"):
+            reopen_about(b, root, name, server)
         if name == "available":
             b.js(action + ".click()")
     return name in ("ready", "failure")

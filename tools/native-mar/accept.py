@@ -321,7 +321,7 @@ try:
         telemetry.append(
             dict(t=time.monotonic() - started, state=state[0], private=private, cpu=cpu)
         )
-        if mode.startswith("ui") and ui.watch(b, R, mode):
+        if mode.startswith("ui") and ui.watch(b, R, mode, Handler):
             break
         if last != state:
             print("State", state, flush=True)
@@ -407,7 +407,8 @@ try:
     if mode.startswith("ui"):
         needed = ["checking", "settings-light", "settings-dark", "about"]
         needed += (
-            ["available", "downloading", "ready", "history"]
+            ["available", "available-about", "downloading", "downloading-about",
+             "ready", "history"]
             if mode == "ui"
             else ["failure"]
         )
