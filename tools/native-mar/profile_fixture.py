@@ -89,7 +89,10 @@ def seed(b, addon, extension):
       Services.prefs.setStringPref("rei.test.update.marker", "Fuji");
       Services.prefs.setIntPref("browser.tabs.tabMinWidth", 96);
       Services.prefs.setBoolPref("zen.workspaces.continue-where-left-off", true);
-      Services.prefs.setStringPref("rei.test.update.theme", "Fuji");
+      Services.prefs.setBoolPref("rei.performance.memorySaver.enabled", true);
+      Services.prefs.setStringPref("rei.performance.memorySaver.mode", "balanced");
+      const {ContextualIdentityService:C} = ChromeUtils.importESModule("moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs");
+      C.create("Fixture container", "fingerprint", "purple");
       const principal = Services.scriptSecurityManager.createContentPrincipal(
         Services.io.newURI(url), {});
       Services.perms.addFromPrincipal(principal, "geo", Services.perms.DENY_ACTION);
@@ -124,6 +127,7 @@ def inspect(b):
       const tabs = Array.from(s.allStoredTabs).filter(t => t.linkedBrowser.currentURI.spec.startsWith(url));
       const cookies = Array.from(Services.cookies.cookies);
       const app = Services.appinfo;
+      const {ContextualIdentityService:C} = ChromeUtils.importESModule("moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs");
       const principal = Services.scriptSecurityManager.createContentPrincipal(
         Services.io.newURI(url), {});
       const logins = await Services.logins.getAllLogins();
@@ -135,6 +139,9 @@ def inspect(b):
           ChromeUtils.importESModule("resource://gre/modules/AppConstants.sys.mjs").AppConstants.MOZ_APP_VERSION_DISPLAY],
         login:logins.some(l => l.origin === new URL(url).origin && l.username === "fixture" && l.password === "disposable-only"),
         permission:Services.perms.testPermissionFromPrincipal(principal, "geo"),
+        containers:C.getPublicIdentities().map(i=>[i.userContextId,i.name,i.icon,i.color]),
+        saver:["rei.performance.memorySaver.enabled","rei.performance.memorySaver.mode"].map(pref),
+        hibernated:tabs.filter(t=>t.linkedBrowser.currentURI.spec.startsWith(url+"rest-") && t.hasAttribute("pending")).map(t=>t.linkedBrowser.currentURI.spec),
         privacy:["browser.contentblocking.category","network.trr.mode","privacy.fingerprintingProtection",
           "privacy.resistFingerprinting","extensions.activeThemeID"].map(pref),
         bookmark:bookmark && [bookmark.title, bookmark.guid],
@@ -181,3 +188,40 @@ def pages():
     URL = f"http://127.0.0.1:{server.server_port}/"
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server
+
+
+def dormant_workspace(b):
+    """Prepare genuine discarded tabs in an inactive workspace using Rei's manager."""
+    from adaptive import BASE, call, until
+
+    original = b.js(BASE + "return s.activeWorkspace")
+    other = call(
+        b,
+        """
+      const workspace = await s.createAndSaveWorkspace("Archive", undefined, true);
+      await s.changeWorkspaceWithID(workspace.uuid);
+      for (let i=0; i<4; i++) {
+        const t = g.addTrustedTab(arguments[0]+"rest-"+i,{skipAnimation:true});
+        if (i===0) g.selectedTab=t;
+      }
+      return [workspace.uuid]""",
+        URL,
+    )
+    until(
+        lambda: b.js(
+            BASE
+            + """return all().filter(t=>t.linkedBrowser.currentURI.spec.startsWith(arguments[0]+"rest-") &&
+       t.linkedBrowser.contentTitle==="Field guide").length === 4""",
+            URL,
+        )
+    )
+    call(b, "await s.changeWorkspaceWithID(arguments[0]);return true", original)
+    time.sleep(3)
+    for _ in range(5):
+        if not call(
+            b, "return m.run({manual:true,immediate:true,space:arguments[0]})", other[0]
+        ):
+            break
+    time.sleep(3)
+    if len(inspect(b)["hibernated"]) < 2:
+        raise RuntimeError("Inactive fixture tabs did not hibernate")

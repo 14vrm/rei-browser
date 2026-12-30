@@ -1,7 +1,7 @@
 #requires -Version 7.2
 # MPL-2.0. Run with Python 3.11+ and psutil in an isolated local test directory.
 param([Parameter(Mandatory)][string]$Lab,
-      [Parameter(Mandatory)][ValidateSet('good','bad','digest','stale','offline','interrupt','timer','ui','uierror')][string]$Case)
+      [Parameter(Mandatory)][ValidateSet('good','bad','digest','stale','offline','interrupt','timer','multi','truncated','endpoint','migration','workspace','ui','uierror')][string]$Case)
 $ErrorActionPreference='Stop'
 $Lab=(Resolve-Path -LiteralPath $Lab).Path
 if (!$Lab.StartsWith("$env:LOCALAPPDATA\ReiMARLab\",[StringComparison]::OrdinalIgnoreCase)) {

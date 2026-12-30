@@ -17,6 +17,11 @@ if not case.isalnum() or mode not in (
     "stale",
     "digest",
     "timer",
+    "workspace",
+    "multi",
+    "truncated",
+    "endpoint",
+    "migration",
     "ui",
     "uierror",
     "offline",
@@ -77,7 +82,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             Handler.checks += 1
             if mode in ("ui", "uierror"):
                 time.sleep(2)
-            if mode in ("offline", "uierror"):
+            if mode in ("offline", "uierror") or (
+                mode == "endpoint" and Handler.checks == 1
+            ):
                 self.send_error(503)
                 return
             self.send_response(200)
@@ -97,11 +104,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/octet-stream")
             self.send_header("Accept-Ranges", "bytes")
             self.send_header("ETag", '"' + blobhash + '"')
-            self.send_header("Content-Length", str(size - start))
+            length = 1048576 if mode == "truncated" else size - start
+            self.send_header("Content-Length", str(length))
             self.end_headers()
             with mar.open("rb") as f:
                 f.seek(start)
-                if mode == "interrupt" and not Handler.interrupted:
+                if mode == "truncated":
+                    self.wfile.write(f.read(length))
+                elif mode == "interrupt" and not Handler.interrupted:
                     Handler.interrupted = True
                     self.wfile.write(f.read(1048576))
                     self.close_connection = True
@@ -161,10 +171,10 @@ if mode == "timer":
 )
 
 
-def start():
+def start(program=exe):
     proc = subprocess.Popen(
         [
-            exe,
+            program,
             "-no-remote",
             "-profile",
             pf.PROFILE,
@@ -220,6 +230,18 @@ def save_logs(step):
 log = (R / "gecko.log").open("wb")
 b = None
 try:
+    assets = D / "addons"
+    if mode == "migration":
+        previous = R / "previous"
+        shutil.copytree(D / "b7" / "rei", previous)
+        proc, b = start(previous / "rei.exe")
+        if b.js("return Services.appinfo.version") != "1.28b7":
+            raise RuntimeError("Expected b7 source profile")
+        pf.seed(b, assets / "dictionary.xpi", assets / "extension.xpi")
+        legacy = capture("legacy", b)
+        b.disconnect()
+        b = None
+        proc.wait(60)
     proc, b = start()
     assert b.js("return Services.appinfo.appBuildID") == old
     up = Path(b.js('return Services.dirsvc.get("UpdRootD",Ci.nsIFile).path'))
@@ -229,9 +251,15 @@ try:
    .addCertFromBase64(arguments[0],"C,,","Rei loopback CA");""",
         (D / "fixture-ca.b64").read_text(),
     )
-    assets = D / "addons"
-    pf.seed(b, assets / "dictionary.xpi", assets / "extension.xpi")
+    if mode != "migration":
+        pf.seed(b, assets / "dictionary.xpi", assets / "extension.xpi")
+    if mode == "workspace":
+        pf.dormant_workspace(b)
     data = capture("before", b)
+    if mode == "migration" and any(
+        legacy[k] != data.get(k) for k in legacy if k != "app"
+    ):
+        raise RuntimeError("b7 profile migration mismatch")
     print(
         "Eligibility",
         b.js(
@@ -240,6 +268,14 @@ try:
         ),
         flush=True,
     )
+    if mode == "multi":
+        b.js("window.reiSecond=OpenBrowserWindow()")
+        pf.wait(
+            lambda: b.js(
+                "return window.reiSecond?.gBrowserInit?.delayedStartupFinished"
+            ),
+            20,
+        )
     print(
         "Check started",
         b.js(
@@ -265,14 +301,34 @@ try:
 
         ui.begin(b, R, mode, Handler)
     last = None
+    started = time.monotonic()
+    telemetry = []
+    import psutil
+
+    parent = psutil.Process(b.pid)
     for i in range(240):
         state = observe()
+        if mode == "endpoint" and Handler.checks == 1 and i == 12:
+            b.js(PRE + "aus.checkForBackgroundUpdates()")
+        private = cpu = 0
+        for child in [parent, *parent.children(recursive=True)]:
+            try:
+                private += child.memory_info().private
+                times = child.cpu_times()
+                cpu += times.user + times.system
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+        telemetry.append(
+            dict(t=time.monotonic() - started, state=state[0], private=private, cpu=cpu)
+        )
         if mode.startswith("ui") and ui.watch(b, R, mode):
             break
         if last != state:
             print("State", state, flush=True)
             last = state
-        if state[0] == 5 or any(x[0] == "update-error" for x in state[-1]):
+        if state[0] == 5 or (
+            mode != "endpoint" and any(x[0] == "update-error" for x in state[-1])
+        ):
             break
         if mode == "bad" and state[0] == 1 and i > 20:
             break
@@ -280,16 +336,27 @@ try:
             break
         time.sleep(0.5)
     time.sleep(2)
+    (R / "measurements.json").write_text(json.dumps(telemetry, indent=2))
     print("Before quit", observe(), flush=True)
+    if mode == "multi":
+        if not b.js("return !window.reiSecond.closed"):
+            raise RuntimeError("Second window closed prematurely")
+        b.js("window.reiSecond.close()")
     if mode.startswith("ui"):
         ui.finish(b, R)
     save_logs("before")
+    restart_start = time.monotonic()
     b.disconnect()
     b = None
     proc.wait(60)
     time.sleep(1)
     save_logs("quit")
     proc, b = start()
+    print(
+        "Restart seconds with one second harness delay",
+        time.monotonic() - restart_start,
+        flush=True,
+    )
     after = capture("after", b)
     print("After", observe(), flush=True)
     if mode == "ui":
@@ -301,7 +368,7 @@ try:
     time.sleep(3)
     save_logs("exit")
     result = tree(exe.parent)
-    reject = mode in ("bad", "stale", "digest", "offline", "uierror")
+    reject = mode in ("bad", "stale", "digest", "offline", "uierror", "truncated")
     ref = before if reject else target
     diffs = [
         name
@@ -333,6 +400,8 @@ try:
         raise RuntimeError("Installed package mismatch")
     if mode == "bad" and "failed: 19" not in (R / "after-last-update.log").read_text():
         raise RuntimeError("Expected native signature rejection")
+    if mode == "truncated" and not Handler.requests:
+        raise RuntimeError("No truncated package requested")
     if not Handler.checks:
         raise RuntimeError("No metadata request observed")
     if mode.startswith("ui"):

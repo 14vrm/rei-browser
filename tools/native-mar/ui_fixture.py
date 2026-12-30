@@ -114,4 +114,15 @@ def history(b, root):
     b.js(doc + ".getElementById('rei-update-history').open=true")
     time.sleep(1)
     snap(b, root, "history")
+    for i in range(2):
+        b.js(action + ".click()")
+        wait(
+            lambda: b.js(
+                "return "
+                + status
+                + ".getAttribute('data-l10n-id')==='zen-about-update-up-to-date'"
+            ),
+            30,
+        )
+        snap(b, root, "current-" + str(i))
     b.js(win + ".close()")
