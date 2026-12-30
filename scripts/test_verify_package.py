@@ -13,8 +13,8 @@ def archive(path, text):
 
 
 class PackageTests(unittest.TestCase):
-    def verify(self, version="b7", gate="false", files=()):
-        toolkit = archive("modules/AppConstants.sys.mjs", 'MOZ_APP_VERSION_DISPLAY: "b7"')
+    def verify(self, version="b8", gate="false", files=()):
+        toolkit = archive("modules/AppConstants.sys.mjs", 'MOZ_APP_VERSION_DISPLAY: "b8"')
         chrome = archive("chrome/browser/content/browser/rei-components/ReiTorWindow.mjs",
                          f"export const TOR_WINDOW_AVAILABLE = {gate};\r\n")
         check_package(toolkit, chrome, files, version)

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       build_profile:
-        description: Compiler profile (both produce optimized b7 packages)
+        description: Compiler profile (both produce optimized b8 packages)
         type: choice
         options: [development, release]
         default: development
@@ -65,7 +65,7 @@ jobs:
 
       - run: npm ci
       - name: Load Surfer CI setup
-        run: npm run surfer -- ci --brand release --display-version b7
+        run: npm run surfer -- ci --brand release --display-version b8
 
       - name: Download Firefox and dependencies
         run: |
@@ -85,7 +85,7 @@ jobs:
       - uses: Mozilla-Actions/sccache-action@fc920bf0ec8de6ee65d409111f7ec508035751ba # v0.0.11
         with:
           version: v0.23.0
-      - name: Compile and package Rei b7
+      - name: Compile and package Rei b8
         env:
           ZEN_RELEASE: "1"
         run: |
@@ -96,16 +96,16 @@ jobs:
           echo "Compiler profile $REI_BUILD_PROFILE, LTO $REI_LTO, build time $elapsed seconds, revision $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
           "$SCCACHE_PATH" --show-stats >> "$GITHUB_STEP_SUMMARY"
           npm run package
-          mv dist/rei-*.tar.xz rei-b7-linux-x64.tar.xz
+          mv dist/rei-*.tar.xz rei-b8-linux-x64.tar.xz
           verify_dir=$(mktemp -d)
-          tar -xJf rei-b7-linux-x64.tar.xz -C "$verify_dir"
+          tar -xJf rei-b8-linux-x64.tar.xz -C "$verify_dir"
           python3 scripts/verify_package.py "$verify_dir/rei"
           echo "REI_VERIFIED_DIR=$verify_dir" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.upload_test_build
         with:
-          name: rei-b7-linux-x64
-          path: rei-b7-linux-x64.tar.xz
+          name: rei-b8-linux-x64
+          path: rei-b8-linux-x64.tar.xz
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
@@ -133,14 +133,14 @@ jobs:
           flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y --noninteractive --no-related flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.mozilla.firefox.BaseApp//25.08
           work=$(mktemp -d)
-          tar -xJf rei-b7-linux-x64.tar.xz -C "$work"
+          tar -xJf rei-b8-linux-x64.tar.xz -C "$work"
           bash packaging/linux/package.sh "$work/rei" "$RUNNER_TEMP/rei-packages"
           sha256sum "$RUNNER_TEMP"/rei-packages/*
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.check_formats && inputs.upload_test_build
         with:
-          name: rei-b7-linux-packages-x64
+          name: rei-b8-linux-packages-x64
           path: ${{ runner.temp }}/rei-packages/*
           compression-level: 0
           retention-days: 7

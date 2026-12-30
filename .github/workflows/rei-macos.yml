@@ -36,7 +36,7 @@ jobs:
     env:
       # Gecko's desktop notifier can block after mach build on hosted macOS.
       MOZ_NOSPAM: "1"
-      REI_DISPLAY: ${{ inputs.b6_baseline && 'b6' || 'b7' }}
+      REI_DISPLAY: ${{ inputs.b6_baseline && 'b6' || 'b8' }}
       SURFER_COMPAT: aarch64
       SURFER_PLATFORM: darwin
       CARGO_INCREMENTAL: "0"
