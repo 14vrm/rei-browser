@@ -1226,3 +1226,28 @@ setting-control.zen-settings-row :is(moz-box-button, moz-box-group) {
     overflow-wrap: anywhere;
   }
 }
+
+#rei-update-history {
+  padding: 10px 16px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+
+  & summary {
+    cursor: pointer;
+  }
+
+  & pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+  }
+}
+
+#rei-update-group [hidden] {
+  display: none;
+}
+
+#rei-update-details {
+  display: block;
+  margin-block-end: 4px;
+  overflow-wrap: anywhere;
+}

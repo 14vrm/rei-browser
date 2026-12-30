@@ -165,6 +165,18 @@ class nsZenSettingsWindow {
 
   constructor() {
     this.#initWindowControls();
+    const updates = ChromeUtils.importESModule(
+      "chrome://browser/content/rei-components/windows/ReiUpdates.sys.mjs"
+    );
+    const action = document.getElementById("rei-update-action");
+    updates.mount(window, document.getElementById("rei-update-status"), action,
+      document.getElementById("rei-update-details"));
+    if (!updates.native) {
+      action.hidden = false;
+      action.addEventListener("click", () => this.#openAboutAsChild());
+      document.l10n.setAttributes(action, "rei-update-about");
+    }
+
     this.#initNativePanes();
     this.#initNavigation();
     this.#initPrefs();
@@ -179,18 +191,6 @@ class nsZenSettingsWindow {
     };
     this.#initActions();
     this.filter = new ZenSettingsFilter(this);
-    const updates = ChromeUtils.importESModule(
-      "chrome://browser/content/rei-components/windows/ReiUpdates.sys.mjs"
-    );
-    const action = document.getElementById("rei-update-action");
-    updates.mount(window, document.getElementById("rei-update-status"), action,
-      document.getElementById("rei-update-details"));
-    if (!updates.native) {
-      action.hidden = false;
-      action.addEventListener("click", () => this.#openAboutAsChild());
-      document.l10n.setAttributes(action, "rei-update-about");
-    }
-
     window.addEventListener("unload", () => this.destroy(), { once: true });
 
     const pane = window.arguments?.[0];

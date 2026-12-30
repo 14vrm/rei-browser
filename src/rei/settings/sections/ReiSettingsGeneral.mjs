@@ -5,7 +5,6 @@
 const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
-  AppConstants: "resource://gre/modules/AppConstants.sys.mjs",
   BrowserWindowTracker: "resource:///modules/BrowserWindowTracker.sys.mjs",
   Downloads: "resource://gre/modules/Downloads.sys.mjs",
   LaunchOnLogin: "resource://gre/modules/LaunchOnLogin.sys.mjs",
@@ -33,7 +32,6 @@ export class ZenSettingsGeneral {
     this.#initLaunchOnLogin();
     this.#initDownloads();
     this.#initSync();
-    this.#initUpdates();
   }
 
   get actions() {
@@ -313,25 +311,5 @@ export class ZenSettingsGeneral {
       return;
     }
     Services.tm.dispatchToMainThread(() => lazy.Weave.Service.sync());
-  }
-
-  /* Updates */
-
-  #initUpdates() {
-    if (
-      lazy.AppConstants.platform !== "win" ||
-      !Services.appinfo.XPCOMABI.startsWith("x86_64-") ||
-      Services.sysinfo.getProperty("isPackagedApp") ||
-      !Services.policies.isAllowed("appUpdate")
-    ) {
-      return;
-    }
-    document.getElementById("zen-settings-updates").hidden = false;
-    document.l10n.setAttributes(
-      document.getElementById("zen-settings-update-version"),
-      "zen-settings-window-update-version",
-      { version: lazy.AppConstants.MOZ_APP_VERSION_DISPLAY }
-    );
-
   }
 }

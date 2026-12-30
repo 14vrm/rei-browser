@@ -18,11 +18,32 @@ function restart() {
   }
 }
 
+export function sharedClient() {
+  const { AppUpdater } = ChromeUtils.importESModule("resource://gre/modules/AppUpdater.sys.mjs");
+  if (!client) {
+    client = new AppUpdater();
+    const owner = client;
+    client.addListener((...args) => {
+      if (client !== owner) {
+        return;
+      }
+      latest = args;
+      for (const render of views) {
+        render(...args);
+      }
+    });
+  }
+  return client;
+}
+
 export function mount(win, text, button, details) {
   const { l10n } = win.document;
   const info = Services.appinfo;
-  const build = [AppConstants.MOZ_APP_VERSION_DISPLAY, "Firefox " + info.platformVersion,
-    info.appBuildID, UpdateUtils.UpdateChannel].join(" · ");
+  const build = [
+    ...(details.id === "rei-update-details"
+      ? [AppConstants.MOZ_APP_VERSION_DISPLAY, "Firefox " + info.platformVersion] : []),
+    info.appBuildID, UpdateUtils.UpdateChannel,
+  ].join(" · ");
   details.textContent = build;
   if (!native) {
     l10n.setAttributes(text, AppConstants.platform === "linux" ? "rei-update-linux" :
@@ -31,19 +52,17 @@ export function mount(win, text, button, details) {
   }
   const { AppUpdater } = ChromeUtils.importESModule("resource://gre/modules/AppUpdater.sys.mjs");
   const S = AppUpdater.STATUS;
-  if (!client) {
-    client = new AppUpdater();
-    client.addListener((...args) => {
-      latest = args;
-      for (const render of views) {
-        render(...args);
-      }
-    });
-  }
-  const check = () => client.check();
+  sharedClient();
+  // Explicit checks always ask before starting a new download. Background
+  // checks continue to use Gecko's installation-wide automatic update setting.
+  const check = () => client.check({ checkOnly: true });
   function render(status = S.NEVER_CHECKED, bytes = 0, total = 0) {
     const verified = Services.prefs.getStringPref("rei.update.lastVerified", "");
-    details.textContent = build + (verified ? " · " + new Date(verified).toLocaleString() : "");
+    if (verified) {
+      l10n.setAttributes(details, "rei-update-last-check", {
+        build, date: new Date(verified).toLocaleString(),
+      });
+    }
     let message = "rei-update-test";
     let label = "check";
     let action = check;

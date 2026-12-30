@@ -1,0 +1,19 @@
+diff --git a/browser/components/preferences/config/about-firefox.mjs b/browser/components/preferences/config/about-firefox.mjs
+--- a/browser/components/preferences/config/about-firefox.mjs
++++ b/browser/components/preferences/config/about-firefox.mjs
+@@ -171,6 +171,15 @@
+       if (!AppConstants.MOZ_UPDATER) {
+         return () => {};
+       }
++      if (window.reiPaneConfigs) {
++        // Registration precedes ReiSettingsWindow. Privacy also consumes this
++        // reference and must not start another foreground check.
++        const rei = ChromeUtils.importESModule(
++          "chrome://browser/content/rei-components/windows/ReiUpdates.sys.mjs"
++        );
++        window.gAppUpdater = rei.native ? { _appUpdater: rei.sharedClient() } : null;
++        return () => {};
++      }
+       if (gAppUpdater) {
+         gAppUpdater.destroy();
+       }

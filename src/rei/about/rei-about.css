@@ -5,7 +5,7 @@
  */
 
 :root {
-  --zen-about-width: 280px;
+  --zen-about-width: 358px;
   --zen-about-text-color: light-dark(#1c1c1e, #f2f2f4);
   --zen-about-muted-color: light-dark(rgba(28, 28, 30, 0.6), rgba(242, 242, 244, 0.6));
   --zen-about-button-background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1));

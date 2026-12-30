@@ -77,3 +77,4 @@ rei-update-history-label = Update history
 rei-update-about = About Rei
 rei-update-linux = Use your package manager or replace your standalone download to update Rei.
 rei-update-manual-package = Install a verified package to update this build.
+rei-update-last-check = { $build } · Last verified check { $date }
