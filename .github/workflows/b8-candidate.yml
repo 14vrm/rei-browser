@@ -1,0 +1,73 @@
+name: Rei b8 candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && github.repository == '14vrm/rei-browser'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(node -p "require('./surfer.json').brands.release.release.displayVersion")" = b8
+          python3 scripts/firefox_source.py check
+          python3 -m unittest discover -s scripts -p 'test_*.py'
+          node --test scripts/test-rei-*.mjs
+  windows:
+    needs: validate
+    uses: ./.github/workflows/rei-windows.yml
+  linux:
+    needs: validate
+    uses: ./.github/workflows/rei-linux.yml
+  macos:
+    needs: validate
+    uses: ./.github/workflows/rei-macos.yml
+  inventory:
+    needs: [windows, linux, macos]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: packages
+      - run: |
+          set -euo pipefail
+          test "$(find packages -name build-info.json | wc -l)" -eq 4
+          test -s packages/rei-b8-win64-mar-target/unsigned.mar
+          test -s packages/rei-b8-win64-mar-base/browser.zip
+          test -s packages/rei-b8-linux-x64/rei-b8-linux-x64.tar.xz
+          test -s packages/rei-b8-macos-arm64/rei-b8-macos-arm64.dmg
+          python3 scripts/candidate.py collect packages
+          sha256sum --check SHA256SUMS
+          echo "Development packages verified. Offline MAR signing, runtime acceptance and production trust review remain required." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: candidate-inventory
+          path: |
+            inputs.cdx.json
+            SHA256SUMS
+          retention-days: 7
+  provenance:
+    needs: inventory
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: candidate-inventory
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-checksums: SHA256SUMS

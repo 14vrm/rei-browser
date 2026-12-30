@@ -1,5 +1,19 @@
 name: Rei Browser Windows x64
 on:
+  workflow_call:
+    inputs:
+      build_profile:
+        type: string
+        default: release
+      lto:
+        type: string
+        default: thin
+      upload_test_build:
+        type: boolean
+        default: true
+      native_mar:
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       native_mar:
@@ -199,6 +213,16 @@ jobs:
           ZEN_CROSS_COMPILING: "1"
           ZEN_RELEASE: "1"
         run: bash tools/native-mar/build.sh
+      - name: Record candidate inputs
+        if: github.workflow == 'Rei b8 candidate'
+        run: python3 scripts/candidate.py record
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.workflow == 'Rei b8 candidate'
+        with:
+          name: inputs-windows-${{ matrix.variant }}
+          path: build-info.json
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: inputs.native_mar && inputs.upload_test_build
         with:
