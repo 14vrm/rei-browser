@@ -3,6 +3,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
@@ -35,6 +40,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: .nvmrc
+      - name: Prepare the current stable candidate only in the runner checkout
+        if: inputs.candidate != ''
+        env:
+          EXPECTED: ${{ inputs.candidate }}
+        run: |
+          python3 scripts/firefox_source.py update
+          test "$(node -p "require('./surfer.json').version.version")" = "$EXPECTED"
       - name: Check source lock, browser tests and generated resources
         run: |
           set -euo pipefail

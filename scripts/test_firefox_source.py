@@ -76,3 +76,13 @@ class FirefoxUpdate(unittest.TestCase):
         source.write(lock,data)
         with self.assertRaises(ValueError):
             source.check(self.root)
+
+class WatchTests(unittest.TestCase):
+    def test_review_means_newer_upstream_only(self):
+        index = 'Fixed in Firefox 163</h3><a href="/security/advisories/mfsa2027-1/">'
+        page = 'Announced</dt><dd>January 1</dd><span class="level high">high</span>'
+        for pin, expected in [("162.0", True), ("163.0", False)]:
+            report = source.advisory_report(index, pin, "163.0", lambda url: page)
+            self.assertEqual(expected, report["advisories"][0]["review"])
+        with self.assertRaises(ValueError):
+            source.advisory_report(index, "162.0", "163.0", lambda url: "")

@@ -107,6 +107,28 @@ def download(root, pin):
     print("Verified Firefox", release, "source SHA-512")
 
 
+def advisory_report(index, current, latest, fetch_page=fetch):
+    blocks = re.split(r"Fixed in Firefox\s+([0-9]+(?:\.[0-9]+){0,2})(?=\s*<)", index)
+    records = []
+    for fixed, body in zip(blocks[1::2], blocks[2::2]):
+        fixed = fixed if "." in fixed else fixed + ".0"
+        if version(fixed) < version(current) and records:
+            continue
+        for advisory in dict.fromkeys(re.findall(r'/advisories/(mfsa\d{4}-\d+)/', body)):
+            page = fetch_page("https://www.mozilla.org/en-US/security/advisories/" + advisory + "/")
+            date = re.search(r"Announced</dt>\s*<dd>([^<]+)", page)
+            impact = re.search(r'class="level (critical|high|moderate|low)"', page)
+            if not date or not impact:
+                raise ValueError("Unrecognized Mozilla advisory " + advisory)
+            records.append(dict(id=advisory, fixed=fixed, date=date[1], severity=impact[1],
+                                review=version(fixed) > version(current),
+                                issues=re.findall(r'>(CVE-\d{4}-\d+:[^<]+)</a>', page)))
+    if not records:
+        raise ValueError("No Firefox security advisories parsed")
+    return dict(pinned=current, stable=latest, update=version(latest) > version(current),
+                advisories=records)
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("command", choices=["check","download","update"])
@@ -122,7 +144,16 @@ def main():
             raise ValueError("Unexpected rollback in Mozilla metadata")
         security = None
         try:
-            security = max(map(version, advisory_versions(fetch(ADVISORIES))))
+            index = fetch(ADVISORIES)
+            security = max(map(version, advisory_versions(index)))
+            report = advisory_report(index, pin["version"], latest)
+            write(Path("firefox-advisories.json"), report)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+                    print("Pinned Firefox", pin["version"], "Stable", latest, file=summary)
+                    for item in report["advisories"]:
+                        print("-", item["id"], item["severity"], item["fixed"],
+                              "review required" if item["review"] else "at or below pin", file=summary)
         except (OSError, ValueError) as error:
             print("::warning::Could not classify the release.", type(error).__name__)
         if security and security > target:
