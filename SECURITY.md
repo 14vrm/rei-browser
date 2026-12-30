@@ -13,3 +13,11 @@ Please omit personal browsing data, cookies and credentials.
 
 Keep security-sensitive details out of public issues. For general bugs,
 use the [Rei issue tracker](https://github.com/14vrm/rei-browser/issues).
+
+## Updates and dependency review
+
+The [security maintenance routine](docs/b8-security-maintenance.md) describes
+internal response targets and the six-hour read-only Firefox watch. Security
+reports should include the exact build ID and channel when available. Remove
+profiles, tokens and signing information from attachments. Production Tor
+availability and public automatic update distribution remain disabled.

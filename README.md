@@ -20,11 +20,20 @@ or protect websites from automatic unloading. Balanced is the default.
 A dashed outline marks an unloaded tab. Selecting it reloads the page.
 Read [how Memory Saver works](docs/b6-memory-management.md) for safety limits.
 
+## b8 update testing
+
+The [candidate workflow](.github/workflows/b8-candidate.yml) builds an isolated
+Windows x64 MAR pair alongside the standard packages. These test builds only
+contact the loopback fixture and require dedicated test signatures. No public
+update channel is live. Use [the test guide](docs/b8-update-verification.md)
+only with disposable installations. Package-managed Linux users should update
+through their package manager.
+
 ## Builds
 
 Run a platform workflow manually. Beta builds upload unencrypted test
 artifacts by default. Anyone can download them from the public workflow run
-for seven days. Clear **Upload unencrypted test files** for a verification-only
+for seven days (three for MAR experiments). Clear **Upload unencrypted test files** for a verification-only
 build. Test artifacts are unsigned and are not releases.
 
 | Platform | Workflow | Package |

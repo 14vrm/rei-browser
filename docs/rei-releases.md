@@ -29,3 +29,11 @@ the unpacked browser. It uses a disposable profile and loopback sites to
 verify third-party cookie and localStorage isolation and first-party retention.
 Also check login, payment redirects, camera calls and per-site exceptions
 before release. This smoke test covers only part of PrivacyTests.org.
+
+## b8 development channel
+
+The above installer metadata remains compatible with the existing public key.
+The [native update path](b8-update-architecture.md) uses separate lab identities
+for signed target metadata and complete MAR archives. Follow the
+[signing guide](b8-signing.md) and [acceptance checks](b8-update-verification.md).
+Do not run the draft or tag commands for these candidates.

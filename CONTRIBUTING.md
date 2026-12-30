@@ -32,7 +32,7 @@ Firefox settings page.
 
 Use the Node version in `.nvmrc` and run `npm ci`. Run the focused tests with
 `node --test scripts/test-rei-releases.mjs scripts/test-rei-tor.mjs`.
-For a Windows package, run `python scripts/verify-rei.py rei-b7-win64.zip`.
+For a Windows package, run `python scripts/verify-rei.py rei-b8-win64.zip`.
 
 Use the [platform workflows](.github/workflows) for toolchain setup and
 build commands. Edit the overlays in `src/` and the defaults in `prefs/`.
@@ -40,3 +40,10 @@ Changes to the generated engine directory disappear on reimport.
 
 Submit changes against `main`. Include the checks you ran and screenshots
 for visible changes. Keep upstream license headers intact.
+
+## b8 candidates
+
+Use the [release checklist](docs/b8-release-checklist.md). Browser compilation
+runs on GitHub Actions. Run Node and Python tests locally first. Regenerate
+development credentials outside Git and review the complete public-key diff
+before building against a new trust set. Keep the prototype retired.
