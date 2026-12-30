@@ -14,3 +14,5 @@ configs/*/mozconfig text eol=lf
 packaging/linux/** text eol=lf
 build/AppDir/AppRun text eol=lf
 build/AppDir/rei.desktop text eol=lf
+
+scripts/sign-rei-*.sh text eol=lf
