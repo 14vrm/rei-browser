@@ -40,7 +40,17 @@ def bind_checker(service):
       LOG("Rei failed to verify the downloaded MAR digest");
       return false;
     }"""
+    guard = """const { PrivateBrowsingUtils } = ChromeUtils.importESModule(
+        "resource://gre/modules/PrivateBrowsingUtils.sys.mjs"
+      );
+      const ordinary = Array.from(Services.wm.getEnumerator("navigator:browser"))
+        .some(win => !win.closed && !PrivateBrowsingUtils.isWindowPrivate(win));
+      if (!ordinary || Services.io.offline) {
+        return this.#getCheckFailedObject("update_url_not_available");
+      }
+      url = await this.getUpdateURL(checkType);"""
     for old, new in [
+        ("url = await this.getUpdateURL(checkType);", guard),
         ("  _verifyDownload() {", "  async _verifyDownload() {"),
         ("if (this._verifyDownload())", "if (await this._verifyDownload())"),
         ('LOG("Downloader:_verifyDownload downloaded size == expected size.");\n    return true;', digest),
