@@ -24,6 +24,11 @@ jobs:
   windows:
     needs: validate
     uses: ./.github/workflows/rei-windows.yml
+  installer:
+    needs: validate
+    uses: ./.github/workflows/rei-windows.yml
+    with:
+      native_mar: false
   linux:
     needs: validate
     uses: ./.github/workflows/rei-linux.yml
@@ -31,7 +36,7 @@ jobs:
     needs: validate
     uses: ./.github/workflows/rei-macos.yml
   inventory:
-    needs: [windows, linux, macos]
+    needs: [windows, installer, linux, macos]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -42,7 +47,8 @@ jobs:
           path: packages
       - run: |
           set -euo pipefail
-          test "$(find packages -name build-info.json | wc -l)" -eq 4
+          test "$(find packages -name build-info.json | wc -l)" -eq 5
+          test -s packages/rei-b8-win64/rei-b8-setup.exe
           test -s packages/rei-b8-win64-mar-target/unsigned.mar
           test -s packages/rei-b8-win64-mar-base/browser.zip
           test -s packages/rei-b8-linux-x64/rei-b8-linux-x64.tar.xz
